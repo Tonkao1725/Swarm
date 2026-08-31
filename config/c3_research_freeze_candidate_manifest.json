@@ -1,0 +1,97 @@
+{
+  "manifest_status": "SUPERSEDED_NON_AUTHORITATIVE",
+  "manifest_note": "SUPERSEDED. This file is PRE-FREEZE / NON-AUTHORITATIVE, preserved unchanged only as historical evidence of the C3 Pre-Freeze Validation state on 2026-08-31. Its src/swarm_simulate/c3_experience_memory.py hash PREDATES the final energy_cost logging correction (docs/C3_EXPERIENCE_MEMORY_FINAL_LOGGING_CHECK.md) and must NOT be used for verification. The authoritative C3 freeze manifest is config/c3_research_freeze_manifest.json, tag research-c3-experience-memory-v1. Do not read this file from any execution/verification script.",
+  "proposed_condition_name": "C3_experience_memory",
+  "proposed_freeze_tag": "research-c3-experience-memory-v1",
+  "development_branch": "c3-experience-memory-dev-20260831",
+  "commit_resolution": "AUTHORITATIVE_GIT_TAG_OR_BRANCH_HEAD",
+  "commit_resolution_note": "Following the C1/C2 v2 freeze precedent (config/c1_c2_research_freeze_manifest.json): this manifest is not committed together with its own describing commit, so no self-referential SHA is embedded. At actual freeze time, resolve the authoritative commit via `git rev-parse research-c3-experience-memory-v1^{commit}` (once that tag is created) -- Git is the source of truth, not this file. At the time this candidate manifest was written, `git rev-parse HEAD` on c3-experience-memory-dev-20260831 was 2b1d0b3a029680fc3a8f556850bde59a01079aa9 (the C1/C2 v2 freeze commit itself, since C3 development is entirely uncommitted working-tree changes on top of it as of this candidate).",
+  "source_parent_freeze_commit": "2b1d0b3a029680fc3a8f556850bde59a01079aa9",
+  "source_parent_freeze_tag": "research-c1-c2-common-v2",
+  "environment": {
+    "python": "3.13.7",
+    "irsim": "2.10.1",
+    "platform": "win32"
+  },
+  "research_mode_semantics": {
+    "mission_mode": "research",
+    "nest_energy_target": 6,
+    "horizon_s": 3600,
+    "scout_count": 3,
+    "fast_headless_research_mode": true
+  },
+  "condition_definitions": {
+    "C1_baseline": {"WM": false, "EM": false, "Exchange": false, "AIH": false, "experiment_mode": "baseline"},
+    "C2_working_memory": {"WM": true, "EM": false, "Exchange": false, "AIH": false, "experiment_mode": "working_memory"},
+    "C3_experience_memory": {"WM": true, "EM": true, "Exchange": false, "AIH": false, "experiment_mode": "experience_memory"}
+  },
+  "canonical_final_seeds_R01_R20": {
+    "R01": 82784102, "R02": 98386804, "R03": 358777504, "R04": 385197017,
+    "R05": 413997162, "R06": 517647040, "R07": 565425870, "R08": 711213266,
+    "R09": 1055674384, "R10": 1116278677, "R11": 1173346196, "R12": 1191607443,
+    "R13": 1308983833, "R14": 1399633088, "R15": 1672527435, "R16": 1710654405,
+    "R17": 1729431144, "R18": 1759674302, "R19": 1763236383, "R20": 1985724812
+  },
+  "canonical_seed_note": "Identical to C1/C2's canonical set, confirmed by direct comparison with config/c1_c2_research_freeze_manifest.json -- required for matched cross-condition comparison. NOT run in this task.",
+  "dev_seeds_never_used_for_final_data": [2118334751, 920265301, 652974033],
+  "source_sha256": {
+    "main.py": "422cf0c24c30fa1746d86c612f9b054c829f8547dffa63c5d0186dccc1c65731",
+    "src/swarm_simulate/swarm_baseline.py": "de728f3541cd79422c8350c8268eb979f0c3ed55e62b8f776b5c9ea17c7e9f17",
+    "src/swarm_simulate/c2_working_memory.py": "b9a25db85f387f005be2bdee81edf0eb7982c62ebb20be224fc5f47af478b48d",
+    "src/swarm_simulate/c3_experience_memory.py": "353f17c1fcc6cc9df62fe203fca7eb531d7309756f6e79cc2d4d63277b2a31a8",
+    "src/swarm_simulate/home_observation.py": "1aa9093df63183afc18a9050c7b89b622c0c7eff39e9c9bfac3cc2f4e1cd20e4",
+    "src/swarm_simulate/nest_beacon_hardware.py": "e40d9d65bdfb80d8e4ff4239d3c941aef5c4af50e0a3b4e662da775628f4d920",
+    "src/swarm_simulate/energy_sensor.py": "608befe45fe77c7a3b9a9c23c6d9b373bf642158a8e458e032d072a43ea3d3e1",
+    "src/swarm_simulate/irsim_range_sensor.py": "a8678a639dddbad2e0b3567e96406ac93228cbf4f0d7838014dcd8d7e6f8efc0",
+    "src/swarm_simulate/motion_types.py": "d2b6ad2441504bd53b277e8c651dc7e7fe736b59c36cbe58a685e11f89af1a8d",
+    "src/swarm_simulate/sensor_types.py": "5ec97d5d6eaf6114106371396fcf4cc524d0305cb3ba2f88795010acdcc07af5",
+    "src/swarm_simulate/world_builder.py": "abfbdb4868ddf041a9413f996bad809db8fc041aa3277e89f105283566e40d1f",
+    "src/swarm_simulate/experiment_modes.py": "eb0f9bdd873d2b154c1a2f9dab99ee50cf3731f84973ecfb4da34f567e115dc7",
+    "src/swarm_simulate/result_logger.py": "56e5256a45af26176f54109f907078e92ea21adf585ad91ce17b84bd5123998e"
+  },
+  "source_sha256_note": "Authoritative C3 behavioral source set, determined by tracing swarm_baseline.py's actual imports (not by assuming main.py's pre-existing snapshot_sources() list was complete). home_observation.py and nest_beacon_hardware.py were found MISSING from that runtime per-run snapshot list during this validation and have been added (main.py change, zero behavior change -- see docs/C3_RESEARCH_PRE_FREEZE_VALIDATION_REPORT.md Section B). C1/C2's own source_sha256 for c2_working_memory.py/home_observation.py/nest_beacon_hardware.py/energy_sensor.py are unchanged from config/c1_c2_research_freeze_manifest.json, confirmed byte-identical, matching the byte-identical C1/C2 EM-OFF regression result.",
+  "config_sha256": {
+    "STATIC_RESEARCH_CONFIG": {
+      "config/robot_world.yaml": "8488b4425e939f9d1bc88716358265fc1e507d238789c078fa3c33ad5836ca0d",
+      "config/resource_harvesting_config.json": "096cc6f002cd699ec030de23ad5228d6fd0ae5c2daf1eaac52c8df366764200c",
+      "config/nest_beacon_hardware_profile.json": "ee325474cabfb4cd5f5fe4822603723123e16074ba4d5eb58a15c77cfd9746a6"
+    },
+    "GENERATED_RUNTIME_CONFIG_NOT_CANONICAL": [
+      "config/robot_world_runtime.yaml",
+      "config/robot_world_runtime_<batch_run_id>.yaml"
+    ],
+    "config_note": "config/nest_beacon_hardware_profile.json is a documentation/cross-check artifact only (read at runtime only by tests/validate_esp32_nest_beacon_rf.py, never by the simulation control path -- the authoritative runtime values are the Python constant NODEMCU_ESP32_WROOM32_PROFILE in nest_beacon_hardware.py, already hashed above). config/maze_design.json is referenced nowhere in source and is NOT part of the behavioral or config path (documentation only)."
+  },
+  "fixed_c3_parameters": {
+    "em_max_records_per_scout": 4,
+    "loop_prune_tolerance_m": 0.28,
+    "loop_prune_minimum_segment_breadcrumbs": 6,
+    "loop_prune_max_passes": 3,
+    "route_replacement_epsilon_m": 0.05,
+    "shortcut_lookahead_n": 4,
+    "confidence_initial": 0.50,
+    "confidence_success_increment": 0.10,
+    "confidence_success_ceiling": 1.00,
+    "confidence_failure_penalty": 0.20,
+    "confidence_floor": 0.10,
+    "selection_rule": "max(confidence, resource_score) -- lexicographic, confidence first",
+    "resource_score_formula": "harvest_rate_observed / max(outbound_path_length_m + energy_cost, 1e-9)",
+    "best_route_replacement_rule": "candidate_distance < stored.best_path_distance_m - route_replacement_epsilon_m (outbound path length ONLY, resource_score never enters this decision)",
+    "shortcut_fallback_blacklist_scope": "current replay episode only (reset at start_cycle()/abandon_replay())"
+  },
+  "execution_policy": "SERIAL_ONLY",
+  "execution_policy_note": "See docs/C3_RESEARCH_PRE_FREEZE_VALIDATION_REPORT.md Section G/H for the full isolation audit and test evidence. Root cause: config/robot_world_runtime_{batch_run_id}.yaml is a shared mutable path keyed only by SWARM_RUN_ID, with no PID/lock/atomic-write protection, and is unlinked at process exit. Concurrent processes with a colliding SWARM_RUN_ID were shown to sometimes crash and sometimes complete with no error -- a 'no crash' outcome under a colliding ID gives no positive assurance against silent corruption. Concurrent processes with genuinely UNIQUE SWARM_RUN_ID values were shown to execute cleanly with no cross-contamination, so the runner is not behaviorally broken under concurrency -- but the code enforces no protection against a run_id collision, so for irreplaceable final R01-R20 (x6 conditions) data, final execution must be SERIAL (one run_id in flight at a time) rather than relying on operator discipline alone. A future harness-only isolation hardening (e.g. embedding a PID/uuid into the runtime world filename, or atomic temp-file+rename) could enable safe parallel execution, but is out of scope for this validation and was not implemented.",
+  "known_limitations": [
+    "simulation_odometry_is_currently_idealized_noiseless",
+    "real_encoder_odometry_will_accumulate_drift_not_modeled_here",
+    "experience_memory_is_private_per_scout_no_colony_shared_em",
+    "no_experience_exchange_c4_c5_not_implemented",
+    "no_artificial_internal_hormone_c6_not_implemented",
+    "no_global_map_no_global_shortest_path",
+    "shortcut_is_local_bounded_lookahead_n4_and_may_fail",
+    "only_experiences_actually_learned_and_full_cycle_validated_can_improve_routes",
+    "shortcut_fallback_blacklist_is_episode_local_a_permanently_blocked_shortcut_target_will_be_reattempted_fresh_every_new_replay_episode_this_is_intended_per_approved_design_not_a_defect",
+    "execution_must_be_serial_for_final_data_collection_see_execution_policy"
+  ],
+  "statement": "This is a CANDIDATE manifest for the eventual C3 (Experience Memory) research freeze. It has NOT been committed, tagged, or used to generate any final R01-R20 data. It records the exact source/config state validated by the Pre-Freeze Validation task on 2026-08-31 (byte-identical C1/C2 EM-OFF regression against research-c1-c2-common-v2, DEV01-03 reproducibility, and the parallel-execution isolation audit). A future freeze commit/tag must be verified to match these hashes (or this manifest corrected) before generating final C3 data."
+}

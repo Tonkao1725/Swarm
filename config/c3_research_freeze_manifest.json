@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "manifest_status": "AUTHORITATIVE",
+  "manifest_note": "This is the AUTHORITATIVE C3 (Experience Memory) research freeze manifest. It supersedes config/c3_research_freeze_candidate_manifest.json, which is PRE-FREEZE / NON-AUTHORITATIVE and preserved unchanged only as historical evidence (its source_sha256 for src/swarm_simulate/c3_experience_memory.py predates the final energy_cost logging correction and must NOT be used for verification). Final C3 R01-R20 have NOT been executed as of this freeze.",
+  "condition": "C3_experience_memory",
+  "freeze_tag": "research-c3-experience-memory-v1",
+  "development_branch": "c3-experience-memory-dev-20260831",
+  "commit_resolution": "AUTHORITATIVE_GIT_TAG",
+  "commit_resolution_note": "Following the C1/C2 v2 freeze precedent: the authoritative commit is whatever `git rev-parse research-c3-experience-memory-v1^{commit}` resolves to -- Git itself is the source of truth, not a hash embedded in this file. This manifest is committed together with the commit it describes, so no self-referential SHA is embedded here by design.",
+  "source_parent_freeze_commit": "2b1d0b3a029680fc3a8f556850bde59a01079aa9",
+  "source_parent_freeze_tag": "research-c1-c2-common-v2",
+  "environment": {
+    "python": "3.13.7",
+    "irsim": "2.10.1",
+    "platform": "win32"
+  },
+  "research_mode_semantics": {
+    "mission_mode": "research",
+    "nest_energy_target": 6,
+    "horizon_s": 3600,
+    "scout_count": 3,
+    "fast_headless_research_mode": true
+  },
+  "feature_matrix": {
+    "C1_baseline": {"WM": false, "EM": false, "Exchange": false, "AIH": false, "experiment_mode": "baseline"},
+    "C2_working_memory": {"WM": true, "EM": false, "Exchange": false, "AIH": false, "experiment_mode": "working_memory"},
+    "C3_experience_memory": {"WM": true, "EM": true, "Exchange": false, "AIH": false, "experiment_mode": "experience_memory"},
+    "c2_to_c3_isolated_variable_note": "The ONLY experimental difference between C2 and C3 is Experience Memory ON. No Experience Exchange, no AIH, no SLAM, no global map, no global Resource/Nest world coordinates, no A*/Dijkstra/shortest-path oracle, and no simulator absolute pose enters EM behavioral logic (verified in docs/C3_RESEARCH_PRE_FREEZE_VALIDATION_REPORT.md Section J)."
+  },
+  "source_sha256": {
+    "main.py": "422cf0c24c30fa1746d86c612f9b054c829f8547dffa63c5d0186dccc1c65731",
+    "src/swarm_simulate/swarm_baseline.py": "ca1a8cc255f5a263ae45671bec8c1219a7cd0f2d8cf2b9ae4b092a89ec3ff155",
+    "src/swarm_simulate/c2_working_memory.py": "b9a25db85f387f005be2bdee81edf0eb7982c62ebb20be224fc5f47af478b48d",
+    "src/swarm_simulate/c3_experience_memory.py": "cf7c9d69a308cc1ea4565fc9a95bdaa16f2a0a698377b991af88d7a8325391c5",
+    "src/swarm_simulate/home_observation.py": "1aa9093df63183afc18a9050c7b89b622c0c7eff39e9c9bfac3cc2f4e1cd20e4",
+    "src/swarm_simulate/nest_beacon_hardware.py": "e40d9d65bdfb80d8e4ff4239d3c941aef5c4af50e0a3b4e662da775628f4d920",
+    "src/swarm_simulate/energy_sensor.py": "608befe45fe77c7a3b9a9c23c6d9b373bf642158a8e458e032d072a43ea3d3e1",
+    "src/swarm_simulate/irsim_range_sensor.py": "a8678a639dddbad2e0b3567e96406ac93228cbf4f0d7838014dcd8d7e6f8efc0",
+    "src/swarm_simulate/motion_types.py": "d2b6ad2441504bd53b277e8c651dc7e7fe736b59c36cbe58a685e11f89af1a8d",
+    "src/swarm_simulate/sensor_types.py": "5ec97d5d6eaf6114106371396fcf4cc524d0305cb3ba2f88795010acdcc07af5",
+    "src/swarm_simulate/world_builder.py": "abfbdb4868ddf041a9413f996bad809db8fc041aa3277e89f105283566e40d1f",
+    "src/swarm_simulate/experiment_modes.py": "eb0f9bdd873d2b154c1a2f9dab99ee50cf3731f84973ecfb4da34f567e115dc7",
+    "src/swarm_simulate/result_logger.py": "56e5256a45af26176f54109f907078e92ea21adf585ad91ce17b84bd5123998e"
+  },
+  "source_sha256_note": "Recomputed fresh from the GIT INDEX (staged content -- what is actually committed) at freeze time, not from a plain filesystem sha256sum (not reused from config/c3_research_freeze_candidate_manifest.json, whose c3_experience_memory.py hash predates the final energy_cost logging correction). IMPORTANT: a filesystem-level sha256sum of src/swarm_simulate/swarm_baseline.py on this Windows working tree does NOT match this hash, because that file currently has CRLF line endings on disk while Git normalizes to LF on add/commit (core.autocrlf) -- verified directly (`git show :src/swarm_simulate/swarm_baseline.py | sha256sum`) before freezing. main.py and c3_experience_memory.py were already LF on disk, so their disk and index hashes agree. Always verify against `git show <ref>:<path> | sha256sum`, never a plain filesystem hash, for this repository. Only src/swarm_simulate/c3_experience_memory.py's hash differs from the candidate manifest; all 12 other files are unchanged. This 13-file set was determined by tracing swarm_baseline.py's actual imports (docs/C3_RESEARCH_PRE_FREEZE_VALIDATION_REPORT.md Section B) -- home_observation.py and nest_beacon_hardware.py are genuinely imported/used (Home confirmation, common to C1/C2/C3 alike) and were confirmed missing from main.py's per-run snapshot_sources() list, then added there (a provenance-only fix, verified zero behavior change).",
+  "config_classification": {
+    "STATIC_RESEARCH_CONFIG": {
+      "config/robot_world.yaml": "8488b4425e939f9d1bc88716358265fc1e507d238789c078fa3c33ad5836ca0d",
+      "config/resource_harvesting_config.json": "096cc6f002cd699ec030de23ad5228d6fd0ae5c2daf1eaac52c8df366764200c"
+    },
+    "REFERENCE_ONLY_CONFIG": {
+      "config/nest_beacon_hardware_profile.json": "ee325474cabfb4cd5f5fe4822603723123e16074ba4d5eb58a15c77cfd9746a6"
+    },
+    "reference_only_note": "config/nest_beacon_hardware_profile.json is read at runtime only by tests/validate_esp32_nest_beacon_rf.py, never by the simulation control path -- the authoritative runtime values are the Python constant NODEMCU_ESP32_WROOM32_PROFILE in nest_beacon_hardware.py (hashed above under source_sha256). config/maze_design.json is referenced nowhere in src/ and is not part of any behavioral or config path -- not classified here.",
+    "GENERATED_RUNTIME_CONFIG_NOT_CANONICAL": [
+      "config/robot_world_runtime.yaml",
+      "config/robot_world_runtime_<batch_run_id>.yaml"
+    ],
+    "generated_runtime_note": "Rewritten by every run from config/robot_world.yaml plus the run's active energy endpoint; deleted at process exit when a batch_run_id is set. Never hashed or treated as canonical."
+  },
+  "wm_em_boundary": {
+    "working_memory": "current-cycle only; reset every cycle via start_cycle(); records ACTUAL executed motion (moved/heading_delta) every tick regardless of who issued the command; sole RETURN_HOME navigation authority -- Experience Memory is never consulted during RETURN_HOME.",
+    "experience_memory": "private per Scout, never shared/read cross-Scout, no colony-shared EM, no Exchange path active; persists across cycles (never reset by WM's cycle boundary); used only for OUTBOUND route selection/replay/improvement -- never for RETURN_HOME."
+  },
+  "experience_lifecycle": {
+    "HARVEST_COMPLETE": "outbound WM breadcrumb snapshot frozen into scout.em_frozen_outbound_route (before any RETURN_HOME tick can mutate WM) -- this is the Blocker-1 correctness fix from C3_EXPERIENCE_MEMORY_MECHANISM_AUDIT.md",
+    "RETURN_HOME": "WM mutates normally (pop_if_reached/skip_unreachable) -- unaffected by and unrelated to the frozen EM snapshot",
+    "NEST_REACHED": "physical Home-region + RSSI confirmation only (common infrastructure, unchanged from C1/C2)",
+    "DELIVER": "the frozen outbound snapshot (never a live re-read of working_memory.entries) is loop-pruned then passed to validate_and_store() for full-cycle validation"
+  },
+  "persistent_em_odometry": {
+    "representation": "private local SE(2) (x_m, y_m, heading_rad) per Scout, never reset by WM's cycle boundary",
+    "integrated_from": ["moved", "heading_delta"],
+    "privileged_information_note": "moved/heading_delta are the SAME per-tick scalars already computed once for WM's own dead-reckoning (sourced from the same simulation-fidelity idealized pose read WM already uses) -- no new privileged simulator-absolute-pose read is introduced for EM. No global map, no global Resource/Nest coordinates, no shortest-path computation anywhere in EM logic (verified: c3_experience_memory.py has zero environment dependency)."
+  },
+  "fixed_c3_parameters": {
+    "em_max_records_per_scout": 4,
+    "loop_prune_tolerance_m": 0.28,
+    "loop_prune_minimum_segment_breadcrumbs": 6,
+    "loop_prune_max_passes": 3,
+    "route_replacement_epsilon_m": 0.05,
+    "shortcut_lookahead_n": 4,
+    "confidence_initial": 0.50,
+    "confidence_success_increment": 0.10,
+    "confidence_success_ceiling": 1.00,
+    "confidence_failure_penalty": 0.20,
+    "confidence_floor": 0.10,
+    "selection_rule": "max(confidence, resource_score) -- lexicographic, confidence first",
+    "resource_score_formula": "harvest_rate_observed / max(outbound_path_length_m + energy_cost, 1e-9)",
+    "best_route_replacement_rule": "candidate must complete full-cycle validation AND candidate_distance < stored.best_path_distance_m - route_replacement_epsilon_m (OUTBOUND odometric path length only -- resource_score/energy_cost never enter this comparison; longer candidates are rejected; no global shortest-path calculation anywhere)",
+    "shortcut_semantics": "bounded/local lookahead only; every tick re-evaluates the same per-tick ToF/collision safety gate (_forward_body_clearance_safe) used by every other movement decision; may succeed (reach the waypoint) or abort (bounded stuck-tick limit); EXPERIENCE_SHORTCUT_SUCCESS (navigation success, reached the waypoint) is kept strictly separate from EXPERIENCE_SHORTCUT_IMPROVED_ROUTE/EXPERIENCE_SHORTCUT_NO_IMPROVEMENT (shortcut_distance_saved_m > 0 / <= 0, actual measured distance improvement) -- reaching a waypoint is not by itself proof of a shorter route",
+    "shortcut_fallback_blacklist": {
+      "field": "ScoutExperienceMemory.blocked_shortcut_pairs",
+      "key": "(source_waypoint_index, target_waypoint_index)",
+      "scope": "current replay episode only",
+      "reset_at": ["start_cycle()", "abandon_replay()"],
+      "behavior": "after an EXPERIENCE_SHORTCUT_ABORT, the identical (source, target) pair is not immediately retried; ordinary waypoint-by-waypoint replay resumes; a later, different shortcut candidate (different key, e.g. after the pointer advances) remains eligible and is evaluated fresh; a shortcut abort alone never changes Confidence or touches any ExperienceRecord"
+    }
+  },
+  "energy_semantics": {
+    "resource_score_energy_cost": "FULL-CYCLE observed Robot Energy expenditure (em_cycle_start_internal_energy - internal_energy at DELIVER); feeds Resource Score (a selection tie-breaker) only",
+    "best_route_quality": "OUTBOUND odometric path length ONLY; energy_cost/resource_score never enter the best-route-replacement decision",
+    "separation_statement": "These two concepts are intentionally kept independent and must not be conflated in later analysis."
+  },
+  "logging_schema": {
+    "status": "COMPLETE",
+    "note": "experience_memory_events.csv's energy_cost column is populated for all four validate_and_store event types (EXPERIENCE_CREATED, EXPERIENCE_BEST_ROUTE_REPLACED, EXPERIENCE_ROUTE_REJECTED, EXPERIENCE_UPDATED) as of the final logging correction (docs/C3_EXPERIENCE_MEMORY_FINAL_LOGGING_CHECK.md) -- reconciled bit-for-bit against raw Robot Energy accounting in the DEV re-verification (16/16 applicable DEV cycle-table rows populated). This is a logging-only change; C3_DEV_POSTFIX2 (pre-fix) and C3_DEV_POSTFIX3 (post-fix) swarm_trajectory.csv are byte-identical for all 3 DEV seeds, proving zero behavioral/RNG/control-flow change.",
+    "event_schema": "experience_memory_events.csv, one row per event (never per-tick): EXPERIENCE_CREATED, EXPERIENCE_SELECTED, EXPERIENCE_UPDATED, EXPERIENCE_BEST_ROUTE_REPLACED, EXPERIENCE_ROUTE_REJECTED, EXPERIENCE_EVICTED, EXPERIENCE_LOOP_PRUNED, EXPERIENCE_SHORTCUT_ATTEMPT, EXPERIENCE_SHORTCUT_SUCCESS, EXPERIENCE_SHORTCUT_IMPROVED_ROUTE, EXPERIENCE_SHORTCUT_NO_IMPROVEMENT, EXPERIENCE_SHORTCUT_ABORT, EXPERIENCE_REPLAY_ABORT"
+  },
+  "rng_semantics": {
+    "em_rng_calls": 0,
+    "statement": "c3_experience_memory.py makes zero references to random/rng anywhere in the module (confirmed by grep); the EM branches of swarm_baseline.py likewise make zero random/scout.rng calls. EM is fully deterministic given the same moved/heading_delta inputs. C1/C2 RNG call order is unchanged with EM OFF -- independently proven by the byte-identical C1/C2 regression after every C3 change made across this freeze's development history, most recently after the final logging correction."
+  },
+  "termination_semantics": {
+    "statement": "MISSION_SUCCESS / COLONY_FAILURE_ALL_DEPLETED / TIME_LIMIT_REACHED classification, Nest Energy target check, Home confirmation, and ToF collision safety are defined once and shared identically across C1/C2/C3 with zero experience_memory_enabled/working_memory_enabled conditionals around any of this logic. C3 does not redefine any of these rules.",
+    "mission_mode": "research",
+    "nest_energy_target": 6,
+    "horizon_s": 3600
+  },
+  "canonical_final_seeds_R01_R20": {
+    "R01": 82784102, "R02": 98386804, "R03": 358777504, "R04": 385197017,
+    "R05": 413997162, "R06": 517647040, "R07": 565425870, "R08": 711213266,
+    "R09": 1055674384, "R10": 1116278677, "R11": 1173346196, "R12": 1191607443,
+    "R13": 1308983833, "R14": 1399633088, "R15": 1672527435, "R16": 1710654405,
+    "R17": 1729431144, "R18": 1759674302, "R19": 1763236383, "R20": 1985724812
+  },
+  "canonical_seed_note": "Identical to C1/C2's canonical set (config/c1_c2_research_freeze_manifest.json), confirmed by direct comparison, required for matched cross-condition comparison. NOT run as of this freeze.",
+  "dev_seeds_never_used_for_final_data": [2118334751, 920265301, 652974033],
+  "execution_policy": "SERIAL_ONLY",
+  "execution_policy_note": "Pre-freeze testing (docs/C3_RESEARCH_PRE_FREEZE_VALIDATION_REPORT.md Section G/H) demonstrated that concurrent processes sharing a colliding SWARM_RUN_ID race on the shared config/robot_world_runtime_{batch_run_id}.yaml path -- sometimes crashing, sometimes completing with no error (a 'no crash' outcome gives no positive assurance against silent corruption). Concurrent processes with genuinely unique SWARM_RUN_ID values were proven clean, but the code enforces no protection against a collision. For irreplaceable final R01-R20 data, execution must be SERIAL (one run in flight at a time). Every run still requires its own unique output directory and run ID even under serial execution.",
+  "known_limitations": [
+    "simulation_odometry_is_currently_idealized_noiseless",
+    "real_encoder_odometry_will_accumulate_drift_not_modeled_here",
+    "experience_memory_is_private_per_scout_no_colony_shared_em",
+    "no_experience_exchange_c4_c5_not_implemented",
+    "no_artificial_internal_hormone_c6_not_implemented",
+    "no_global_map_no_global_shortest_path",
+    "shortcut_is_local_bounded_lookahead_n4_and_may_fail",
+    "only_experiences_actually_learned_and_full_cycle_validated_can_improve_routes",
+    "shortcut_fallback_blacklist_is_episode_local_a_permanently_blocked_shortcut_target_will_be_reattempted_fresh_every_new_replay_episode_this_is_intended_per_approved_design_not_a_defect",
+    "execution_must_be_serial_for_final_data_collection_see_execution_policy",
+    "not_every_return_must_succeed_pre_existing_c1_c2_return_home_behavior_unaffected_by_em"
+  ],
+  "provenance_notes": {
+    "audit_chain": [
+      "docs/C3_EXPERIENCE_MEMORY_DESIGN_AUDIT.md",
+      "docs/C3_EXPERIENCE_MEMORY_DESIGN_AMENDMENT_ROUTE_IMPROVEMENT.md",
+      "docs/C3_EXPERIENCE_MEMORY_FINAL_DESIGN_CLARIFICATION.md",
+      "docs/C3_EXPERIENCE_MEMORY_INTER_CYCLE_HEADING_AUDIT.md",
+      "docs/C3_EXPERIENCE_MEMORY_PERSISTENT_SE2_ODOMETRY_DESIGN.md",
+      "docs/C3_EXPERIENCE_MEMORY_IMPLEMENTATION_DEV_REPORT.md",
+      "docs/C3_EXPERIENCE_MEMORY_MECHANISM_AUDIT.md",
+      "docs/C3_EXPERIENCE_MEMORY_SHORTCUT_FALLBACK_CORRECTION.md",
+      "docs/C3_RESEARCH_PRE_FREEZE_VALIDATION_REPORT.md",
+      "docs/C3_DEV_RESULT_REVIEW.md",
+      "docs/C3_EXPERIENCE_MEMORY_FINAL_LOGGING_CHECK.md"
+    ],
+    "superseded_candidate_manifest": "config/c3_research_freeze_candidate_manifest.json (PRE-FREEZE / NON-AUTHORITATIVE, preserved unchanged as historical evidence only -- its c3_experience_memory.py hash predates the final energy_cost logging correction)"
+  },
+  "statement": "This is the AUTHORITATIVE C3 (Experience Memory) research freeze. FINAL C3 R01-R20 HAVE NOT BEEN EXECUTED AS OF THIS FREEZE. Final C3 data must be generated from this exact frozen commit/tag (research-c3-experience-memory-v1), executed SERIAL_ONLY, using the canonical_final_seeds_R01_R20 above."
+}

@@ -23,6 +23,10 @@ from energy_sensor import RandomEndpointEnergySensor
 from irsim_range_sensor import IRSimDirectionalRangeSensor
 from motion_types import RobotPose
 from c2_working_memory import CycleWorkingMemory, wrap as _wm_wrap
+from c3_experience_memory import (
+    SE2Pose as _EMPose, ScoutExperienceMemory, prune_loops as _em_prune_loops,
+    path_length as _em_path_length, transform_route as _em_transform_route,
+)
 from nest_beacon_hardware import NODEMCU_ESP32_WROOM32_PROFILE, SimulatedNestRSSIModel
 from home_observation import HomeObservation, HomeConfirmationPolicy
 
@@ -145,6 +149,67 @@ class ScoutState:
     # Home-region containment check and the RSSI Home-confirmation
     # threshold; see BaselineSwarmRunner._environment_home_confirmed.
     boot_home_confirmed: bool = False
+    # ---- C3 only. When disabled this object remains None and nothing below
+    # is ever read by any C1/C2 branch, preserving their action/RNG sequence
+    # exactly -- same discipline as `working_memory` above. See
+    # docs/C3_EXPERIENCE_MEMORY_PERSISTENT_SE2_ODOMETRY_DESIGN.md.
+    experience_memory: ScoutExperienceMemory | None = None
+    # Persistent (NEVER cycle-reset) local SE(2) odometry accumulator,
+    # EM-private. Built only from the same per-tick moved/heading_delta
+    # values already computed for WM's own use -- never reads simulator
+    # ground-truth pose directly. See PERSISTENT_SE2_ODOMETRY_DESIGN.md
+    # Sections A-C.
+    em_odom_x_m: float = 0.0
+    em_odom_y_m: float = 0.0
+    em_odom_heading_rad: float = 0.0
+    # Snapshot of internal_energy at this cycle's start_cycle(), used only
+    # to compute route_energy_cost at DELIVER (current cycle's own energy
+    # spend, not a route/decision input).
+    em_cycle_start_internal_energy: float = 0.0
+    # Which stored resource tag (if any) HARVEST_COMPLETE captured this
+    # cycle, read once at DELIVER before scout.harvest_resource_id is
+    # cleared by the existing (unmodified) DELIVER handler.
+    em_pending_resource_tag: str | None = None
+    # C3 Mechanism Correctness Audit fix (Blocker 1): the outbound WM
+    # breadcrumb route as a plain-tuple COPY, frozen at the HARVEST_COMPLETE
+    # tick -- i.e. before scout.phase becomes "RETURN_HOME" and before any
+    # RETURN_HOME tick can call memory.pop_if_reached()/skip_unreachable(),
+    # both of which mutate (pop from) the live working_memory.entries list
+    # during retrace. Reading scout.working_memory.entries again at DELIVER
+    # time (the previous, incorrect approach) observes an arbitrary partial
+    # remnant of the outbound path, not the genuine outbound route -- see
+    # docs/C3_EXPERIENCE_MEMORY_MECHANISM_AUDIT.md Section B. None whenever
+    # experience_memory_enabled is False; never read outside that branch.
+    em_frozen_outbound_route: list[tuple[float, float]] | None = None
+    # EM-guided-EXPLORE replay bookkeeping (current-actuator-maneuver state
+    # only, same kind as wm_target_lock/return_obstacle_escape_* above; all
+    # cleared at cycle boundaries and read only inside the
+    # experience_memory_enabled branch of _explore_command).
+    em_target_lock: tuple[float, float] | None = None
+    em_target_lock_x_m: float = 0.0
+    em_target_lock_y_m: float = 0.0
+    em_stuck_ticks: int = 0
+    em_shortcut_target_index: int | None = None
+    # C3 Mechanism Correctness Audit fix (Blocker 3): distance-improvement
+    # bookkeeping for the CURRENT shortcut attempt only, all reset at
+    # attempt-start and consumed once at success/abort. em_shortcut_start_*
+    # is the Scout's own physical (WM-frame) position at the tick the
+    # attempt began; em_shortcut_start_pointer is the stored-route index the
+    # Scout was normally heading toward before the shortcut skipped ahead;
+    # em_shortcut_travelled_m accumulates actual per-tick `moved` (the same
+    # scalar already used for energy accounting) for every tick the Scout
+    # spends pursuing the shortcut target -- never a straight-line estimate,
+    # so any detour/safety-gate motion during the attempt is included.
+    em_shortcut_start_x_m: float = 0.0
+    em_shortcut_start_y_m: float = 0.0
+    em_shortcut_start_pointer: int = 0
+    em_shortcut_travelled_m: float = 0.0
+    # Structured EM log events emitted by _em_guided_explore_command this
+    # tick, drained and written to experience_memory_events.csv by run()'s
+    # main loop (the same "ScoutState as the mutable channel back to run()'s
+    # own CSV writers" pattern already used throughout this file -- commands
+    # themselves never touch a CSV writer directly).
+    em_log_events: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -222,6 +287,7 @@ class BaselineSwarmRunner:
         internal_energy_capacity: float = 3.0, initial_internal_energy: float = 3.0,
         energy_cost_per_encoder_distance: float = 0.01,
         working_memory_enabled: bool = False,
+        experience_memory_enabled: bool = False,
     ) -> None:
         if scout_count < 2:
             raise ValueError("Baseline swarm requires at least two Scouts")
@@ -241,6 +307,12 @@ class BaselineSwarmRunner:
         self.initial_internal_energy = float(initial_internal_energy)
         self.energy_cost_per_encoder_distance = float(energy_cost_per_encoder_distance)
         self.working_memory_enabled = bool(working_memory_enabled)
+        # C3 requires WM ON (see experiment_modes.py's EXPERIENCE_MEMORY
+        # config); EM must never be reachable while WM is off, so this is a
+        # hard invariant, not a silent auto-enable.
+        if experience_memory_enabled and not working_memory_enabled:
+            raise ValueError("experience_memory_enabled requires working_memory_enabled")
+        self.experience_memory_enabled = bool(experience_memory_enabled)
         self.nest_energy = 0.0
         self.gross_delivered_energy = 0.0
         self.total_nest_withdrawal = 0.0
@@ -370,6 +442,11 @@ class BaselineSwarmRunner:
                 internal_energy=self.initial_internal_energy,
                 minimum_internal_energy=self.initial_internal_energy,
                 working_memory=CycleWorkingMemory(enabled=self.working_memory_enabled),
+                experience_memory=(
+                    ScoutExperienceMemory(enabled=self.experience_memory_enabled, scout_id=i)
+                    if self.experience_memory_enabled else None
+                ),
+                em_cycle_start_internal_energy=self.initial_internal_energy,
             )
             for i in range(self.scout_count)
         ]
@@ -689,6 +766,203 @@ class BaselineSwarmRunner:
                 return False
         return True
 
+    _EM_WAYPOINT_TOLERANCE_M = 0.28  # matches CycleWorkingMemory.pop_if_reached's own default tolerance
+
+    def _em_guided_explore_command(self, scout: ScoutState, snapshot, sensor) -> tuple[float, float, str] | None:
+        """C3 only. Physically drive toward the Scout's own selected,
+        SE(2)-transformed Experience route, with a bounded local shortcut
+        lookahead (amendment doc Section B/C). Reads only the LIVE
+        current-cycle WM pose (memory.x_m/y_m/heading_rad) -- the same
+        already-permitted read the WM-retrace branch of _return_command
+        uses -- never simulator ground-truth pose. Returns None to signal
+        "fall through to plain C2 EXPLORE this tick" (route exhausted or
+        replay abandoned); RETURN_HOME is never affected by anything here.
+        """
+        em = scout.experience_memory
+        memory = scout.working_memory
+        if em is None or memory is None or not em.active_route:
+            return None
+        cur_x, cur_y = memory.x_m, memory.y_m
+
+        target_index = (
+            scout.em_shortcut_target_index if scout.em_shortcut_target_index is not None
+            else em.active_route_pointer
+        )
+        target = em.current_target(target_index)
+        if target is None:
+            em.abandon_replay()
+            return None
+
+        if math.hypot(cur_x - target[0], cur_y - target[1]) <= self._EM_WAYPOINT_TOLERANCE_M:
+            was_shortcut = scout.em_shortcut_target_index is not None
+            if was_shortcut:
+                # Mechanism Correctness Audit fix (Blocker 3): compute the
+                # distance actually improved BEFORE commit_reach() advances
+                # the pointer -- reaching target_index is navigation success
+                # only; it is not by itself proof of a shorter route. Original
+                # = the stored-route distance the Scout would have walked
+                # from its own attempt-start position through every skipped
+                # waypoint up to target_index. Actual = physically travelled
+                # distance accumulated tick-by-tick for this attempt.
+                original_segment_distance = _em_path_length(
+                    [(scout.em_shortcut_start_x_m, scout.em_shortcut_start_y_m)]
+                    + em.active_route[scout.em_shortcut_start_pointer:target_index + 1]
+                )
+                actual_shortcut_distance = scout.em_shortcut_travelled_m
+                distance_saved = original_segment_distance - actual_shortcut_distance
+            em.commit_reach(target_index)
+            if was_shortcut:
+                em.shortcut_success_count += 1
+                scout.em_log_events.append({
+                    "event": "EXPERIENCE_SHORTCUT_SUCCESS", "experience_id": em.active_experience_id,
+                    "target_index": target_index,
+                })
+                # Distinct derived event -- only emitted when the shortcut
+                # actually saved distance (not merely reached the waypoint).
+                # EXPERIENCE_SHORTCUT_SUCCESS's existing meaning (navigation
+                # success) is left untouched above.
+                if distance_saved > 0.0:
+                    em.shortcut_distance_improved_count += 1
+                    scout.em_log_events.append({
+                        "event": "EXPERIENCE_SHORTCUT_IMPROVED_ROUTE", "experience_id": em.active_experience_id,
+                        "target_index": target_index,
+                        "original_segment_distance_m": original_segment_distance,
+                        "actual_shortcut_distance_m": actual_shortcut_distance,
+                        "shortcut_distance_saved_m": distance_saved,
+                    })
+                else:
+                    scout.em_log_events.append({
+                        "event": "EXPERIENCE_SHORTCUT_NO_IMPROVEMENT", "experience_id": em.active_experience_id,
+                        "target_index": target_index,
+                        "original_segment_distance_m": original_segment_distance,
+                        "actual_shortcut_distance_m": actual_shortcut_distance,
+                        "shortcut_distance_saved_m": distance_saved,
+                    })
+                scout.em_shortcut_travelled_m = 0.0
+            scout.em_shortcut_target_index = None
+            scout.em_target_lock = None
+            scout.em_stuck_ticks = 0
+            return 0.0, 0.0, "EM_WAYPOINT_REACHED"
+
+        # Progress/stuck tracking -- mirrors WM's own F3 route-reacquisition
+        # pattern exactly (same bounded-tick constant, same lock-and-measure
+        # shape), applied here to the EM-guided target instead.
+        if scout.em_target_lock != target:
+            scout.em_target_lock = target
+            scout.em_target_lock_x_m, scout.em_target_lock_y_m = cur_x, cur_y
+            scout.em_stuck_ticks = 0
+        else:
+            progressed = math.hypot(
+                cur_x - scout.em_target_lock_x_m, cur_y - scout.em_target_lock_y_m
+            ) >= memory.spacing_m
+            if progressed:
+                scout.em_target_lock_x_m, scout.em_target_lock_y_m = cur_x, cur_y
+                scout.em_stuck_ticks = 0
+            else:
+                scout.em_stuck_ticks += 1
+
+        if scout.em_stuck_ticks >= self.return_stationary_turn_limit:
+            if scout.em_shortcut_target_index is not None:
+                # Nested fallback (amendment doc Section E): abandon only
+                # the SHORTCUT attempt, fall back to plain waypoint-by-
+                # waypoint EM replay -- do NOT abandon EM guidance entirely.
+                em.shortcut_abort_count += 1
+                # Shortcut Fallback Correction: remember this exact
+                # (source_pointer, target_index) candidate failed, for the
+                # REST OF THIS REPLAY EPISODE ONLY (cleared by
+                # start_cycle()/abandon_replay() -- never persisted, never
+                # touches confidence/route/eviction). This is what stops the
+                # very next tick from immediately re-selecting the identical
+                # blocked shortcut below.
+                em.blocked_shortcut_pairs.add((scout.em_shortcut_start_pointer, target_index))
+                scout.em_log_events.append({
+                    "event": "EXPERIENCE_SHORTCUT_ABORT", "experience_id": em.active_experience_id,
+                    "target_index": target_index, "reason": "stuck_bounded_ticks",
+                })
+                scout.em_shortcut_target_index = None
+                scout.em_shortcut_travelled_m = 0.0
+                scout.em_target_lock = None
+                scout.em_stuck_ticks = 0
+                # Resolution tick: zero motion, same shape as every other
+                # resolution branch in this function (WAYPOINT_REACHED,
+                # ordinary REPLAY_ABORT). The NEXT call re-enters at the top
+                # with em_shortcut_target_index=None -- target_index/target
+                # resolve to the plain pointer target (ordinary
+                # waypoint-by-waypoint replay resumes), and the
+                # shortcut-selection block below will re-evaluate the SAME
+                # window but decline it via blocked_shortcut_pairs, instead
+                # of immediately re-attempting the identical candidate.
+                return 0.0, 0.0, "EM_SHORTCUT_ABORT_FALLBACK"
+            # Ordinary EM replay itself is stuck -- broader fallback: abandon
+            # EM guidance entirely for the rest of this cycle's outbound leg.
+            em.replay_abort_count += 1
+            scout.em_log_events.append({
+                "event": "EXPERIENCE_REPLAY_ABORT", "experience_id": em.active_experience_id,
+                "target_index": target_index, "reason": "stuck_bounded_ticks",
+            })
+            em.abandon_replay()
+            scout.em_target_lock = None
+            scout.em_stuck_ticks = 0
+            return None
+
+        # Bounded local shortcut selection (fixed N, not tuned) -- only
+        # attempted when not already mid-attempt/mid-recovery for the
+        # current target (a fresh lock just started this tick).
+        if scout.em_shortcut_target_index is None and scout.em_stuck_ticks == 0:
+            window = em.lookahead_window()
+            # Shortcut Fallback Correction: never immediately re-attempt a
+            # (source_pointer, target_index) candidate that already aborted
+            # during THIS replay episode -- falls through to the plain
+            # pointer target below instead. Cleared every new episode
+            # (start_cycle) and on abandonment; never a long-term or
+            # cross-cycle blacklist, never touches confidence/Experience
+            # records.
+            if (
+                window and window[-1] != em.active_route_pointer
+                and (em.active_route_pointer, window[-1]) not in em.blocked_shortcut_pairs
+            ):
+                scout.em_shortcut_target_index = window[-1]
+                # Mechanism Correctness Audit fix (Blocker 3): freeze the
+                # attempt's own start position/pointer/odometer HERE, before
+                # any shortcut-attempt motion occurs, so success-time
+                # distance-saved computation compares against the Scout's
+                # actual state at attempt start (not some later tick).
+                scout.em_shortcut_start_x_m, scout.em_shortcut_start_y_m = cur_x, cur_y
+                scout.em_shortcut_start_pointer = em.active_route_pointer
+                scout.em_shortcut_travelled_m = 0.0
+                em.shortcut_attempt_count += 1
+                scout.em_log_events.append({
+                    "event": "EXPERIENCE_SHORTCUT_ATTEMPT", "experience_id": em.active_experience_id,
+                    "target_index": scout.em_shortcut_target_index,
+                })
+                target_index = scout.em_shortcut_target_index
+                target = em.current_target(target_index)
+                scout.em_target_lock = None
+                scout.em_stuck_ticks = 0
+
+        # Movement arbitration toward `target` -- deliberately the SAME
+        # two-step shape (rotate-if-misaligned, else forward-if-clear) as
+        # the WM-retrace branch of _return_command; ToF safety
+        # (_forward_body_clearance_safe) is re-evaluated fresh every tick
+        # regardless of whether `target` is the plain next waypoint or a
+        # farther shortcut candidate -- choosing a farther target changes
+        # only the desired heading, never how many safety checks run
+        # (see INTER_CYCLE_HEADING_AUDIT.md Section G / amendment doc E-F).
+        dx, dy = target[0] - cur_x, target[1] - cur_y
+        desired_heading = math.atan2(dy, dx)
+        heading_error = _wm_wrap(desired_heading - memory.heading_rad)
+        if abs(heading_error) > math.radians(22.5):
+            self._start_turn(scout, 1.0 if heading_error > 0.0 else -1.0, "EM_RETRACE_TURN_45")
+            return self._continue_turn(scout)
+        if self._forward_body_clearance_safe(snapshot, sensor):
+            return self.linear_speed_mps, 0.0, "EM_RETRACE_FORWARD"
+        # Blocked: this DEV-phase implementation uses the same generic local
+        # escape C1 already has, rather than porting WM/Return's S4
+        # committed-escape nuance to EM -- a documented simplification (see
+        # the implementation report), not a silent omission.
+        scout.blocked_count += 1
+        return self._begin_clear_side_turn(scout, snapshot, "EM_OBSTACLE_ESCAPE_TURN_45")
+
     def _explore_command(self, scout: ScoutState, snapshot, reading, sensor) -> tuple[float, float, str]:
         if scout.recovery_stage:
             return self._contact_recovery_command(scout, snapshot)
@@ -712,6 +986,15 @@ class BaselineSwarmRunner:
         # a safe forward direction, then its state is immediately discarded.
         if scout.escape_direction != 0.0:
             return self._obstacle_escape_command(scout, snapshot)
+        # C3 only: attempt EM-guided outbound movement before falling back to
+        # plain C2 light-field/random exploration. Gated so this branch is
+        # unreachable (condition is False before scout.experience_memory is
+        # even evaluated) for C1 and C2 -- their action/RNG sequence is
+        # provably unaffected. See PERSISTENT_SE2_ODOMETRY_DESIGN.md.
+        if self.experience_memory_enabled and scout.experience_memory is not None:
+            em_result = self._em_guided_explore_command(scout, snapshot, sensor)
+            if em_result is not None:
+                return em_result
         # A SOLAR_TURN_45 primitive that just completed must not be
         # immediately followed by another solar-guidance arbitration: at a
         # position where LEFT/RIGHT solar intensity is nearly equal, a
@@ -1092,6 +1375,7 @@ class BaselineSwarmRunner:
         robot_energy_file = (self.run_dir / "robot_energy_timeline.csv").open("w", newline="", encoding="utf-8")
         transition_file = (self.run_dir / "state_transitions.csv").open("w", newline="", encoding="utf-8")
         wm_file = (self.run_dir / "working_memory_events.csv").open("w", newline="", encoding="utf-8")
+        em_file = (self.run_dir / "experience_memory_events.csv").open("w", newline="", encoding="utf-8")
         trajectory_writer = csv.DictWriter(trajectory, fieldnames=[
             "sim_time_s", "scout_id", "trip_id", "cycle_id", "phase", "x_m", "y_m", "heading_deg", "action",
             "linear_velocity_mps", "angular_velocity_radps", "front_m", "left_m", "right_m", "solar_max",
@@ -1110,7 +1394,28 @@ class BaselineSwarmRunner:
         robot_energy_writer = csv.DictWriter(robot_energy_file, fieldnames=["sim_time_s", "scout_id", "trip_id", "cycle_id", "phase", "internal_energy", "energy_before", "energy_after", "energy_consumed", "event"])
         transition_writer = csv.DictWriter(transition_file, fieldnames=["sim_time_s", "seed", "scout_id", "trip_id", "cycle_id", "previous_state", "new_state", "reason"])
         wm_writer = csv.DictWriter(wm_file, fieldnames=["sim_time_s", "seed", "scout_id", "cycle_id", "operation", "wm_size", "detail"])
-        trajectory_writer.writeheader(); event_writer.writeheader(); trip_writer.writeheader(); energy_timeline_writer.writeheader(); robot_energy_writer.writeheader(); transition_writer.writeheader(); wm_writer.writeheader()
+        em_writer = csv.DictWriter(em_file, fieldnames=[
+            "sim_time_s", "seed", "scout_id", "cycle_id", "event", "experience_id", "local_resource_tag",
+            "source_cycle_id", "old_route_length_m", "candidate_route_length_m", "new_route_length_m",
+            "distance_saved_m", "route_length_m", "energy_cost", "resource_score",
+            "confidence_before", "confidence_after", "target_index", "reason", "detail",
+            # Mechanism Correctness Audit fix (Blocker 3): shortcut
+            # navigation-success vs actual-distance-improvement. Populated
+            # only on EXPERIENCE_SHORTCUT_IMPROVED_ROUTE/
+            # EXPERIENCE_SHORTCUT_NO_IMPROVEMENT rows.
+            "original_segment_distance_m", "actual_shortcut_distance_m", "shortcut_distance_saved_m",
+        ])
+        trajectory_writer.writeheader(); event_writer.writeheader(); trip_writer.writeheader(); energy_timeline_writer.writeheader(); robot_energy_writer.writeheader(); transition_writer.writeheader(); wm_writer.writeheader(); em_writer.writeheader()
+
+        def _log_em_events(scout_id: int, cycle_id: int, events: list[dict]) -> None:
+            for ev in events:
+                row = {
+                    "sim_time_s": round(float(self.env.time), 6), "seed": self.seed,
+                    "scout_id": scout_id, "cycle_id": cycle_id,
+                }
+                row.update(ev)
+                row["event"] = ev.get("event", "")
+                em_writer.writerow(row)
         coverage: dict[int, set[tuple[int, int]]] = {i: set() for i in range(self.scout_count)}
         for scout in self.scouts:
             scout.previous_pose = self._pose(self.env, scout.scout_id)
@@ -1158,6 +1463,19 @@ class BaselineSwarmRunner:
                 scout.working_memory.start_cycle(scout.cycle_id)
                 scout.wm_last_logged_target_size = None
                 wm_writer.writerow({"sim_time_s": 0.0, "seed": self.seed, "scout_id": scout.scout_id, "cycle_id": scout.cycle_id, "operation": "WM_RESET", "wm_size": scout.working_memory.size, "detail": "cycle_start_local_origin"})
+            if self.experience_memory_enabled and scout.experience_memory is not None:
+                scout.em_cycle_start_internal_energy = scout.internal_energy
+                scout.em_target_lock = None; scout.em_stuck_ticks = 0; scout.em_shortcut_target_index = None
+                selection = scout.experience_memory.start_cycle(
+                    scout.cycle_id, _EMPose(scout.em_odom_x_m, scout.em_odom_y_m, scout.em_odom_heading_rad),
+                )
+                if selection.get("selected"):
+                    _log_em_events(scout.scout_id, scout.cycle_id, [{
+                        "event": "EXPERIENCE_SELECTED", "experience_id": selection["experience_id"],
+                        "local_resource_tag": selection["local_resource_tag"],
+                        "confidence_before": selection["confidence"], "resource_score": selection["resource_score"],
+                        "reason": selection["reason"],
+                    }])
             event_writer.writerow({"sim_time_s": 0.0, "scout_id": scout.scout_id, "trip_id": 1,
                                    "event": "SCOUT_START", "detail": "independent local-reactive baseline"})
             robot_energy_writer.writerow({"sim_time_s": 0.0, "scout_id": scout.scout_id,
@@ -1244,6 +1562,17 @@ class BaselineSwarmRunner:
                 pose = self._pose(self.env, scout.scout_id)
                 moved = math.hypot(pose.x_m - scout.previous_pose.x_m, pose.y_m - scout.previous_pose.y_m)
                 turned = abs(_wrap(pose.theta_rad - scout.previous_pose.theta_rad)) > 1e-7
+                # Mechanism Correctness Audit fix (Blocker 3): accumulate
+                # actual travelled distance for the shortcut attempt this
+                # tick's motion was commanded under (em_shortcut_target_index
+                # reflects the state _command_for just left the Scout in,
+                # covering both the attempt-start tick and every subsequent
+                # in-flight tick; the arrival/abort-detection tick itself
+                # commands zero motion, so nothing is missed or double-
+                # counted -- see docs/C3_EXPERIENCE_MEMORY_MECHANISM_AUDIT.md
+                # Section D).
+                if self.experience_memory_enabled and scout.em_shortcut_target_index is not None:
+                    scout.em_shortcut_travelled_m += moved
                 # Wheel-path proxy from the executed differential command:
                 # linear path plus in-place wheel travel. This is common
                 # energy physics and never feeds a strategic C1 decision.
@@ -1355,6 +1684,15 @@ class BaselineSwarmRunner:
                         cycle_id=scout.cycle_id,
                         record_breadcrumb=scout.phase in {"EXPLORE", "HARVEST"},
                     )
+                # C3 only: persistent, NEVER-cycle-reset EM odometry accumulator.
+                # Consumes the exact same moved/heading_delta scalars already
+                # computed above for WM -- no new sensor read, no simulator
+                # ground-truth pose access from this point on. See
+                # PERSISTENT_SE2_ODOMETRY_DESIGN.md Sections A-C.
+                if self.experience_memory_enabled:
+                    scout.em_odom_heading_rad = _wm_wrap(scout.em_odom_heading_rad + heading_delta)
+                    scout.em_odom_x_m += moved * math.cos(scout.em_odom_heading_rad)
+                    scout.em_odom_y_m += moved * math.sin(scout.em_odom_heading_rad)
                 scout.previous_pose = pose
                 # Passive research metric only.  Restore the historical
                 # maze-scale 0.50 m reporting bin; this never feeds control.
@@ -1400,6 +1738,28 @@ class BaselineSwarmRunner:
                                            "trip_id": scout.trip_id, "event": "HARVEST_ACTIVE",
                                            "detail": f"resource_id={scout.harvest_resource_id}; carried_energy={scout.carried_harvest_energy:.6f}"})
                 elif action == "HARVEST_COMPLETE":
+                    # C3 only: capture the near-field-observed resource tag
+                    # NOW, before _command_for's own DELIVER handling clears
+                    # scout.harvest_resource_id back to None. This is the
+                    # SAME tag already logged here for C1/C2 -- no new read.
+                    if self.experience_memory_enabled:
+                        scout.em_pending_resource_tag = scout.harvest_resource_id
+                        # Mechanism Correctness Audit fix (Blocker 1): freeze
+                        # the outbound route HERE. This event fires on the
+                        # same tick _command_for set scout.phase =
+                        # "RETURN_HOME" (see the HARVEST branch above) --
+                        # strictly before any RETURN_HOME tick has had a
+                        # chance to run _return_command and pop WM entries.
+                        # scout.working_memory.entries is therefore still the
+                        # full, untouched outbound breadcrumb stack. Copied
+                        # as plain (x_m, y_m) tuples -- the live WMEntry
+                        # objects/list are never referenced afterward.
+                        if scout.working_memory is not None:
+                            scout.em_frozen_outbound_route = [
+                                (e.x_m, e.y_m) for e in scout.working_memory.entries
+                            ]
+                        else:
+                            scout.em_frozen_outbound_route = None
                     event_writer.writerow({"sim_time_s": round(float(self.env.time), 6), "scout_id": scout.scout_id,
                                            "trip_id": scout.trip_id, "event": "HARVEST_COMPLETE",
                                            "detail": f"resource_id={scout.harvest_resource_id}; carried_energy={scout.carried_harvest_energy:.6f}; harvest_elapsed_s={scout.harvest_elapsed_s:.6f}"})
@@ -1413,6 +1773,20 @@ class BaselineSwarmRunner:
                                            "trip_id": scout.trip_id, "event": "NEST_REACHED",
                                            "detail": "physical_home_region_and_rssi_confirmed"})
                 elif action == "DELIVER":
+                    # C3 only: consume the outbound route ALREADY frozen at
+                    # this cycle's HARVEST_COMPLETE tick (Mechanism
+                    # Correctness Audit fix, Blocker 1). scout.working_memory
+                    # .entries must NOT be re-read here: by DELIVER time it
+                    # has passed through every RETURN_HOME tick's
+                    # pop_if_reached()/skip_unreachable() calls and holds an
+                    # arbitrary un-popped remnant, not the genuine outbound
+                    # path. em_energy_cost is still computed fresh here --
+                    # it is this cycle's own energy spend, unaffected by WM
+                    # mutation.
+                    em_candidate_route = scout.em_frozen_outbound_route
+                    em_energy_cost = 0.0
+                    if self.experience_memory_enabled and scout.experience_memory is not None:
+                        em_energy_cost = max(0.0, scout.em_cycle_start_internal_energy - scout.internal_energy)
                     delivered_trip_id = scout.trip_id - 1
                     nest_energy_before = self.nest_energy
                     delivered_energy = scout.last_delivered_energy
@@ -1471,13 +1845,66 @@ class BaselineSwarmRunner:
                             wm_writer.writerow({"sim_time_s": round(float(self.env.time), 6), "seed": self.seed, "scout_id": scout.scout_id, "cycle_id": delivered_trip_id, "operation": "WM_RESET", "wm_size": 0, "detail": "cycle_completed"})
                             memory.start_cycle(scout.cycle_id)
                             wm_writer.writerow({"sim_time_s": round(float(self.env.time), 6), "seed": self.seed, "scout_id": scout.scout_id, "cycle_id": scout.cycle_id, "operation": "WM_RESET", "wm_size": memory.size, "detail": "next_cycle_local_origin"})
+                        # C3 only: full-cycle validation (this cycle really
+                        # DELIVERed) THEN selection for the new cycle. Order
+                        # matters: validate the OLD cycle's result (reading
+                        # experience_memory.active_experience_id, which
+                        # still refers to the cycle that just completed)
+                        # before start_cycle() below clears it for the new one.
+                        if (self.experience_memory_enabled and scout.experience_memory is not None
+                                and em_candidate_route is not None and scout.em_pending_resource_tag):
+                            pruned_route, removed = _em_prune_loops(em_candidate_route)
+                            if removed:
+                                scout.experience_memory.loop_prune_count += 1
+                                _log_em_events(scout.scout_id, delivered_trip_id, [{
+                                    "event": "EXPERIENCE_LOOP_PRUNED",
+                                    "old_route_length_m": _em_path_length(em_candidate_route),
+                                    "new_route_length_m": _em_path_length(pruned_route),
+                                    "detail": f"breadcrumbs_removed={removed}",
+                                }])
+                            result = scout.experience_memory.validate_and_store(
+                                cycle_id=delivered_trip_id, resource_tag=scout.em_pending_resource_tag,
+                                candidate_route=pruned_route, energy_cost=em_energy_cost,
+                                harvest_elapsed_s=scout.harvest_elapsed_s, harvested_energy=delivered_energy,
+                            )
+                            _log_em_events(scout.scout_id, delivered_trip_id, result["events"])
+                        scout.em_pending_resource_tag = None
+                        scout.em_frozen_outbound_route = None
+                        if self.experience_memory_enabled and scout.experience_memory is not None:
+                            scout.em_cycle_start_internal_energy = scout.internal_energy
+                            scout.em_target_lock = None; scout.em_stuck_ticks = 0; scout.em_shortcut_target_index = None
+                            selection = scout.experience_memory.start_cycle(
+                                scout.cycle_id, _EMPose(scout.em_odom_x_m, scout.em_odom_y_m, scout.em_odom_heading_rad),
+                            )
+                            if selection.get("selected"):
+                                _log_em_events(scout.scout_id, scout.cycle_id, [{
+                                    "event": "EXPERIENCE_SELECTED", "experience_id": selection["experience_id"],
+                                    "local_resource_tag": selection["local_resource_tag"],
+                                    "confidence_before": selection["confidence"], "resource_score": selection["resource_score"],
+                                    "reason": selection["reason"],
+                                }])
                         event_writer.writerow({"sim_time_s": round(float(self.env.time), 6), "scout_id": scout.scout_id,
                                                "trip_id": scout.trip_id, "event": "NEXT_CYCLE_START",
                                                "detail": f"cycle_id={scout.cycle_id}; {'working_memory_cycle_local_explore' if self.working_memory_enabled else 'memory_free_reactive_explore'}"})
+                # C3 only: drain any EM shortcut/replay-abort events queued
+                # by _em_guided_explore_command this tick (event-level only,
+                # never per-tick-unconditional -- the buffer is empty on
+                # almost every tick).
+                if scout.em_log_events:
+                    _log_em_events(scout.scout_id, scout.cycle_id, scout.em_log_events)
+                    scout.em_log_events = []
                 if robot_depleted_started:
                     event_writer.writerow({"sim_time_s": round(float(self.env.time), 6), "scout_id": scout.scout_id,
                                            "trip_id": scout.trip_id, "event": "ROBOT_DEPLETED",
                                            "detail": "internal_energy_reached_zero"})
+                    # C3 only: a cycle that was reusing a stored Experience
+                    # and never reached DELIVER (depleted mid-cycle) is a
+                    # failed reuse -- apply the bounded confidence penalty
+                    # (never a deletion). See amendment doc Section I.
+                    if (self.experience_memory_enabled and scout.experience_memory is not None
+                            and scout.experience_memory.active_experience_id is not None):
+                        result = scout.experience_memory.record_failed_reuse(scout.cycle_id)
+                        _log_em_events(scout.scout_id, scout.cycle_id, result["events"])
                 if contact_stall_started:
                     event_writer.writerow({"sim_time_s": round(float(self.env.time), 6), "scout_id": scout.scout_id,
                                            "trip_id": scout.trip_id, "event": "CONTACT_STALLED",
@@ -1530,7 +1957,7 @@ class BaselineSwarmRunner:
         for scout in self.scouts:
             for row in scout.trip_rows:
                 trip_writer.writerow({"scout_id": scout.scout_id, **row})
-        trajectory.close(); event_file.close(); trip_file.close(); energy_timeline_file.close(); robot_energy_file.close(); transition_file.close(); wm_file.close()
+        trajectory.close(); event_file.close(); trip_file.close(); energy_timeline_file.close(); robot_energy_file.close(); transition_file.close(); wm_file.close(); em_file.close()
 
         delivered = self.nest_energy
         all_complete = all(s.phase == "COMPLETE" for s in self.scouts)
@@ -1557,7 +1984,11 @@ class BaselineSwarmRunner:
                 if has_controller_contact_failure or has_stationary_turn_deadlock
                 else "VALID"
             ),
-            "experiment": ("CONDITION_2_WORKING_MEMORY_DEVELOPMENT" if self.working_memory_enabled else "CONDITION_1_BASELINE_MULTI_SCOUT_LOCAL_REACTIVE"),
+            "experiment": (
+                "CONDITION_3_EXPERIENCE_MEMORY_DEVELOPMENT" if self.experience_memory_enabled
+                else "CONDITION_2_WORKING_MEMORY_DEVELOPMENT" if self.working_memory_enabled
+                else "CONDITION_1_BASELINE_MULTI_SCOUT_LOCAL_REACTIVE"
+            ),
             "scout_count": self.scout_count, "requested_trips_per_scout": self.trip_count,
             "simulation_time_s": round(float(self.env.time), 6), "nest_energy_units": delivered,
             "gross_delivered_energy": self.gross_delivered_energy,
@@ -1571,7 +2002,7 @@ class BaselineSwarmRunner:
             "last_meaningful_event_time_s": last_meaningful_event_time_s,
             "termination_state": self._termination_state_snapshot(last_meaningful_event_time_s, last_active_scout_id),
             "mission_mode": self.mission_mode,
-            "working_memory_enabled": self.working_memory_enabled, "experience_memory_enabled": False,
+            "working_memory_enabled": self.working_memory_enabled, "experience_memory_enabled": self.experience_memory_enabled,
             "hormone_enabled": False, "exchange_enabled": False, "shared_map_created": False,
             "return_navigation": ("CURRENT_CYCLE_ODOMETRIC_BREADCRUMB_RETRACE_WITH_LOCAL_SAFETY" if self.working_memory_enabled else "STATELESS_LOCAL_REACTIVE_NO_RSSI_STEERING"),
             "nest_cue_definition": (
@@ -1606,6 +2037,19 @@ class BaselineSwarmRunner:
                 "working_memory_resets": s.working_memory.reset_count if s.working_memory else 0,
                 "working_memory_prunes": s.working_memory.prune_count if s.working_memory else 0,
                 "working_memory_route_reacquisitions": s.working_memory.skip_count if s.working_memory else 0,
+                "experience_memory_records": s.experience_memory.size if s.experience_memory else 0,
+                "experience_memory_creations": s.experience_memory.creation_count if s.experience_memory else 0,
+                "experience_memory_updates": s.experience_memory.update_count if s.experience_memory else 0,
+                "experience_memory_selections": s.experience_memory.selection_count if s.experience_memory else 0,
+                "experience_memory_evictions": s.experience_memory.eviction_count if s.experience_memory else 0,
+                "experience_memory_replay_aborts": s.experience_memory.replay_abort_count if s.experience_memory else 0,
+                "experience_memory_shortcut_attempts": s.experience_memory.shortcut_attempt_count if s.experience_memory else 0,
+                "experience_memory_shortcut_successes": s.experience_memory.shortcut_success_count if s.experience_memory else 0,
+                "experience_memory_shortcut_distance_improved": s.experience_memory.shortcut_distance_improved_count if s.experience_memory else 0,
+                "experience_memory_shortcut_aborts": s.experience_memory.shortcut_abort_count if s.experience_memory else 0,
+                "experience_memory_loop_prunes": s.experience_memory.loop_prune_count if s.experience_memory else 0,
+                "experience_memory_best_route_replacements": s.experience_memory.best_route_replacement_count if s.experience_memory else 0,
+                "experience_memory_route_rejections": s.experience_memory.route_rejected_count if s.experience_memory else 0,
             } for s in self.scouts],
         }
         (self.run_dir / "swarm_summary.json").write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")

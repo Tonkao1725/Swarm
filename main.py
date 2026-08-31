@@ -115,8 +115,11 @@ def main() -> int:
         raise ValueError("SWARM_SCOUT_COUNT must be between 1 and 4")
     if swarm_duration_s <= 0.0:
         raise ValueError("SWARM_SIM_DURATION_S must be greater than 0")
-    if scout_count > 1 and experiment_mode.mode.value not in {"baseline", "working_memory"}:
-        raise ValueError("Multi-Scout runs currently support baseline or working_memory development mode only")
+    if scout_count > 1 and experiment_mode.mode.value not in {"baseline", "working_memory", "experience_memory"}:
+        raise ValueError(
+            "Multi-Scout runs currently support baseline, working_memory, or "
+            "experience_memory (C3, implementation phase) development mode only"
+        )
     batch_results_root_raw = os.environ.get("SWARM_RESULTS_ROOT", "").strip()
     batch_results_root = (
         Path(batch_results_root_raw).resolve()
@@ -509,6 +512,19 @@ def main() -> int:
                 PROJECT_ROOT / "main.py", BASE_WORLD_FILE,
                 runtime_world_file, SOURCE_ROOT / "swarm_baseline.py",
                 SOURCE_ROOT / "c2_working_memory.py",
+                SOURCE_ROOT / "c3_experience_memory.py",
+                # Pre-freeze validation finding: these two are genuinely
+                # imported by swarm_baseline.py (HomeObservation/
+                # HomeConfirmationPolicy; NODEMCU_ESP32_WROOM32_PROFILE/
+                # SimulatedNestRSSIModel) and used in
+                # _environment_home_confirmed/_environment_nest_reached --
+                # common infrastructure behind every condition's
+                # NEST_REACHED/DELIVER gate. Provenance-only fix: adds these
+                # to the snapshotted source set so a future change to
+                # Home/Nest-beacon logic is captured for a frozen research
+                # run. Zero behavior change.
+                SOURCE_ROOT / "home_observation.py",
+                SOURCE_ROOT / "nest_beacon_hardware.py",
                 resource_config_path,
                 SOURCE_ROOT / "irsim_range_sensor.py",
                 SOURCE_ROOT / "energy_sensor.py",
@@ -533,7 +549,10 @@ def main() -> int:
             logger.log_event(
                 "SWARM_BASELINE_START",
                 f"seed={seed}; scouts={scout_count}; duration_s={swarm_duration_s}; "
-                f"WM={'on' if experiment_mode.working_memory_enabled else 'off'}; EM=off; hormone=off; exchange=off",
+                f"WM={'on' if experiment_mode.working_memory_enabled else 'off'}; "
+                f"EM={'on' if experiment_mode.experience_memory_enabled else 'off'}; "
+                f"exchange={'on' if experiment_mode.exchange_enabled else 'off'}; "
+                f"hormone={'on' if experiment_mode.hormone_enabled else 'off'}",
             )
             result = BaselineSwarmRunner(
                 env=env, run_dir=logger.run_dir, energy_sensor=energy_sensor,
@@ -546,6 +565,7 @@ def main() -> int:
                 render_enabled=render_enabled, mission_mode=swarm_mission_mode,
                 nest_energy_target=nest_energy_target,
                 working_memory_enabled=experiment_mode.working_memory_enabled,
+                experience_memory_enabled=experiment_mode.experience_memory_enabled,
             ).run()
             logger.log_event(
                 "SWARM_BASELINE_COMPLETE",
