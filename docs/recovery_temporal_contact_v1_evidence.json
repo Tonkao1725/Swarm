@@ -1,0 +1,170 @@
+{
+  "date": "2026-10-06",
+  "historical_head": "c6f80ba6578722d0a673161acd93d142cd987805",
+  "classification": "SIMULATION_ARCHITECTURE_ONLY; NOT_RESEARCH_DATA; CATEGORY_C_PROTOTYPE",
+  "gates": {
+    "1": "PROVISIONAL",
+    "2": "FROZEN_SIMULATION_ARCHITECTURE_ONLY",
+    "3": "STOPPED_NOT_STARTED"
+  },
+  "reproducibility": {
+    "temporal_contact": {
+      "paths": [
+        "results/recovery_temporal_contact_v1/run01.json",
+        "results/recovery_temporal_contact_v1/run02.json"
+      ],
+      "sha256": "b55781519a684938aa189e19761a299e660a70e605c785071ad9ece126fa587a",
+      "byte_identical": true
+    },
+    "lifecycle": {
+      "paths": [
+        "results/recovery_temporal_contact_v1/lifecycle01.json",
+        "results/recovery_temporal_contact_v1/lifecycle02.json"
+      ],
+      "sha256": "655f883c28b16c9d0155b0969a7746dcac63c37ae2824d0b1f5db4a019fb463a",
+      "byte_identical": true
+    },
+    "spatial": {
+      "paths": [
+        "results/recovery_temporal_contact_v1/clearance01.json",
+        "results/recovery_temporal_contact_v1/clearance02.json"
+      ],
+      "sha256": "c63c21cc036f6b2968a05f79c97da4aa6da980dd997362b606c17e936a8932f0",
+      "byte_identical": true
+    },
+    "physical": {
+      "paths": [
+        "results/recovery_temporal_contact_v1/physical01/results.json",
+        "results/recovery_temporal_contact_v1/physical02/results.json"
+      ],
+      "sha256": "ef08e67925eeaf0d55012840d9131bd2639c298bf9f2d2c80bd59ed42ab79dac",
+      "byte_identical": true
+    }
+  },
+  "commands_N_is_1_then_2": [
+    ".venv/Scripts/python.exe -B tests/validate_recovery_temporal_contact.py --enable-prototype --output results/recovery_temporal_contact_v1/run0N.json",
+    ".venv/Scripts/python.exe -B tests/validate_recovery_episode_lifecycle.py --enable-prototype --output results/recovery_temporal_contact_v1/lifecycle0N.json",
+    ".venv/Scripts/python.exe -B tests/validate_local_clearance_provider.py --enable-prototype --output results/recovery_temporal_contact_v1/clearance0N.json",
+    ".venv/Scripts/python.exe -B tests/validate_sensor_recovery_dev.py --enable-prototype --output-root results/recovery_temporal_contact_v1/physical0N",
+    ".venv/Scripts/python.exe -B tests/validate_sensor_recovery_architecture.py"
+  ],
+  "case_count": 39,
+  "false_safe": 0,
+  "false_block": 13,
+  "checks": {
+    "temporal_matrix_fail_closed": true,
+    "stale_sequence_and_replaced_result_application_stop": true,
+    "single_use_command_authorization": true,
+    "backward_clock_and_capture_fail_closed": true,
+    "contact_matrix_locally_certified_departure_only": true,
+    "signed_maneuver_matrix": true,
+    "uncommanded_motion_cannot_complete_maneuver": true,
+    "spatial_safe_is_distinct_from_temporal_authorization": true,
+    "provider_provenance_substitution_without_guard_redesign": true,
+    "contact_departure_residual_obstacle_stops": true,
+    "bounded_local_motion_reachability_without_future_truth": true,
+    "guarded_irsim_front_and_rear_episodes_complete_with_signed_truth": true
+  },
+  "case_names": [
+    "fresh_clear",
+    "stale_clear",
+    "excessive_age",
+    "delayed_application",
+    "planned_delay_too_large",
+    "temporal_missing",
+    "obstacle_changes_after_capture",
+    "valid_small_application_delay",
+    "horizon_outlives_observation",
+    "uncertainty_missing",
+    "measurement_timestamp_missing",
+    "negative_measurement_age",
+    "stale_sequence",
+    "duplicate_application",
+    "backward_clock",
+    "front_contact_reverse",
+    "front_contact_forward",
+    "rear_contact_forward",
+    "rear_contact_reverse",
+    "side_contact_tangent",
+    "side_contact_into",
+    "rotation_away",
+    "rotation_into",
+    "unknown_contact_geometry",
+    "reverse_actual_reverse",
+    "reverse_actual_forward",
+    "reverse_lateral_slip",
+    "insufficient_reverse_distance",
+    "correct_reverse_distance",
+    "correct_turn_sign_1.0",
+    "incorrect_turn_sign_1.0",
+    "correct_turn_sign_-1.0",
+    "incorrect_turn_sign_-1.0",
+    "uncommanded_recovery_motion",
+    "provider_substitution",
+    "contact_plus_secondary_obstacle",
+    "bounded_motion_clear",
+    "bounded_obstacle_moves_after_capture",
+    "bounded_motion_unknown_ingress"
+  ],
+  "physical_episodes": [
+    {
+      "case": "frontal_contact_episode",
+      "pass": true,
+      "signed_truth_world_x_m": -0.1100000000000001,
+      "rows": 17
+    },
+    {
+      "case": "rear_contact_episode",
+      "pass": true,
+      "signed_truth_world_x_m": 0.1100000000000001,
+      "rows": 17
+    }
+  ],
+  "source_checkpoint_sha256": {
+    "src/swarm_simulate/local_clearance_provider.py": "67d107a397a6b3143d395d1d1c69096e54f36b81d0b314b7a24451ebba91e4f6",
+    "src/swarm_simulate/local_clearance_sim.py": "df85181c0f67284db3e24b7a89eb3bc8dde0aefa5486e373a92ba90877ca1b62",
+    "src/swarm_simulate/sensor_recovery_core.py": "db76ec4728493dedc4b9f8fa314642137d8ef5367150aa416009b064cbe51d22",
+    "src/swarm_simulate/sensor_recovery_guard.py": "bc09bbc36e7061a9211b85c337ee0eeab996157c52a8a81922a68ef9e6e46090",
+    "src/swarm_simulate/sensor_recovery_sim.py": "3d8f375366e4ac92f270f10bf2d648cae804944fe215c15945a7c8f1973b91a8",
+    "src/swarm_simulate/sensor_recovery_temporal.py": "7e849649250cdfb2a27958c8ba7b83bd1d68bd8621df8f6a4a63fd59285c1e35",
+    "src/swarm_simulate/sensor_recovery_types.py": "d735a6a859de8cab91f511c8ee7e3afc4faa977da2c8460aec847242c721c85f",
+    "tests/validate_local_clearance_provider.py": "6e689eca18672f44727821507f39447eb1058d696d96df04d7477c5c881931f4",
+    "tests/validate_recovery_episode_lifecycle.py": "cdd1d7e729cc9793e7ff36f0beb5ff3dbf36a652c040f23e2ed37124cb2e2e3f",
+    "tests/validate_recovery_temporal_contact.py": "98a8e2775b2c6ddaa8d9a7c3f99eb98a0707f55fb92ee233e8b7236fc020b3f6",
+    "tests/validate_sensor_recovery_architecture.py": "63f23c823bf941a9596473c418a97b5a0316206cf2dfc79459070049d40a991e",
+    "tests/validate_sensor_recovery_dev.py": "98060e3c804366299a4d217c5d7f3c39ef0b307e52e700afc047759ac9ddd2db"
+  },
+  "git_status_short": " M config/robot_world_runtime.yaml\n?? CLEANUP_REPORT.md\n?? archive/\n?? docs/C1_BASELINE_RECOVERY_MANIFEST.md\n?? docs/C1_HIDDEN_HOMING_AUDIT.md\n?? docs/C1_TO_C6_MODULE_BOUNDARY_AUDIT.md\n?? docs/C2_WM_FINAL_BREADCRUMB_FIX_FREEZE_MANIFEST.md\n?? docs/C3_FINAL_EXECUTION_PROTOCOL_V2.md\n?? docs/C3_V2_FAMILIAR_ROUTE_EFFICIENCY_DESIGN_REVIEW.md\n?? docs/C3_V2_FINAL_FAMILIAR_ROUTE_ARCHITECTURE_SPEC.md\n?? docs/COLLISION_OBSERVABILITY_AUDIT.md\n?? docs/COMMON_FREEZE_BOUNDARY_C1_C6.md\n?? docs/COMMON_LOCAL_HOME_REACQUISITION_DESIGN.md\n?? docs/COMMON_STATE_MACHINE_INVARIANTS.md\n?? docs/CONTROLLER_OBSERVABILITY_CONTRACT.md\n?? docs/CURRENT_REPO_AUDIT.md\n?? docs/ENERGY_ACCOUNTING_INVARIANTS.md\n?? docs/FEATURE_ISOLATION_CONTRACT.md\n?? docs/FRESH_C2_ARCHITECTURE_PLAN.md\n?? docs/HOME_CONFIRMATION_ONLY_CONTRACT.md\n?? docs/LOCAL_CLEARANCE_PROVIDER_CONTRACT_V1.md\n?? docs/LOCAL_ENCOUNTER_NAVIGATION_PROTOTYPE.md\n?? docs/PERMANENT_REGRESSION_REGISTRY.md\n?? docs/PHYSICAL_SCALE_AUDIT.md\n?? docs/PHYSICS_CONTROLLER_BOUNDARY.md\n?? docs/PRE_FREEZE_ARCHITECTURE_CHECKLIST.md\n?? docs/R07_SE_CORNER_FIX_DECISION.md\n?? docs/R07_SE_CORNER_MACRO_LIVELOCK_ROOT_CAUSE.md\n?? docs/R11_RECURRENT_WALL_ESCAPE_ROOT_CAUSE.md\n?? docs/RECOVERY_EPISODE_LIFECYCLE_V1.md\n?? docs/RECOVERY_TEMPORAL_CONTACT_CONTRACT_V1.md\n?? docs/REGRESSION_INHERITANCE_PLAN_C1_C6.md\n?? docs/RESEARCH_CONDITION_MATRIX.md\n?? docs/RESEARCH_LOGGING_SCHEMA_C1_C6.md\n?? docs/RESEARCH_VALIDITY_VERDICT_PROTOCOL.md\n?? docs/RESOURCE_AND_HOME_SEMANTICS_AUDIT.md\n?? docs/RNG_AND_REPRODUCIBILITY_CONTRACT.md\n?? docs/RSSI_ROLE_PERMANENT_CONTRACT.md\n?? docs/S03_CLASSIFICATION_AND_ROOT_CAUSE.md\n?? docs/S03_MACRO_LIVELOCK_FIX_DECISION.md\n?? docs/SCOUT_UPDATE_ORDER_AUDIT.md\n?? docs/SENSOR_MODEL_CONTRACT.md\n?? docs/SENSOR_RECOVERY_ARCHITECTURE_GATES_V1.md\n?? docs/SIMULATION_PHYSICS_AND_COLLISION_ARCHITECTURE.md\n?? docs/SIMULATION_SENSOR_RECOVERY_CONTRACT_V1.md\n?? docs/STATE_OWNERSHIP_AND_LIFETIME.md\n?? docs/STRESS_VALIDITY_SEED_SUITE.md\n?? docs/SWARM_OBSERVATION_BOUNDARY_V1.md\n?? docs/TERMINATION_CERTIFICATION.md\n?? docs/UNMERGED_HISTORICAL_COMMIT_CLASSIFICATION.md\n?? docs/UPDATE_ORDER_FUTURE_ROBUSTNESS_CLASSIFICATION.md\n?? docs/WORKTREE_HYGIENE_POLICY.md\n?? docs/WORST_CASE_VIDEO_SELECTION_METHODOLOGY.md\n?? docs/cleanup_audit_20261005/\n?? docs/local_clearance_provider_v1_evidence.json\n?? docs/recovery_episode_lifecycle_v1_evidence.json\n?? docs/recovery_temporal_contact_v1_evidence.json\n?? docs/sensor_recovery_architecture_v1_evidence.json\n?? docs/sensor_recovery_reproducibility_v1_evidence.json\n?? docs/sim_to_real_parameter_registry.json\n?? docs/swarm_observation_boundary_v1_evidence.json\n?? scripts/audit_controller_observability.py\n?? scripts/build_final_c1_v6_advisor_package.py\n?? scripts/generate_stress_seed_suite.py\n?? scripts/mc_tests.py\n?? scripts/oa_tests.py\n?? scripts/render_canonical_c2_research_visualization.py\n?? scripts/render_final_c1_representative_video.py\n?? scripts/render_oa_diagnostic_video.py\n?? scripts/rr_synthetic_headon.py\n?? scripts/synthetic_update_order_contention_test.py\n?? scripts/validate_energy_invariants.py\n?? scripts/validate_false_home_deliver.py\n?? scripts/validate_macro_livelock.py\n?? scripts/validate_physical_bounds.py\n?? scripts/validate_state_transitions.py\n?? scripts/validate_termination.py\n?? src/swarm_simulate/local_clearance_provider.py\n?? src/swarm_simulate/local_clearance_sim.py\n?? src/swarm_simulate/sensor_recovery_core.py\n?? src/swarm_simulate/sensor_recovery_guard.py\n?? src/swarm_simulate/sensor_recovery_sim.py\n?? src/swarm_simulate/sensor_recovery_temporal.py\n?? src/swarm_simulate/sensor_recovery_types.py\n?? tests/diagnose_swarm_observation_boundary.py\n?? tests/validate_local_clearance_provider.py\n?? tests/validate_recovery_episode_lifecycle.py\n?? tests/validate_recovery_temporal_contact.py\n?? tests/validate_sensor_recovery_architecture.py\n?? tests/validate_sensor_recovery_dev.py\n",
+  "tracked_diff_stat": " config/robot_world_runtime.yaml | 168 ++++++++--------------------------------\n 1 file changed, 34 insertions(+), 134 deletions(-)\n",
+  "tracked_diff_preexisting_preserved": true,
+  "architecture_evidence": "docs/sensor_recovery_architecture_v1_evidence.json",
+  "no_commit_tag_merge": true,
+  "verification_environment": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "E:\\SwarmSimulate\\.venv\\Scripts\\python.exe",
+    "packages": {
+      "shapely": "2.1.2",
+      "ir-sim": "2.10.1",
+      "numpy": "2.5.1"
+    }
+  },
+  "iteration_files": [
+    "src/swarm_simulate/sensor_recovery_types.py",
+    "src/swarm_simulate/sensor_recovery_core.py",
+    "src/swarm_simulate/sensor_recovery_guard.py",
+    "src/swarm_simulate/sensor_recovery_temporal.py",
+    "src/swarm_simulate/local_clearance_provider.py",
+    "src/swarm_simulate/local_clearance_sim.py",
+    "tests/validate_recovery_temporal_contact.py",
+    "tests/validate_recovery_episode_lifecycle.py",
+    "tests/validate_local_clearance_provider.py",
+    "tests/validate_sensor_recovery_architecture.py",
+    "docs/RECOVERY_TEMPORAL_CONTACT_CONTRACT_V1.md",
+    "docs/SENSOR_RECOVERY_ARCHITECTURE_GATES_V1.md",
+    "docs/LOCAL_CLEARANCE_PROVIDER_CONTRACT_V1.md",
+    "docs/RECOVERY_EPISODE_LIFECYCLE_V1.md",
+    "docs/SIMULATION_SENSOR_RECOVERY_CONTRACT_V1.md",
+    "docs/recovery_temporal_contact_v1_evidence.json",
+    "docs/sensor_recovery_architecture_v1_evidence.json"
+  ]
+}

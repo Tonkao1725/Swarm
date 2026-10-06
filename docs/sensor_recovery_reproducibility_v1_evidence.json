@@ -1,0 +1,22 @@
+{
+  "classification": "DEVELOPMENT_REPRODUCIBILITY; NOT_A_FREEZE",
+  "paths": [
+    "results/sensor_recovery_contract_v1/architecture_review_run_03/results.json",
+    "results/sensor_recovery_contract_v1/architecture_review_run_04/results.json"
+  ],
+  "sha256": [
+    "e253ff8e74f54cbf14e51b19b97e8aee2056560908e1e0efc2648af56c7d065a",
+    "e253ff8e74f54cbf14e51b19b97e8aee2056560908e1e0efc2648af56c7d065a"
+  ],
+  "byte_identical": true,
+  "both_suites_pass": true,
+  "pre_type_extraction_trace_sha256": "e253ff8e74f54cbf14e51b19b97e8aee2056560908e1e0efc2648af56c7d065a",
+  "type_extraction_behavior_unchanged": true,
+  "source_hashes": {
+    "src/swarm_simulate/sensor_recovery_types.py": "1a2d326604f7bb8dd441b2533fbad2b3503dbf33adf4d50cda94c306b5919780",
+    "src/swarm_simulate/sensor_recovery_core.py": "92296f315360bf2defad208bcaa5c34825295b2a053e045f810836883cc1ffb4",
+    "src/swarm_simulate/sensor_recovery_sim.py": "3d8f375366e4ac92f270f10bf2d648cae804944fe215c15945a7c8f1973b91a8",
+    "tests/validate_sensor_recovery_dev.py": "98060e3c804366299a4d217c5d7f3c39ef0b307e52e700afc047759ac9ddd2db",
+    "tests/validate_sensor_recovery_architecture.py": "4151f35c244d400ab26fd4477f23ed61a60e2def4dbbc139e87bb3f4f19a077b"
+  }
+}

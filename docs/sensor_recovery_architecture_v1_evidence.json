@@ -1,0 +1,166 @@
+{
+  "classification": "DEVELOPMENT_ARCHITECTURE_REVIEW; NOT_A_FREEZE",
+  "pass": true,
+  "checks": {
+    "clearance_provider_only_local_contract": true,
+    "common_temporal_no_provider_dependency": true,
+    "raw_clearance_sensor_no_provider_or_controller_dependency": true,
+    "guard_only_common_dependencies": true,
+    "common_modules_no_mechanism_dependencies": true,
+    "core_no_adapter_dependency": true,
+    "sensor_adapter_no_navigation_dependency": true,
+    "contract_no_implementation_dependency": true,
+    "no_condition_selection_in_common_core": true,
+    "guard_no_condition_or_task_selection": true,
+    "all_future_condition_labels_use_identical_common_interface": true,
+    "no_mechanism_instantiation_needed": true,
+    "guard_identical_for_all_reference_labels_without_mechanisms": true,
+    "per_robot_state_isolation": true,
+    "immutable_mechanism_boundary_values": true,
+    "disabled_mechanism_payload_rejected": true,
+    "historical_main_source_config_unchanged": true
+  },
+  "dependency_closures": {
+    "sensor_recovery_types": [
+      "sensor_recovery_types"
+    ],
+    "sensor_recovery_core": [
+      "sensor_recovery_core",
+      "sensor_recovery_types"
+    ],
+    "sensor_recovery_sim": [
+      "encoder_model",
+      "motion_types",
+      "odometry",
+      "sensor_recovery_sim",
+      "sensor_recovery_types",
+      "wheel_model"
+    ],
+    "sensor_recovery_guard": [
+      "sensor_recovery_core",
+      "sensor_recovery_guard",
+      "sensor_recovery_temporal",
+      "sensor_recovery_types"
+    ],
+    "local_clearance_provider": [
+      "local_clearance_provider",
+      "sensor_recovery_temporal",
+      "sensor_recovery_types"
+    ],
+    "local_clearance_sim": [
+      "local_clearance_sim",
+      "sensor_recovery_types"
+    ],
+    "sensor_recovery_temporal": [
+      "sensor_recovery_temporal",
+      "sensor_recovery_types"
+    ]
+  },
+  "reference_fixture_results": {
+    "C1": {
+      "command": {
+        "linear_mps": 0.22,
+        "angular_radps": 0
+      },
+      "state": "NORMAL",
+      "reason": "NORMAL_LOCAL_COMMAND"
+    },
+    "C2": {
+      "command": {
+        "linear_mps": 0.22,
+        "angular_radps": 0
+      },
+      "state": "NORMAL",
+      "reason": "NORMAL_LOCAL_COMMAND"
+    },
+    "C3": {
+      "command": {
+        "linear_mps": 0.22,
+        "angular_radps": 0
+      },
+      "state": "NORMAL",
+      "reason": "NORMAL_LOCAL_COMMAND"
+    },
+    "C4": {
+      "command": {
+        "linear_mps": 0.22,
+        "angular_radps": 0
+      },
+      "state": "NORMAL",
+      "reason": "NORMAL_LOCAL_COMMAND"
+    },
+    "C5": {
+      "command": {
+        "linear_mps": 0.22,
+        "angular_radps": 0
+      },
+      "state": "NORMAL",
+      "reason": "NORMAL_LOCAL_COMMAND"
+    }
+  },
+  "guard_reference_results": {
+    "C1": {
+      "command": {
+        "linear_mps": 0.22,
+        "angular_radps": 0
+      },
+      "status": "PASS_THROUGH",
+      "episode_id": 0,
+      "reason": "NORMAL_LOCAL_COMMAND",
+      "task_progress_allowed": true,
+      "authorization_id": 1,
+      "observation_sequence": 1
+    },
+    "C2": {
+      "command": {
+        "linear_mps": 0.22,
+        "angular_radps": 0
+      },
+      "status": "PASS_THROUGH",
+      "episode_id": 0,
+      "reason": "NORMAL_LOCAL_COMMAND",
+      "task_progress_allowed": true,
+      "authorization_id": 1,
+      "observation_sequence": 1
+    },
+    "C3": {
+      "command": {
+        "linear_mps": 0.22,
+        "angular_radps": 0
+      },
+      "status": "PASS_THROUGH",
+      "episode_id": 0,
+      "reason": "NORMAL_LOCAL_COMMAND",
+      "task_progress_allowed": true,
+      "authorization_id": 1,
+      "observation_sequence": 1
+    },
+    "C4": {
+      "command": {
+        "linear_mps": 0.22,
+        "angular_radps": 0
+      },
+      "status": "PASS_THROUGH",
+      "episode_id": 0,
+      "reason": "NORMAL_LOCAL_COMMAND",
+      "task_progress_allowed": true,
+      "authorization_id": 1,
+      "observation_sequence": 1
+    },
+    "C5": {
+      "command": {
+        "linear_mps": 0.22,
+        "angular_radps": 0
+      },
+      "status": "PASS_THROUGH",
+      "episode_id": 0,
+      "reason": "NORMAL_LOCAL_COMMAND",
+      "task_progress_allowed": true,
+      "authorization_id": 1,
+      "observation_sequence": 1
+    }
+  },
+  "historical_files_checked": 37,
+  "historical_files_changed": [],
+  "limitation": "Checks common recovery isolation, not real C1-C5 composition or full navigation"
+}

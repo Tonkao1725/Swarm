@@ -1,0 +1,256 @@
+{
+  "classification": "NOT_RESEARCH_DATA; diagnostic confirmation of unresolved boundary",
+  "tests": [
+    {
+      "test": "forward",
+      "signed_center_m": 0.2198591258737257,
+      "heading_rad": 0.0,
+      "pass": true
+    },
+    {
+      "test": "reverse",
+      "signed_center_m": -0.2198591258737257,
+      "heading_rad": 0.0,
+      "pass": true
+    },
+    {
+      "test": "rotation",
+      "signed_center_m": 0.0,
+      "heading_rad": 0.8994678966527919,
+      "pass": true
+    },
+    {
+      "test": "stopped",
+      "signed_center_m": 0.0,
+      "heading_rad": 0.0,
+      "pass": true
+    },
+    {
+      "test": "existing_WM_negative_motion_ignored",
+      "x_after_reverse": 0.0,
+      "pass": true,
+      "meaning": "dependency confirmed; not desired reverse behavior"
+    },
+    {
+      "test": "rear_unavailable",
+      "distance_placeholder_m": 5,
+      "inside_fov": false,
+      "valid": false,
+      "pass": true
+    },
+    {
+      "test": "snapshot_exposes_truth_pose",
+      "pass": true,
+      "meaning": "interface leak confirmed"
+    },
+    {
+      "test": "blocked_body_encoder_mismatch",
+      "truth_total_distance_m": 0.26400000000000023,
+      "encoder_estimated_forward_m": 0.6599177168253159,
+      "collision_ticks": 19,
+      "blocked_ticks_with_encoder_progress": 18,
+      "pass": true,
+      "ticks": [
+        {
+          "step": 1,
+          "truth_delta_m": 0.02200000000000002,
+          "encoder_estimate_delta_m": 0.022122048269028128,
+          "collision": false
+        },
+        {
+          "step": 2,
+          "truth_delta_m": 0.02200000000000002,
+          "encoder_estimate_delta_m": 0.021781709064889233,
+          "collision": false
+        },
+        {
+          "step": 3,
+          "truth_delta_m": 0.02200000000000002,
+          "encoder_estimate_delta_m": 0.02212204826902813,
+          "collision": false
+        },
+        {
+          "step": 4,
+          "truth_delta_m": 0.02200000000000002,
+          "encoder_estimate_delta_m": 0.022122048269028124,
+          "collision": false
+        },
+        {
+          "step": 5,
+          "truth_delta_m": 0.02200000000000002,
+          "encoder_estimate_delta_m": 0.02178170906488923,
+          "collision": false
+        },
+        {
+          "step": 6,
+          "truth_delta_m": 0.02200000000000002,
+          "encoder_estimate_delta_m": 0.02212204826902814,
+          "collision": false
+        },
+        {
+          "step": 7,
+          "truth_delta_m": 0.02200000000000002,
+          "encoder_estimate_delta_m": 0.021781709064889243,
+          "collision": false
+        },
+        {
+          "step": 8,
+          "truth_delta_m": 0.02200000000000002,
+          "encoder_estimate_delta_m": 0.02212204826902814,
+          "collision": false
+        },
+        {
+          "step": 9,
+          "truth_delta_m": 0.02200000000000002,
+          "encoder_estimate_delta_m": 0.02212204826902814,
+          "collision": false
+        },
+        {
+          "step": 10,
+          "truth_delta_m": 0.02200000000000002,
+          "encoder_estimate_delta_m": 0.021781709064889243,
+          "collision": false
+        },
+        {
+          "step": 11,
+          "truth_delta_m": 0.02200000000000002,
+          "encoder_estimate_delta_m": 0.02212204826902814,
+          "collision": false
+        },
+        {
+          "step": 12,
+          "truth_delta_m": 0.02200000000000002,
+          "encoder_estimate_delta_m": 0.02212204826902814,
+          "collision": true
+        },
+        {
+          "step": 13,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.021781709064889243,
+          "collision": true
+        },
+        {
+          "step": 14,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.02212204826902814,
+          "collision": true
+        },
+        {
+          "step": 15,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.02212204826902814,
+          "collision": true
+        },
+        {
+          "step": 16,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.021781709064889243,
+          "collision": true
+        },
+        {
+          "step": 17,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.02212204826902814,
+          "collision": true
+        },
+        {
+          "step": 18,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.02212204826902814,
+          "collision": true
+        },
+        {
+          "step": 19,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.021781709064889243,
+          "collision": true
+        },
+        {
+          "step": 20,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.02212204826902814,
+          "collision": true
+        },
+        {
+          "step": 21,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.021781709064889243,
+          "collision": true
+        },
+        {
+          "step": 22,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.02212204826902814,
+          "collision": true
+        },
+        {
+          "step": 23,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.02212204826902814,
+          "collision": true
+        },
+        {
+          "step": 24,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.021781709064889188,
+          "collision": true
+        },
+        {
+          "step": 25,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.022122048269028083,
+          "collision": true
+        },
+        {
+          "step": 26,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.022122048269028083,
+          "collision": true
+        },
+        {
+          "step": 27,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.021781709064889188,
+          "collision": true
+        },
+        {
+          "step": 28,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.022122048269028083,
+          "collision": true
+        },
+        {
+          "step": 29,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.022122048269028083,
+          "collision": true
+        },
+        {
+          "step": 30,
+          "truth_delta_m": 0.0,
+          "encoder_estimate_delta_m": 0.021781709064889188,
+          "collision": true
+        }
+      ],
+      "meaning": "Existing backend encoders do not establish body progress under collision"
+    },
+    {
+      "test": "tests/validate_runtime_interfaces.py",
+      "exit_code": 0,
+      "pass": true,
+      "stdout": "PASS: main.py and RandomEndpointEnergySensor interfaces are synchronized\n",
+      "stderr": ""
+    },
+    {
+      "test": "tests/validate_condition_isolation.py",
+      "exit_code": 0,
+      "pass": true,
+      "stdout": "PASS: Conditions 1\u20133 are isolated; no motor-command replay remains\n",
+      "stderr": ""
+    }
+  ],
+  "all_diagnostic_expectations_pass": true,
+  "main_source_and_config_hash_changes": [],
+  "runtime_migration": "NOT_IMPLEMENTED; approval required",
+  "world": "temporary minimal wall-contact diagnostic; no research environment changed"
+}

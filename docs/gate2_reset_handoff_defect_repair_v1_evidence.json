@@ -1,0 +1,1302 @@
+{
+  "date": "2026-10-06",
+  "classification": "NOT_RESEARCH_DATA; NARROW_FROZEN_LIFECYCLE_DEFECT_REPAIR",
+  "verdict": "DEFECT REPAIRED \u2014 GATE 2 RE-FROZEN",
+  "gates": {
+    "Gate1": "PROVISIONAL",
+    "Stage0": "PASS",
+    "Stage1": "PASS",
+    "Stage2": "PASS",
+    "Stage3": "PASS",
+    "Stage4": "BLOCKED/PENDING RESUMPTION",
+    "Stage5": "NOT STARTED",
+    "Stage6": "NOT STARTED",
+    "Gate2": "RE-FROZEN",
+    "Gate3": "NOT STARTED"
+  },
+  "authorized_scope": "Consume unconditional zero reset handoff before recovery command generation only",
+  "before_reproduction": {
+    "path": "results/gate2_reset_handoff_repair_v1/before_blocker.json",
+    "PASS": 2,
+    "FAIL": 4
+  },
+  "after_blocker": {
+    "PASS": 6,
+    "FAIL": 0
+  },
+  "repair_matrix": {
+    "PASS": 98,
+    "FAIL": 0,
+    "terminal_origins": [
+      "FAILED",
+      "COMPLETED"
+    ]
+  },
+  "frozen_source_old_new_sha256": {
+    "src/swarm_simulate/local_clearance_provider.py": {
+      "old": "67d107a397a6b3143d395d1d1c69096e54f36b81d0b314b7a24451ebba91e4f6",
+      "new": "67d107a397a6b3143d395d1d1c69096e54f36b81d0b314b7a24451ebba91e4f6",
+      "changed": false
+    },
+    "src/swarm_simulate/local_clearance_sim.py": {
+      "old": "df85181c0f67284db3e24b7a89eb3bc8dde0aefa5486e373a92ba90877ca1b62",
+      "new": "df85181c0f67284db3e24b7a89eb3bc8dde0aefa5486e373a92ba90877ca1b62",
+      "changed": false
+    },
+    "src/swarm_simulate/sensor_recovery_core.py": {
+      "old": "db76ec4728493dedc4b9f8fa314642137d8ef5367150aa416009b064cbe51d22",
+      "new": "db76ec4728493dedc4b9f8fa314642137d8ef5367150aa416009b064cbe51d22",
+      "changed": false
+    },
+    "src/swarm_simulate/sensor_recovery_guard.py": {
+      "old": "bc09bbc36e7061a9211b85c337ee0eeab996157c52a8a81922a68ef9e6e46090",
+      "new": "db3d8e03d5ad45e5d573a1998d3a2a48529df8b67b99907c6aa91ddeda30a6ec",
+      "changed": true
+    },
+    "src/swarm_simulate/sensor_recovery_sim.py": {
+      "old": "3d8f375366e4ac92f270f10bf2d648cae804944fe215c15945a7c8f1973b91a8",
+      "new": "3d8f375366e4ac92f270f10bf2d648cae804944fe215c15945a7c8f1973b91a8",
+      "changed": false
+    },
+    "src/swarm_simulate/sensor_recovery_temporal.py": {
+      "old": "7e849649250cdfb2a27958c8ba7b83bd1d68bd8621df8f6a4a63fd59285c1e35",
+      "new": "7e849649250cdfb2a27958c8ba7b83bd1d68bd8621df8f6a4a63fd59285c1e35",
+      "changed": false
+    },
+    "src/swarm_simulate/sensor_recovery_types.py": {
+      "old": "d735a6a859de8cab91f511c8ee7e3afc4faa977da2c8460aec847242c721c85f",
+      "new": "d735a6a859de8cab91f511c8ee7e3afc4faa977da2c8460aec847242c721c85f",
+      "changed": false
+    },
+    "tests/validate_local_clearance_provider.py": {
+      "old": "6e689eca18672f44727821507f39447eb1058d696d96df04d7477c5c881931f4",
+      "new": "6e689eca18672f44727821507f39447eb1058d696d96df04d7477c5c881931f4",
+      "changed": false
+    },
+    "tests/validate_recovery_episode_lifecycle.py": {
+      "old": "cdd1d7e729cc9793e7ff36f0beb5ff3dbf36a652c040f23e2ed37124cb2e2e3f",
+      "new": "e6e61b56cecee31c8db3121c96814d87e0cac154b61e83efd4df6f9daecbf3b4",
+      "changed": true
+    },
+    "tests/validate_recovery_temporal_contact.py": {
+      "old": "98a8e2775b2c6ddaa8d9a7c3f99eb98a0707f55fb92ee233e8b7236fc020b3f6",
+      "new": "98a8e2775b2c6ddaa8d9a7c3f99eb98a0707f55fb92ee233e8b7236fc020b3f6",
+      "changed": false
+    },
+    "tests/validate_sensor_recovery_architecture.py": {
+      "old": "63f23c823bf941a9596473c418a97b5a0316206cf2dfc79459070049d40a991e",
+      "new": "63f23c823bf941a9596473c418a97b5a0316206cf2dfc79459070049d40a991e",
+      "changed": false
+    },
+    "tests/validate_sensor_recovery_dev.py": {
+      "old": "98060e3c804366299a4d217c5d7f3c39ef0b307e52e700afc047759ac9ddd2db",
+      "new": "98060e3c804366299a4d217c5d7f3c39ef0b307e52e700afc047759ac9ddd2db",
+      "changed": false
+    }
+  },
+  "frozen_behavior_old_new_sha256": {
+    "lifecycle": {
+      "old": "655f883c28b16c9d0155b0969a7746dcac63c37ae2824d0b1f5db4a019fb463a",
+      "new": "5d9b9eb4df79f7fca4f8c61625a310749765b1c25af49b9f0f6751153d04b2d0",
+      "changed": true
+    },
+    "temporal_contact": {
+      "old": "b55781519a684938aa189e19761a299e660a70e605c785071ad9ece126fa587a",
+      "new": "b55781519a684938aa189e19761a299e660a70e605c785071ad9ece126fa587a",
+      "changed": false
+    },
+    "spatial": {
+      "old": "c63c21cc036f6b2968a05f79c97da4aa6da980dd997362b606c17e936a8932f0",
+      "new": "c63c21cc036f6b2968a05f79c97da4aa6da980dd997362b606c17e936a8932f0",
+      "changed": false
+    },
+    "physical": {
+      "old": "ef08e67925eeaf0d55012840d9131bd2639c298bf9f2d2c80bd59ed42ab79dac",
+      "new": "ef08e67925eeaf0d55012840d9131bd2639c298bf9f2d2c80bd59ed42ab79dac",
+      "changed": false
+    }
+  },
+  "reproducibility_pairs": {
+    "repair": {
+      "paths": [
+        "results/gate2_reset_handoff_repair_v1/repair_final_a.json",
+        "results/gate2_reset_handoff_repair_v1/repair_final_b.json"
+      ],
+      "sha256": [
+        "ea5ac8f025fe09ed7b3143c1f5c9adaa85f59a0ca2703448cbbd55271c109abf",
+        "ea5ac8f025fe09ed7b3143c1f5c9adaa85f59a0ca2703448cbbd55271c109abf"
+      ],
+      "byte_identical": true
+    },
+    "blocker": {
+      "paths": [
+        "results/gate2_reset_handoff_repair_v1/blocker_final_a.json",
+        "results/gate2_reset_handoff_repair_v1/blocker_final_b.json"
+      ],
+      "sha256": [
+        "1f132a0bb2dcc5ad4073391cd672fbefeeaa4119d24920691d6023939b9a5cd6",
+        "1f132a0bb2dcc5ad4073391cd672fbefeeaa4119d24920691d6023939b9a5cd6"
+      ],
+      "byte_identical": true
+    },
+    "lifecycle": {
+      "paths": [
+        "results/gate2_reset_handoff_repair_v1/gate2_lifecycle_a.json",
+        "results/gate2_reset_handoff_repair_v1/gate2_lifecycle_b.json"
+      ],
+      "sha256": [
+        "5d9b9eb4df79f7fca4f8c61625a310749765b1c25af49b9f0f6751153d04b2d0",
+        "5d9b9eb4df79f7fca4f8c61625a310749765b1c25af49b9f0f6751153d04b2d0"
+      ],
+      "byte_identical": true
+    },
+    "temporal_contact": {
+      "paths": [
+        "results/gate2_reset_handoff_repair_v1/gate2_temporal_a.json",
+        "results/gate2_reset_handoff_repair_v1/gate2_temporal_b.json"
+      ],
+      "sha256": [
+        "b55781519a684938aa189e19761a299e660a70e605c785071ad9ece126fa587a",
+        "b55781519a684938aa189e19761a299e660a70e605c785071ad9ece126fa587a"
+      ],
+      "byte_identical": true
+    },
+    "spatial": {
+      "paths": [
+        "results/gate2_reset_handoff_repair_v1/gate2_spatial_a.json",
+        "results/gate2_reset_handoff_repair_v1/gate2_spatial_b.json"
+      ],
+      "sha256": [
+        "c63c21cc036f6b2968a05f79c97da4aa6da980dd997362b606c17e936a8932f0",
+        "c63c21cc036f6b2968a05f79c97da4aa6da980dd997362b606c17e936a8932f0"
+      ],
+      "byte_identical": true
+    },
+    "physical": {
+      "paths": [
+        "results/gate2_reset_handoff_repair_v1/gate2_physical_a/results.json",
+        "results/gate2_reset_handoff_repair_v1/gate2_physical_b/results.json"
+      ],
+      "sha256": [
+        "ef08e67925eeaf0d55012840d9131bd2639c298bf9f2d2c80bd59ed42ab79dac",
+        "ef08e67925eeaf0d55012840d9131bd2639c298bf9f2d2c80bd59ed42ab79dac"
+      ],
+      "byte_identical": true
+    }
+  },
+  "checkpoint_snapshot_sha256": "d71cfc0fb4161245205370fb891623b378a53a48582191d716371950cdf44a03",
+  "historical_evidence_preservation": {
+    "docs/gate1_migration_stage0_stage1_v1_evidence.json": {
+      "old": "5a127054212ffd8854119d69491b7e949a7ce714f82caddde0f65febc14d3178",
+      "new": "5a127054212ffd8854119d69491b7e949a7ce714f82caddde0f65febc14d3178",
+      "unchanged": true
+    },
+    "docs/gate1_migration_stage2_v1_evidence.json": {
+      "old": "86c14ef331c59407f3c1a5ce4057fb42fc736dde4484fb4187677bfc66fa0d16",
+      "new": "86c14ef331c59407f3c1a5ce4057fb42fc736dde4484fb4187677bfc66fa0d16",
+      "unchanged": true
+    },
+    "docs/local_clearance_provider_v1_evidence.json": {
+      "old": "120612cf9f6ab6774b00089d42bfa21757b8e4c664e651a1eb55c7b7b43cc512",
+      "new": "120612cf9f6ab6774b00089d42bfa21757b8e4c664e651a1eb55c7b7b43cc512",
+      "unchanged": true
+    },
+    "docs/recovery_episode_lifecycle_v1_evidence.json": {
+      "old": "e966b2df476ad625e426d25741f7780efe101e921684092e979b81e858c2bc09",
+      "new": "e966b2df476ad625e426d25741f7780efe101e921684092e979b81e858c2bc09",
+      "unchanged": true
+    },
+    "docs/recovery_temporal_contact_v1_evidence.json": {
+      "old": "7b6dfe143745fe93bc6da7d23c84ccc05c219278699e84abef4a28eb39eae810",
+      "new": "7b6dfe143745fe93bc6da7d23c84ccc05c219278699e84abef4a28eb39eae810",
+      "unchanged": true
+    },
+    "docs/sensor_recovery_architecture_v1_evidence.json": {
+      "old": "72f3cb9a6212470c1f5b0a2ce3f90ed6c4cae4e547ddee2e8c4015a47d10cf12",
+      "new": "72f3cb9a6212470c1f5b0a2ce3f90ed6c4cae4e547ddee2e8c4015a47d10cf12",
+      "unchanged": true
+    },
+    "docs/sensor_recovery_reproducibility_v1_evidence.json": {
+      "old": "676730a42cf5bf68165b13f0229b4afd1206250c328d84575375730f3e60f86e",
+      "new": "676730a42cf5bf68165b13f0229b4afd1206250c328d84575375730f3e60f86e",
+      "unchanged": true
+    },
+    "docs/swarm_observation_boundary_v1_evidence.json": {
+      "old": "56d3e7d23dcd6a018c342a45ebdd82010faebb9310fc46205ed312eca784d2d9",
+      "new": "56d3e7d23dcd6a018c342a45ebdd82010faebb9310fc46205ed312eca784d2d9",
+      "unchanged": true
+    },
+    "docs/cleanup_audit_20261005/audit_evidence.json": {
+      "old": "2413b3f84c7e048b656f0e22a0930e42435e2dfdc21fc8dee062b751e47b2ed3",
+      "new": "2413b3f84c7e048b656f0e22a0930e42435e2dfdc21fc8dee062b751e47b2ed3",
+      "unchanged": true
+    },
+    "docs/gate1_migration_stage3_v1_evidence.json": {
+      "old": "6a4edc2bcd47e7ad89056c45409f39217e80b56a4e957cfa89ebf78bdcfe8bc7",
+      "new": "6a4edc2bcd47e7ad89056c45409f39217e80b56a4e957cfa89ebf78bdcfe8bc7",
+      "unchanged": true
+    },
+    "docs/gate1_migration_stage4_v1_evidence.json": {
+      "old": "bc12e1033bc3f50e1ebbe983e8f822b0c9c813816c8463a091b585211ad14f90",
+      "new": "bc12e1033bc3f50e1ebbe983e8f822b0c9c813816c8463a091b585211ad14f90",
+      "unchanged": true
+    }
+  },
+  "historical_artifacts_preserved": {
+    "STAGE 3 PASS \u2014 checkpoint ready": 1708,
+    "STAGE 4 BLOCKED": 455
+  },
+  "source_config_preserved_except_authorized_guard": true,
+  "runtime_yaml_preserved": true,
+  "baseline_runner_preserved": true,
+  "historical_parity_sha256": {
+    "default": "4907f84209546ced49fc2b01889efd8e199e50f4e9a09071f195623900383919",
+    "stage1": "4907f84209546ced49fc2b01889efd8e199e50f4e9a09071f195623900383919",
+    "stage2": "4907f84209546ced49fc2b01889efd8e199e50f4e9a09071f195623900383919",
+    "stage3": "4907f84209546ced49fc2b01889efd8e199e50f4e9a09071f195623900383919"
+  },
+  "regression_results": {
+    "lifecycle": {
+      "PASS": 25,
+      "FAIL": 0
+    },
+    "temporal_contact": {
+      "cases": 39,
+      "physical_episodes": 2,
+      "false_safe": 0,
+      "false_block": 13
+    },
+    "spatial": {
+      "cases": 18,
+      "checks": 14,
+      "false_safe": 0,
+      "false_block": 4
+    },
+    "physical": {
+      "scenarios": 12,
+      "boundary_checks": 10,
+      "historical_regressions": 2
+    },
+    "architecture": {
+      "PASS": 16,
+      "EXPECTED_FAIL": 1,
+      "historical_files_changed": [
+        "src/swarm_simulate/swarm_baseline.py"
+      ]
+    },
+    "Stage1_poison": {
+      "PASS": 10
+    },
+    "Stage2_accounting": {
+      "PASS": 21
+    },
+    "Stage3_transactions": {
+      "PASS": 45
+    },
+    "precommit": {
+      "PASS": 4
+    },
+    "Stage3_actual_loop_veto": {
+      "PASS": 5
+    },
+    "required_historical_suites": {
+      "PASS": 6,
+      "Home_checks": 15
+    }
+  },
+  "development_attempts": [
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_recovery_episode_lifecycle.py",
+        "--enable-prototype",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/lifecycle_probe.json"
+      ],
+      "exit_code": 1,
+      "reason": "Old replay assertion omitted mandatory handoff; strengthened handoff assertion then retained COMPLETED assertion"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_gate2_reset_handoff_repair.py",
+        "--enable-prototype",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/repair_a.json"
+      ],
+      "exit_code": 1,
+      "reason": "Initial local blocked-wall fixture also occupied reverse proof on conservative cell boundary; fixture corrected, no runtime tuning"
+    }
+  ],
+  "launch_attempts": {
+    "first_batch_exit_code": 1,
+    "import_failures": 3,
+    "correction": "Relocated launcher test-helper sys.path; all three unchanged suites pass on recorded retries"
+  },
+  "commands": [
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_gate1_stage4_handoff_contract.py",
+        "--enable-prototype",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/before_blocker.json"
+      ],
+      "exit_code": 1,
+      "result": "BEFORE_REPAIR: 2 PASS / 4 FAIL"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_gate1_stage4_handoff_contract.py",
+        "--enable-prototype",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/blocker_final_a.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_00.log",
+      "log_sha256": "b80332ca2870b6f51eb2dee4697f2fa4cbff323167297b92a6770acd79708cd2"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_gate1_stage4_handoff_contract.py",
+        "--enable-prototype",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/blocker_final_b.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_01.log",
+      "log_sha256": "b80332ca2870b6f51eb2dee4697f2fa4cbff323167297b92a6770acd79708cd2"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "validate_runtime_interfaces.py"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_02.log",
+      "log_sha256": "a2bc8634ca807db03b16947ad17598d151049e0cfc1561f761c752311cb60831"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "validate_condition_isolation.py"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_03.log",
+      "log_sha256": "82606b7a989d9382d3c470ad3205fbeefe728b96a01fa6de2906c6329c144fe6"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "validate_c2_boot_home_confirmation.py"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_04.log",
+      "log_sha256": "909d4a63a6baaa92267cc27e78b2f4dba278c830b73bfb3f7dc0032190929c60"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "validate_c1_energy_accounting.py"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_05.log",
+      "log_sha256": "bc25e0ef8863abe56adf2e2972ffece3de6595b58ae60b235e6af69eac3573b5"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "validate_c1_all_depleted_termination.py"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_06.log",
+      "log_sha256": "3051521bf15c9da43938cefc8bef814abf16b70fd605d94aab0d23453edfcf48"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "validate_baseline_termination_architecture.py"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_07.log",
+      "log_sha256": "eb55cd64c4f261ff6f9312efa3f2979fc8ca63fa7262cd7d286a931a427dd169"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "validate_task_observation_boundary.py"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_08.log",
+      "log_sha256": "0f02dfd588c4e0e86e1b72a86c774585688f3692ca468a0fbc034824a1809004"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "validate_environment_accounting.py"
+      ],
+      "exit_code": 1,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_09.log",
+      "log_sha256": "0efdb7ca53ba8c9509bf8d3bb28fd7b560041778f0da297032c1d8b00ee7cc5a"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "validate_sensor_recovery_architecture.py"
+      ],
+      "exit_code": 1,
+      "expected_failure": true,
+      "log": "results/gate2_reset_handoff_repair_v1/command_10.log",
+      "log_sha256": "f7d81da259023015c1aae06136c563d12dbf97384b359b60840db1ccb1c52882"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "validate_task_transactions.py"
+      ],
+      "exit_code": 1,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_11.log",
+      "log_sha256": "2beefced313ee844864ed43b7f8e8179dad13b3bbe53c8d10eb4e82286c5876a"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "audit_gate1_stage3_precommit.py"
+      ],
+      "exit_code": 1,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_12.log",
+      "log_sha256": "a624802a83f7ac13fe363959f474184ab7dd808607fbcc8bdddf26b60dd279d7"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_veto_checkpoint.py"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_13.log",
+      "log_sha256": "fe6ef21dd419e626c2af0f5287a202391b8d2472d25a7bd041c304d500c3ff10"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_gate1_stage3_parity.py",
+        "--enable-prototype",
+        "--mode",
+        "default",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/default.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_14.log",
+      "log_sha256": "ec20a35da6706ea29c1930301e4184fc3c66da6498d97cfbcec39bf05a899dc2"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_gate1_stage3_parity.py",
+        "--enable-prototype",
+        "--mode",
+        "stage1",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/stage1.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_15.log",
+      "log_sha256": "75812cc0d198cd842bb98342ed1958c3f8f716bb73dea91d4d31b70e2ba567ff"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_gate1_stage3_parity.py",
+        "--enable-prototype",
+        "--mode",
+        "stage2",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/stage2.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_16.log",
+      "log_sha256": "cd0f36b172c155ef8265899d0ba6ccdd6f84cfaea210efa91d32d70ca6aa912f"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_gate1_stage3_parity.py",
+        "--enable-prototype",
+        "--mode",
+        "stage3",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/stage3.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_17.log",
+      "log_sha256": "196377055e1ebc1ed0f6eaaf4a1617f6a2e005513021bbb7f6da30fe1a3465cb"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_gate2_reset_handoff_repair.py",
+        "--enable-prototype",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/repair_final_a.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_18.log",
+      "log_sha256": "ee3eed5861f2dc00ddaacfdd60d511141a7c16f35af274eff604ef3ea639eea0"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_recovery_temporal_contact.py",
+        "--enable-prototype",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/gate2_temporal_a.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_19.log",
+      "log_sha256": "241c286d5521926d25c1e62ff35c362f5327ce5b0b87430d41c4c1862ba59bbf"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_local_clearance_provider.py",
+        "--enable-prototype",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/gate2_spatial_a.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_20.log",
+      "log_sha256": "7758af763c0167782eaa405e9cea2479eea5f1e4d7d31c72acea6bdf5e0ac942"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_recovery_episode_lifecycle.py",
+        "--enable-prototype",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/gate2_lifecycle_a.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_21.log",
+      "log_sha256": "61b81736402cd7eb13264e82ac619e43382ec7447af81ff3e907189486aab5e3"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_sensor_recovery_dev.py",
+        "--enable-prototype",
+        "--output-root",
+        "results/gate2_reset_handoff_repair_v1/gate2_physical_a"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_22.log",
+      "log_sha256": "65a1e244351c1e4a7d59a1877020135915b36e3d454d06ecfaea05fcd5d820d8"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_gate2_reset_handoff_repair.py",
+        "--enable-prototype",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/repair_final_b.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_23.log",
+      "log_sha256": "ee3eed5861f2dc00ddaacfdd60d511141a7c16f35af274eff604ef3ea639eea0"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_recovery_temporal_contact.py",
+        "--enable-prototype",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/gate2_temporal_b.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_24.log",
+      "log_sha256": "241c286d5521926d25c1e62ff35c362f5327ce5b0b87430d41c4c1862ba59bbf"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_local_clearance_provider.py",
+        "--enable-prototype",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/gate2_spatial_b.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_25.log",
+      "log_sha256": "7758af763c0167782eaa405e9cea2479eea5f1e4d7d31c72acea6bdf5e0ac942"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_recovery_episode_lifecycle.py",
+        "--enable-prototype",
+        "--output",
+        "results/gate2_reset_handoff_repair_v1/gate2_lifecycle_b.json"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_26.log",
+      "log_sha256": "61b81736402cd7eb13264e82ac619e43382ec7447af81ff3e907189486aab5e3"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "tests/validate_sensor_recovery_dev.py",
+        "--enable-prototype",
+        "--output-root",
+        "results/gate2_reset_handoff_repair_v1/gate2_physical_b"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "log": "results/gate2_reset_handoff_repair_v1/command_27.log",
+      "log_sha256": "bef3869d868a430a26129034d1468b7214c553d3ee44f3622fbd55c39f8f4ddf"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "validate_environment_accounting.py"
+      ],
+      "exit_code": 0,
+      "log": "results/gate2_reset_handoff_repair_v1/retry_validate_environment_accounting.log",
+      "log_sha256": "4e4cbc0f158326400a41cefdd92d5f01ce01c97ef7dcdda07760382ac8ca7eb4"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "validate_task_transactions.py"
+      ],
+      "exit_code": 0,
+      "log": "results/gate2_reset_handoff_repair_v1/retry_validate_task_transactions.log",
+      "log_sha256": "c5effcdcb09a635107d0ffc8f735254bc419d9780f5fa870cfc0e95858d40116"
+    },
+    {
+      "command": [
+        ".venv/Scripts/python.exe",
+        "-B",
+        "results/gate2_reset_handoff_repair_v1/run_checkpoint.py",
+        "--test",
+        "audit_gate1_stage3_precommit.py"
+      ],
+      "exit_code": 0,
+      "log": "results/gate2_reset_handoff_repair_v1/retry_audit_gate1_stage3_precommit.log",
+      "log_sha256": "cc3df5baa55b8ba9fde4a98c7308a1beab532cd92216a3d41a900745c641d591"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "files_changed": [
+    "docs/GATE2_RESET_HANDOFF_DEFECT_REPAIR_V1.md",
+    "docs/SENSOR_RECOVERY_ARCHITECTURE_GATES_V1.md",
+    "docs/gate2_reset_handoff_defect_repair_v1_evidence.json",
+    "src/swarm_simulate/sensor_recovery_guard.py",
+    "tests/validate_gate1_stage4_handoff_contract.py",
+    "tests/validate_gate2_reset_handoff_repair.py",
+    "tests/validate_recovery_episode_lifecycle.py"
+  ],
+  "source_sha256": {
+    "docs/GATE2_RESET_HANDOFF_DEFECT_REPAIR_V1.md": "a84939e1af0ba240fbfe2f7ad5ea511ece5bf0b2dc960e79cead9b0892f8fc66",
+    "docs/SENSOR_RECOVERY_ARCHITECTURE_GATES_V1.md": "6cd30b55c7b60e312114c6f80888507db809141f040382b61e7e68d9bc2a5a8d",
+    "src/swarm_simulate/sensor_recovery_guard.py": "db3d8e03d5ad45e5d573a1998d3a2a48529df8b67b99907c6aa91ddeda30a6ec",
+    "tests/validate_gate1_stage4_handoff_contract.py": "4fe7739c28802c8f2ec6fdacaeacd28da5e4f0c4e44c4bfe7203c17807a4e379",
+    "tests/validate_gate2_reset_handoff_repair.py": "b8e286104b9dd8eb6520c8b64f8799d9b3c3d4e5f59df2c7e20583abb025cebe",
+    "tests/validate_recovery_episode_lifecycle.py": "e6e61b56cecee31c8db3121c96814d87e0cac154b61e83efd4df6f9daecbf3b4"
+  },
+  "generated_artifact_inventory_sha256": {
+    "results/gate2_reset_handoff_repair_v1/after_blocker_a.json": "1f132a0bb2dcc5ad4073391cd672fbefeeaa4119d24920691d6023939b9a5cd6",
+    "results/gate2_reset_handoff_repair_v1/before.json": "d71cfc0fb4161245205370fb891623b378a53a48582191d716371950cdf44a03",
+    "results/gate2_reset_handoff_repair_v1/before_blocker.json": "578c5bd7932e0d97af22ac048aaeb8a5d155a016b583797915ca5de8df5064f7",
+    "results/gate2_reset_handoff_repair_v1/blocker_final_a.json": "1f132a0bb2dcc5ad4073391cd672fbefeeaa4119d24920691d6023939b9a5cd6",
+    "results/gate2_reset_handoff_repair_v1/blocker_final_b.json": "1f132a0bb2dcc5ad4073391cd672fbefeeaa4119d24920691d6023939b9a5cd6",
+    "results/gate2_reset_handoff_repair_v1/blocker_test_before.py": "dec5ccf6e09246cd8cf1d13e83b8352e82e5b5c15dbbcbeeae59f44b70cd0240",
+    "results/gate2_reset_handoff_repair_v1/build_evidence.py": "6101661284d7465a6984a21c86267fa4273a3f7e4d4be4a86bfd4ce6fb4dde58",
+    "results/gate2_reset_handoff_repair_v1/command_00.log": "b80332ca2870b6f51eb2dee4697f2fa4cbff323167297b92a6770acd79708cd2",
+    "results/gate2_reset_handoff_repair_v1/command_01.log": "b80332ca2870b6f51eb2dee4697f2fa4cbff323167297b92a6770acd79708cd2",
+    "results/gate2_reset_handoff_repair_v1/command_02.log": "a2bc8634ca807db03b16947ad17598d151049e0cfc1561f761c752311cb60831",
+    "results/gate2_reset_handoff_repair_v1/command_03.log": "82606b7a989d9382d3c470ad3205fbeefe728b96a01fa6de2906c6329c144fe6",
+    "results/gate2_reset_handoff_repair_v1/command_04.log": "909d4a63a6baaa92267cc27e78b2f4dba278c830b73bfb3f7dc0032190929c60",
+    "results/gate2_reset_handoff_repair_v1/command_05.log": "bc25e0ef8863abe56adf2e2972ffece3de6595b58ae60b235e6af69eac3573b5",
+    "results/gate2_reset_handoff_repair_v1/command_06.log": "3051521bf15c9da43938cefc8bef814abf16b70fd605d94aab0d23453edfcf48",
+    "results/gate2_reset_handoff_repair_v1/command_07.log": "eb55cd64c4f261ff6f9312efa3f2979fc8ca63fa7262cd7d286a931a427dd169",
+    "results/gate2_reset_handoff_repair_v1/command_08.log": "0f02dfd588c4e0e86e1b72a86c774585688f3692ca468a0fbc034824a1809004",
+    "results/gate2_reset_handoff_repair_v1/command_09.log": "0efdb7ca53ba8c9509bf8d3bb28fd7b560041778f0da297032c1d8b00ee7cc5a",
+    "results/gate2_reset_handoff_repair_v1/command_10.log": "f7d81da259023015c1aae06136c563d12dbf97384b359b60840db1ccb1c52882",
+    "results/gate2_reset_handoff_repair_v1/command_11.log": "2beefced313ee844864ed43b7f8e8179dad13b3bbe53c8d10eb4e82286c5876a",
+    "results/gate2_reset_handoff_repair_v1/command_12.log": "a624802a83f7ac13fe363959f474184ab7dd808607fbcc8bdddf26b60dd279d7",
+    "results/gate2_reset_handoff_repair_v1/command_13.log": "fe6ef21dd419e626c2af0f5287a202391b8d2472d25a7bd041c304d500c3ff10",
+    "results/gate2_reset_handoff_repair_v1/command_14.log": "ec20a35da6706ea29c1930301e4184fc3c66da6498d97cfbcec39bf05a899dc2",
+    "results/gate2_reset_handoff_repair_v1/command_15.log": "75812cc0d198cd842bb98342ed1958c3f8f716bb73dea91d4d31b70e2ba567ff",
+    "results/gate2_reset_handoff_repair_v1/command_16.log": "cd0f36b172c155ef8265899d0ba6ccdd6f84cfaea210efa91d32d70ca6aa912f",
+    "results/gate2_reset_handoff_repair_v1/command_17.log": "196377055e1ebc1ed0f6eaaf4a1617f6a2e005513021bbb7f6da30fe1a3465cb",
+    "results/gate2_reset_handoff_repair_v1/command_18.log": "ee3eed5861f2dc00ddaacfdd60d511141a7c16f35af274eff604ef3ea639eea0",
+    "results/gate2_reset_handoff_repair_v1/command_19.log": "241c286d5521926d25c1e62ff35c362f5327ce5b0b87430d41c4c1862ba59bbf",
+    "results/gate2_reset_handoff_repair_v1/command_20.log": "7758af763c0167782eaa405e9cea2479eea5f1e4d7d31c72acea6bdf5e0ac942",
+    "results/gate2_reset_handoff_repair_v1/command_21.log": "61b81736402cd7eb13264e82ac619e43382ec7447af81ff3e907189486aab5e3",
+    "results/gate2_reset_handoff_repair_v1/command_22.log": "65a1e244351c1e4a7d59a1877020135915b36e3d454d06ecfaea05fcd5d820d8",
+    "results/gate2_reset_handoff_repair_v1/command_23.log": "ee3eed5861f2dc00ddaacfdd60d511141a7c16f35af274eff604ef3ea639eea0",
+    "results/gate2_reset_handoff_repair_v1/command_24.log": "241c286d5521926d25c1e62ff35c362f5327ce5b0b87430d41c4c1862ba59bbf",
+    "results/gate2_reset_handoff_repair_v1/command_25.log": "7758af763c0167782eaa405e9cea2479eea5f1e4d7d31c72acea6bdf5e0ac942",
+    "results/gate2_reset_handoff_repair_v1/command_26.log": "61b81736402cd7eb13264e82ac619e43382ec7447af81ff3e907189486aab5e3",
+    "results/gate2_reset_handoff_repair_v1/command_27.log": "bef3869d868a430a26129034d1468b7214c553d3ee44f3622fbd55c39f8f4ddf",
+    "results/gate2_reset_handoff_repair_v1/default.json": "4907f84209546ced49fc2b01889efd8e199e50f4e9a09071f195623900383919",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/all_depleted/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/all_depleted/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/all_depleted/robot_energy_timeline.csv": "f6419fceaaecf8ff0ee510b8a0971b3b1e13af7722a9f21908dbed1ee53209f8",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/all_depleted/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/all_depleted/swarm_events.csv": "56a61396173490d9135cfe3fc1cfd33a866b3104abc28744fd8c70074f2ab470",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/all_depleted/swarm_summary.json": "acdd7fc664e3419740612105e3cd8df8a8873613721b6c46e1e1ef268c65980b",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/all_depleted/swarm_trajectory.csv": "3db815d2d155aab6dece249b2fb4733eba048c48c8fe109ce67076f4b43e3c8c",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/all_depleted/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/all_depleted/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/all_depleted/world.yaml": "c6e04da5d5b82137181ded0c82d2f66aa3a5f83e8313aef942423a534f8979db",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/em_cycle/experience_memory_events.csv": "198bf4998533a11173a801b735521ff00ae71852d4880ac3fc4a50a819c59953",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/em_cycle/nest_energy_timeline.csv": "61f2a33e57ca6f5f389ff19b2cc14773cfc43a58a3d1eeb653e08e4497072a58",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/em_cycle/robot_energy_timeline.csv": "58591134454d3a3d5f57c35a7c3eeb3a540e9571a6fe261e29490eedabc83253",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/em_cycle/state_transitions.csv": "f9a1feda280c0e0f374a1c0dbf224dca19381ac5eee9b7d08206f44a7c5ae028",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/em_cycle/swarm_events.csv": "fa85f27663f9be705a6118efda4bdbb6a77923fed5208ab995cc1eb82b17cb6e",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/em_cycle/swarm_summary.json": "128de9a33409f6fb82d14b6bcfa984e9ac0420478f184b5de0db8a08880a9249",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/em_cycle/swarm_trajectory.csv": "28f3ab6c6421e1a96aa9443a354c60f8b5b7d6ae8306cede6e0bced5d76ed5d4",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/em_cycle/swarm_trip_summary.csv": "cee203cd29715f353249e80af95ed062a0f9c837ac61ecba2efc86f9a056dded",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/em_cycle/working_memory_events.csv": "b4e5538404a626477fa1fb665c66510b48b32b528cde389b5f2b32d35b08d990",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/em_cycle/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/harvest_delivery/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/harvest_delivery/nest_energy_timeline.csv": "6aee8a3a924e69e7ac089942d797fd688dae440377922ed4e11cfef8ced53adf",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/harvest_delivery/robot_energy_timeline.csv": "58591134454d3a3d5f57c35a7c3eeb3a540e9571a6fe261e29490eedabc83253",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/harvest_delivery/state_transitions.csv": "f9a1feda280c0e0f374a1c0dbf224dca19381ac5eee9b7d08206f44a7c5ae028",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/harvest_delivery/swarm_events.csv": "5ba0822cb00e15475b6641261032a22b7439ed4201d4719dd2ef4d473eea7eab",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/harvest_delivery/swarm_summary.json": "b080472688eb8bc442beff223959fd586ab937da052399afce7554cfd72cb93d",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/harvest_delivery/swarm_trajectory.csv": "28f3ab6c6421e1a96aa9443a354c60f8b5b7d6ae8306cede6e0bced5d76ed5d4",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/harvest_delivery/swarm_trip_summary.csv": "cee203cd29715f353249e80af95ed062a0f9c837ac61ecba2efc86f9a056dded",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/harvest_delivery/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/harvest_delivery/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/local_explore/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/local_explore/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/local_explore/robot_energy_timeline.csv": "b9a942f545318dbae544f1a24ed6491b862ff1bdb2b8e0b37a8a550772e95e96",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/local_explore/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/local_explore/swarm_events.csv": "2f92ebe2bab6079ec213bc675e4453d9e11b8353dd3293c3b0f99ae9274e9b35",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/local_explore/swarm_summary.json": "363461234d18e4e7584c2c20bc13a59bf2422c0757a9f9b9dac2f49b2641f2b7",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/local_explore/swarm_trajectory.csv": "308785b54a4ef1292feccfdc49027d7a78aab6ac996483480371fa27204ee1c1",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/local_explore/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/local_explore/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/local_explore/world.yaml": "c6e04da5d5b82137181ded0c82d2f66aa3a5f83e8313aef942423a534f8979db",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/source_tie/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/source_tie/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/source_tie/robot_energy_timeline.csv": "a31e42711447371240d5f0f2cfa2f167c1254dab6012c8ad14efc4a9759b5554",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/source_tie/state_transitions.csv": "3cc53e1e35ec8a69d6178577e661dfec7085f1518c0d74ebe84e74be675b2998",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/source_tie/swarm_events.csv": "db19ce541ef0582446b30f25104a915f89fc81584031f51609a5ba7dcef3404b",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/source_tie/swarm_summary.json": "418cc40afd596a65692987961cfe10e4b1149618edce3e593ac1357a9c750d47",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/source_tie/swarm_trajectory.csv": "e5cecdf017abcc48c4202e48a53f1cec3b811fa7b0a34916084070827dadc9e1",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/source_tie/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/source_tie/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/source_tie/world.yaml": "915c1e17b6058454ea63e55f0114a7e1c080835bc6ffa9f662c1b237dec3680e",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/target_priority/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/target_priority/nest_energy_timeline.csv": "24fff31f1b6dc0c1d9cd33aef69200947fcb48351903d11eedc68ff461fe9fa7",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/target_priority/robot_energy_timeline.csv": "14fc47112e0718cb1be21b5a94c417faa113f93e6565aeeff1e1ceb60dd35876",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/target_priority/state_transitions.csv": "9e39b92f50a65f0cc70631b87c6b014f3973f95b384dc200ed733cb1fb4b7854",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/target_priority/swarm_events.csv": "fb789543f480e65ae3088e8a4493d93805048e092c38924a298961534ba9123b",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/target_priority/swarm_summary.json": "63e3407ed5ce12f5b8c160c3a376e6d8bdd4dd4e65a76b3d6e5ec5a952143c9a",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/target_priority/swarm_trajectory.csv": "2d97f396c214472c027a3e3a582af0bb576b8db4eb1bbff6ef2a903fa1370e93",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/target_priority/swarm_trip_summary.csv": "fc411c98214d1ae791221b88f3c313bfc81fbbf273fe191668e5f7912f4bc1ba",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/target_priority/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/target_priority/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/wm_cycle/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/wm_cycle/nest_energy_timeline.csv": "cea88b75ee4b5aa656bb66db598a324e296e4888d36131ba43a018a30c14a358",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/wm_cycle/robot_energy_timeline.csv": "58591134454d3a3d5f57c35a7c3eeb3a540e9571a6fe261e29490eedabc83253",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/wm_cycle/state_transitions.csv": "f9a1feda280c0e0f374a1c0dbf224dca19381ac5eee9b7d08206f44a7c5ae028",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/wm_cycle/swarm_events.csv": "fa85f27663f9be705a6118efda4bdbb6a77923fed5208ab995cc1eb82b17cb6e",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/wm_cycle/swarm_summary.json": "5778806fe029eef23d34acfa3a39eb39a97a83f33076f6b40ee144e8f90e543e",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/wm_cycle/swarm_trajectory.csv": "28f3ab6c6421e1a96aa9443a354c60f8b5b7d6ae8306cede6e0bced5d76ed5d4",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/wm_cycle/swarm_trip_summary.csv": "cee203cd29715f353249e80af95ed062a0f9c837ac61ecba2efc86f9a056dded",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/wm_cycle/working_memory_events.csv": "b4e5538404a626477fa1fb665c66510b48b32b528cde389b5f2b32d35b08d990",
+    "results/gate2_reset_handoff_repair_v1/default_artifacts/wm_cycle/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/final_worktree.json": "386e83bad7544c179662e67a874122b5f157ca5b496d1f38692c53b4ad8af4d8",
+    "results/gate2_reset_handoff_repair_v1/gate2_lifecycle_a.json": "5d9b9eb4df79f7fca4f8c61625a310749765b1c25af49b9f0f6751153d04b2d0",
+    "results/gate2_reset_handoff_repair_v1/gate2_lifecycle_b.json": "5d9b9eb4df79f7fca4f8c61625a310749765b1c25af49b9f0f6751153d04b2d0",
+    "results/gate2_reset_handoff_repair_v1/gate2_physical_a/results.json": "ef08e67925eeaf0d55012840d9131bd2639c298bf9f2d2c80bd59ed42ab79dac",
+    "results/gate2_reset_handoff_repair_v1/gate2_physical_b/results.json": "ef08e67925eeaf0d55012840d9131bd2639c298bf9f2d2c80bd59ed42ab79dac",
+    "results/gate2_reset_handoff_repair_v1/gate2_spatial_a.json": "c63c21cc036f6b2968a05f79c97da4aa6da980dd997362b606c17e936a8932f0",
+    "results/gate2_reset_handoff_repair_v1/gate2_spatial_b.json": "c63c21cc036f6b2968a05f79c97da4aa6da980dd997362b606c17e936a8932f0",
+    "results/gate2_reset_handoff_repair_v1/gate2_temporal_a.json": "b55781519a684938aa189e19761a299e660a70e605c785071ad9ece126fa587a",
+    "results/gate2_reset_handoff_repair_v1/gate2_temporal_b.json": "b55781519a684938aa189e19761a299e660a70e605c785071ad9ece126fa587a",
+    "results/gate2_reset_handoff_repair_v1/guard_before.py": "bc09bbc36e7061a9211b85c337ee0eeab996157c52a8a81922a68ef9e6e46090",
+    "results/gate2_reset_handoff_repair_v1/guard_change.diff": "9f0fdfe52673e3a053fa5f8a2de10d33e5e3401e4f8986e035493658ab60b06e",
+    "results/gate2_reset_handoff_repair_v1/lifecycle_a.json": "5d9b9eb4df79f7fca4f8c61625a310749765b1c25af49b9f0f6751153d04b2d0",
+    "results/gate2_reset_handoff_repair_v1/regressions/audit_gate1_stage3_precommit/result.json": "b44871decd1fd32cf67060e3fd3ab2d0f39ff4d3d5045bc9bba8f29acd795157",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_horizon_before_target/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_horizon_before_target/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_horizon_before_target/robot_energy_timeline.csv": "51d8415d636f83191584aaf955dbea82fe7920403b1e0492344baa373764fb36",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_horizon_before_target/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_horizon_before_target/swarm_events.csv": "9701b66d798c8344826c20234ab30d8ef41f031168cf185fd03204911026094d",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_horizon_before_target/swarm_summary.json": "721a492ba6eb4f105045203c01d9a5700a97027e92c6760afda23a5cb2c15ba7",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_horizon_before_target/swarm_trajectory.csv": "ecd4c3eb3167e11638b08c70a2c728ee1cd823c8352478c76c881df6cc16022c",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_horizon_before_target/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_horizon_before_target/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target1/controlled_test_result.json": "3e4606e71fe100f3bdab798a9189e4a00fbd723499171d025a9ffec0df892dbb",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target1/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target1/nest_energy_timeline.csv": "d1509bb7c20fa9bbfd057971a71a837eef597e3fb76c5f7d0a041e85caa6f9fb",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target1/robot_energy_timeline.csv": "4eade7dcb13afa3b324bfb403cc94ef8ed8e0115d615026677ac7379b5aa478d",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target1/state_transitions.csv": "6f6edc72840d32d844ef0f70f287f156129da5c63d04996d2bd4c4e905111eb0",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target1/swarm_events.csv": "5737890a416748223eabae65b8f75d60b6cd3fe98aecb4c4b3a40ef2fa6bd5c8",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target1/swarm_summary.json": "03d6b244a365b3396fe20076179453ca3214dbcdf5590dd67e5e049f6f42b3d4",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target1/swarm_trajectory.csv": "f4d4768f6fb9031b85de4fe5a0f09a6b66ae0b16f1f8fb1c47f450f8fc54d8a3",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target1/swarm_trip_summary.csv": "fc411c98214d1ae791221b88f3c313bfc81fbbf273fe191668e5f7912f4bc1ba",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target1/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target2/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target2/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target2/robot_energy_timeline.csv": "cb7e157131cd2d5244839c23db7d991233e2188b7a4a2e94e948ad8e8cb054d1",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target2/state_transitions.csv": "507305b6968252ce6e3514765cc661877185790f4d71fa50254409a366866d33",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target2/swarm_events.csv": "a896960cf05b878c383040445886938762f15f9c550e5a2b18396072211220cc",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target2/swarm_summary.json": "4c8dd87273f794b4643289c8017bff0b93e80c7447e50ca5d350d6bd5ffe7bab",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target2/swarm_trajectory.csv": "fd4a9b5611bcee2d1bcf5bf87986b69512544060b755dde271deb5cff0dd197f",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target2/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target2/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target6_trip1/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target6_trip1/nest_energy_timeline.csv": "47e9650a88154b7dd449ba373b44b585a27b77cb09e83494023f62fe2e5ae323",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target6_trip1/robot_energy_timeline.csv": "1b48440a25040566e045c268cef2f951bf4052adce1c6637396dfeff45e908f5",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target6_trip1/state_transitions.csv": "5d96329cc8ff39a39e1acf1a8a29425b316b7381be3548e87bff53daee67831a",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target6_trip1/swarm_events.csv": "31be5f11925c22a3a544a1378acd4b77b1f677ad2c822e6f09c22343973df3b6",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target6_trip1/swarm_summary.json": "9a40d0d2b0bc1270cb3d66780552d8544da863d8e74e38f8f12f172c5f329d2a",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target6_trip1/swarm_trajectory.csv": "e79973db3d1abe0535fb1349d2e7cfee7c6e632b418860cc59d7a1e10bfeec85",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target6_trip1/swarm_trip_summary.csv": "1f7027772ca2600ba851bf17d92b96967a66d367136c57901cd97948f7c32b09",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/results/termination_architecture_tests_20260816/controlled_physics_target6_trip1/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_baseline_termination_architecture/robot_world_runtime_controlled_target1.yaml": "0b2cbad962fead6b2e8483ed4cda666ef68c8d01995aa167a29e6102a60eccc2",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/all_stranded/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/all_stranded/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/all_stranded/robot_energy_timeline.csv": "f6419fceaaecf8ff0ee510b8a0971b3b1e13af7722a9f21908dbed1ee53209f8",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/all_stranded/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/all_stranded/swarm_events.csv": "56a61396173490d9135cfe3fc1cfd33a866b3104abc28744fd8c70074f2ab470",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/all_stranded/swarm_summary.json": "acdd7fc664e3419740612105e3cd8df8a8873613721b6c46e1e1ef268c65980b",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/all_stranded/swarm_trajectory.csv": "3db815d2d155aab6dece249b2fb4733eba048c48c8fe109ce67076f4b43e3c8c",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/all_stranded/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/all_stranded/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/all_stranded/world.yaml": "c6e04da5d5b82137181ded0c82d2f66aa3a5f83e8313aef942423a534f8979db",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/nest_recharge_possible/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/nest_recharge_possible/nest_energy_timeline.csv": "2df8cda0f27e456e73a1db73f4c24a9cd68ca32e0e70f25ba2b7d934c717a3b6",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/nest_recharge_possible/robot_energy_timeline.csv": "f744337e9b872242faf524965aa065e2052e70f83d22eff525daf717c392969d",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/nest_recharge_possible/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/nest_recharge_possible/swarm_events.csv": "7266cae8af37e32e9dc19cdb87fd3e25640d7b3bf6340fec13163cf41e745bf5",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/nest_recharge_possible/swarm_summary.json": "76ab9c10049f66236ce446b5be369060f22ccaee13e300f8ce5bf3ad776e254c",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/nest_recharge_possible/swarm_trajectory.csv": "8f526db75f510cb052b5e4fc4d8cfd6e8b807d7b7e49b326c9fda45f7bb5a7d0",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/nest_recharge_possible/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/nest_recharge_possible/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/nest_recharge_possible/world.yaml": "c6e04da5d5b82137181ded0c82d2f66aa3a5f83e8313aef942423a534f8979db",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/report.json": "4e8b88963f2a57a45b28fa1ef0dd1d6366cd0ff4018657e90e2e4b467d3f58d4",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/success_priority/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/success_priority/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/success_priority/robot_energy_timeline.csv": "0872a2c299facee8d5244ef123c7c995c9c5334fd41a5ccb02fe4e9cba873026",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/success_priority/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/success_priority/swarm_events.csv": "a70da24d535fe76634bfc55fd335df6e968170f3e03ef216bf611b67dac4afbd",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/success_priority/swarm_summary.json": "72a8028e5916504937111bd02e7faab4106f9e2a20c7a1332c03c76c89bcabb8",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/success_priority/swarm_trajectory.csv": "90460447b1b4545c6c08109d75e671bcebf9052c59516d793a14d64e21825fd4",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/success_priority/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/success_priority/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_all_depleted_termination/results/c1_all_depleted_termination_tests/success_priority/world.yaml": "c6e04da5d5b82137181ded0c82d2f66aa3a5f83e8313aef942423a534f8979db",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_energy_accounting/results/c1_energy_accounting_test_20260820/c1_energy_accounting.json": "f628ee815d667a2c6d293a1b69f7c7f63908ae7e86e9b29f1b2afd7e4e18eaa0",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_energy_accounting/results/c1_energy_accounting_test_20260820/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_energy_accounting/results/c1_energy_accounting_test_20260820/nest_energy_timeline.csv": "b12ca1a23c48998d26ec41c8ad65073758055faa4b5ef44aba0407bab50c669a",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_energy_accounting/results/c1_energy_accounting_test_20260820/robot_energy_timeline.csv": "58591134454d3a3d5f57c35a7c3eeb3a540e9571a6fe261e29490eedabc83253",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_energy_accounting/results/c1_energy_accounting_test_20260820/state_transitions.csv": "f9a1feda280c0e0f374a1c0dbf224dca19381ac5eee9b7d08206f44a7c5ae028",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_energy_accounting/results/c1_energy_accounting_test_20260820/swarm_events.csv": "3588a2146d2e1c6db4cb9c10258b9758769ef3b438c56bedb7c239167dd2155f",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_energy_accounting/results/c1_energy_accounting_test_20260820/swarm_summary.json": "b080472688eb8bc442beff223959fd586ab937da052399afce7554cfd72cb93d",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_energy_accounting/results/c1_energy_accounting_test_20260820/swarm_trajectory.csv": "28f3ab6c6421e1a96aa9443a354c60f8b5b7d6ae8306cede6e0bced5d76ed5d4",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_energy_accounting/results/c1_energy_accounting_test_20260820/swarm_trip_summary.csv": "cee203cd29715f353249e80af95ed062a0f9c837ac61ecba2efc86f9a056dded",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_energy_accounting/results/c1_energy_accounting_test_20260820/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_c1_energy_accounting/results/c1_energy_accounting_test_20260820/world.yaml": "c2476d468f2335a8b3ab73904f0fb82e0f04c6d04fee7e630f5eb6b9963d33bd",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_environment_accounting/result.json": "69126a3873dc51f32adc92c330c3465dca4f329738f46bb54bf8daf88037819a",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_sensor_recovery_architecture/sensor_recovery_architecture_v1_evidence.json": "b1879f9ac53308e8fbf26abb14a4e47024ffd3e9bf3a77db14a62d67eb3dec35",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_task_observation_boundary/result.json": "ab13b9cb894184336926a120feded4fb51ad1595815b043332c683e66494b435",
+    "results/gate2_reset_handoff_repair_v1/regressions/validate_task_transactions/result.json": "cb7237ac954d33da3b3ad4244ca5ad5a13fef97a9dfa900271e54b6088e1a0a9",
+    "results/gate2_reset_handoff_repair_v1/repair_a.json": "ea5ac8f025fe09ed7b3143c1f5c9adaa85f59a0ca2703448cbbd55271c109abf",
+    "results/gate2_reset_handoff_repair_v1/repair_final_a.json": "ea5ac8f025fe09ed7b3143c1f5c9adaa85f59a0ca2703448cbbd55271c109abf",
+    "results/gate2_reset_handoff_repair_v1/repair_final_b.json": "ea5ac8f025fe09ed7b3143c1f5c9adaa85f59a0ca2703448cbbd55271c109abf",
+    "results/gate2_reset_handoff_repair_v1/retry_audit_gate1_stage3_precommit.log": "cc3df5baa55b8ba9fde4a98c7308a1beab532cd92216a3d41a900745c641d591",
+    "results/gate2_reset_handoff_repair_v1/retry_commands.json": "b70edab41270658db76374c0a14cf93fe896de5ca655f6d6d6fe071e9590a45e",
+    "results/gate2_reset_handoff_repair_v1/retry_validate_environment_accounting.log": "4e4cbc0f158326400a41cefdd92d5f01ce01c97ef7dcdda07760382ac8ca7eb4",
+    "results/gate2_reset_handoff_repair_v1/retry_validate_task_transactions.log": "c5effcdcb09a635107d0ffc8f735254bc419d9780f5fa870cfc0e95858d40116",
+    "results/gate2_reset_handoff_repair_v1/run_checkpoint.py": "cd15baf6909d04a03e1244c54cca095809747b3e7cd96e11a742dbee69913be8",
+    "results/gate2_reset_handoff_repair_v1/run_verification.py": "a0fc43a8c818cc5ff7c0f7ce8f5528941dd248e15f85c395b7ccd000a6e63c5b",
+    "results/gate2_reset_handoff_repair_v1/run_veto_checkpoint.py": "41b5993d056225bffd9dec9450adb72a32908c5b7fbcb4ebbfa3444c976e4e57",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_deliver/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_deliver/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_deliver/robot_energy_timeline.csv": "77d5681d3c4abe78efdad7b4a7f8df304a7f626f32439a604db848189d1ea872",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_deliver/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_deliver/swarm_events.csv": "98eb8e8a51a7e7692066976e3b8c6a6bcb181349b63c910e65e4f55094037d86",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_deliver/swarm_summary.json": "33392922515f9c8577ac5c6e61213bcbdb5af225a25697d5ee8934575a31cfb4",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_deliver/swarm_trajectory.csv": "dc202929ef357d170ab10c212b76eda48803b9cb0be71851f0cd41adfe2ae085",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_deliver/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_deliver/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_deliver/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_explore/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_explore/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_explore/robot_energy_timeline.csv": "e4b68244bc037f63cef07a68b8e0add6150462ef89f3ff65f98be6099a743157",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_explore/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_explore/swarm_events.csv": "98eb8e8a51a7e7692066976e3b8c6a6bcb181349b63c910e65e4f55094037d86",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_explore/swarm_summary.json": "fc85d0b28e8db94c07bd90309f7b939e80c3022094a7f05c3048bcc49079b7e4",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_explore/swarm_trajectory.csv": "9e7c8a7e9a60305b98e9e94541c6089dd142379bbb0845342833986478d719b2",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_explore/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_explore/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_explore/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_external_motion/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_external_motion/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_external_motion/robot_energy_timeline.csv": "a51689de05432b6f4acb639d1be153f9a65b740a874103ed9d7ebc8609c1890c",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_external_motion/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_external_motion/swarm_events.csv": "98eb8e8a51a7e7692066976e3b8c6a6bcb181349b63c910e65e4f55094037d86",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_external_motion/swarm_summary.json": "d559421a575a285106510434d493ff84a032151023a675163e5d883ba40b5c76",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_external_motion/swarm_trajectory.csv": "b633501f8cab0102f7aef7ab776487099a105205e3c93b0da33eb5496ba2d0d0",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_external_motion/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_external_motion/working_memory_events.csv": "b3f6d99510c22a4491168a35e2db61fbcb02952e9d92f1dce6489cea3fea400e",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_external_motion/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_harvest/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_harvest/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_harvest/robot_energy_timeline.csv": "ff5986633379e401890314082c38b31d412dc4b0218e2e129ec66c3c58345615",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_harvest/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_harvest/swarm_events.csv": "98eb8e8a51a7e7692066976e3b8c6a6bcb181349b63c910e65e4f55094037d86",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_harvest/swarm_summary.json": "ad9fa257e91df1de793aa1a6219510572cc801b36d251cf2b8a61ef8e26f0ca0",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_harvest/swarm_trajectory.csv": "7308b7e18eef935a85e12353430c1fe2a5cd67150918e1b5c357ea51a24e7135",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_harvest/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_harvest/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_harvest/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_return_home/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_return_home/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_return_home/robot_energy_timeline.csv": "69232db36932d7384782e0f16c08d93c7634978d2c023210f4515e0a0f71b09b",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_return_home/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_return_home/swarm_events.csv": "98eb8e8a51a7e7692066976e3b8c6a6bcb181349b63c910e65e4f55094037d86",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_return_home/swarm_summary.json": "38abad52e4e6c53d3ac49846e47196c8c3080a5abc05f95ae1825f897c50d92d",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_return_home/swarm_trajectory.csv": "6357adbd166944ae7a4476f506a9699e5db863cc709e92ab61c18e54674c19db",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_return_home/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_return_home/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto/veto_return_home/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/runtime_veto.json": "768b219288fe4bafc1c7fce3437e100d6e378bc194f176116d71be1ddb9e5821",
+    "results/gate2_reset_handoff_repair_v1/stage1.json": "4907f84209546ced49fc2b01889efd8e199e50f4e9a09071f195623900383919",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/all_depleted/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/all_depleted/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/all_depleted/robot_energy_timeline.csv": "f6419fceaaecf8ff0ee510b8a0971b3b1e13af7722a9f21908dbed1ee53209f8",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/all_depleted/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/all_depleted/swarm_events.csv": "56a61396173490d9135cfe3fc1cfd33a866b3104abc28744fd8c70074f2ab470",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/all_depleted/swarm_summary.json": "acdd7fc664e3419740612105e3cd8df8a8873613721b6c46e1e1ef268c65980b",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/all_depleted/swarm_trajectory.csv": "3db815d2d155aab6dece249b2fb4733eba048c48c8fe109ce67076f4b43e3c8c",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/all_depleted/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/all_depleted/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/all_depleted/world.yaml": "c6e04da5d5b82137181ded0c82d2f66aa3a5f83e8313aef942423a534f8979db",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/em_cycle/experience_memory_events.csv": "198bf4998533a11173a801b735521ff00ae71852d4880ac3fc4a50a819c59953",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/em_cycle/nest_energy_timeline.csv": "61f2a33e57ca6f5f389ff19b2cc14773cfc43a58a3d1eeb653e08e4497072a58",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/em_cycle/robot_energy_timeline.csv": "58591134454d3a3d5f57c35a7c3eeb3a540e9571a6fe261e29490eedabc83253",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/em_cycle/state_transitions.csv": "f9a1feda280c0e0f374a1c0dbf224dca19381ac5eee9b7d08206f44a7c5ae028",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/em_cycle/swarm_events.csv": "fa85f27663f9be705a6118efda4bdbb6a77923fed5208ab995cc1eb82b17cb6e",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/em_cycle/swarm_summary.json": "128de9a33409f6fb82d14b6bcfa984e9ac0420478f184b5de0db8a08880a9249",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/em_cycle/swarm_trajectory.csv": "28f3ab6c6421e1a96aa9443a354c60f8b5b7d6ae8306cede6e0bced5d76ed5d4",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/em_cycle/swarm_trip_summary.csv": "cee203cd29715f353249e80af95ed062a0f9c837ac61ecba2efc86f9a056dded",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/em_cycle/working_memory_events.csv": "b4e5538404a626477fa1fb665c66510b48b32b528cde389b5f2b32d35b08d990",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/em_cycle/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/harvest_delivery/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/harvest_delivery/nest_energy_timeline.csv": "6aee8a3a924e69e7ac089942d797fd688dae440377922ed4e11cfef8ced53adf",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/harvest_delivery/robot_energy_timeline.csv": "58591134454d3a3d5f57c35a7c3eeb3a540e9571a6fe261e29490eedabc83253",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/harvest_delivery/state_transitions.csv": "f9a1feda280c0e0f374a1c0dbf224dca19381ac5eee9b7d08206f44a7c5ae028",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/harvest_delivery/swarm_events.csv": "5ba0822cb00e15475b6641261032a22b7439ed4201d4719dd2ef4d473eea7eab",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/harvest_delivery/swarm_summary.json": "b080472688eb8bc442beff223959fd586ab937da052399afce7554cfd72cb93d",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/harvest_delivery/swarm_trajectory.csv": "28f3ab6c6421e1a96aa9443a354c60f8b5b7d6ae8306cede6e0bced5d76ed5d4",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/harvest_delivery/swarm_trip_summary.csv": "cee203cd29715f353249e80af95ed062a0f9c837ac61ecba2efc86f9a056dded",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/harvest_delivery/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/harvest_delivery/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/local_explore/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/local_explore/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/local_explore/robot_energy_timeline.csv": "b9a942f545318dbae544f1a24ed6491b862ff1bdb2b8e0b37a8a550772e95e96",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/local_explore/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/local_explore/swarm_events.csv": "2f92ebe2bab6079ec213bc675e4453d9e11b8353dd3293c3b0f99ae9274e9b35",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/local_explore/swarm_summary.json": "363461234d18e4e7584c2c20bc13a59bf2422c0757a9f9b9dac2f49b2641f2b7",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/local_explore/swarm_trajectory.csv": "308785b54a4ef1292feccfdc49027d7a78aab6ac996483480371fa27204ee1c1",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/local_explore/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/local_explore/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/local_explore/world.yaml": "c6e04da5d5b82137181ded0c82d2f66aa3a5f83e8313aef942423a534f8979db",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/source_tie/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/source_tie/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/source_tie/robot_energy_timeline.csv": "a31e42711447371240d5f0f2cfa2f167c1254dab6012c8ad14efc4a9759b5554",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/source_tie/state_transitions.csv": "3cc53e1e35ec8a69d6178577e661dfec7085f1518c0d74ebe84e74be675b2998",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/source_tie/swarm_events.csv": "db19ce541ef0582446b30f25104a915f89fc81584031f51609a5ba7dcef3404b",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/source_tie/swarm_summary.json": "418cc40afd596a65692987961cfe10e4b1149618edce3e593ac1357a9c750d47",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/source_tie/swarm_trajectory.csv": "e5cecdf017abcc48c4202e48a53f1cec3b811fa7b0a34916084070827dadc9e1",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/source_tie/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/source_tie/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/source_tie/world.yaml": "915c1e17b6058454ea63e55f0114a7e1c080835bc6ffa9f662c1b237dec3680e",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/target_priority/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/target_priority/nest_energy_timeline.csv": "24fff31f1b6dc0c1d9cd33aef69200947fcb48351903d11eedc68ff461fe9fa7",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/target_priority/robot_energy_timeline.csv": "14fc47112e0718cb1be21b5a94c417faa113f93e6565aeeff1e1ceb60dd35876",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/target_priority/state_transitions.csv": "9e39b92f50a65f0cc70631b87c6b014f3973f95b384dc200ed733cb1fb4b7854",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/target_priority/swarm_events.csv": "fb789543f480e65ae3088e8a4493d93805048e092c38924a298961534ba9123b",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/target_priority/swarm_summary.json": "63e3407ed5ce12f5b8c160c3a376e6d8bdd4dd4e65a76b3d6e5ec5a952143c9a",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/target_priority/swarm_trajectory.csv": "2d97f396c214472c027a3e3a582af0bb576b8db4eb1bbff6ef2a903fa1370e93",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/target_priority/swarm_trip_summary.csv": "fc411c98214d1ae791221b88f3c313bfc81fbbf273fe191668e5f7912f4bc1ba",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/target_priority/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/target_priority/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/wm_cycle/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/wm_cycle/nest_energy_timeline.csv": "cea88b75ee4b5aa656bb66db598a324e296e4888d36131ba43a018a30c14a358",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/wm_cycle/robot_energy_timeline.csv": "58591134454d3a3d5f57c35a7c3eeb3a540e9571a6fe261e29490eedabc83253",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/wm_cycle/state_transitions.csv": "f9a1feda280c0e0f374a1c0dbf224dca19381ac5eee9b7d08206f44a7c5ae028",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/wm_cycle/swarm_events.csv": "fa85f27663f9be705a6118efda4bdbb6a77923fed5208ab995cc1eb82b17cb6e",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/wm_cycle/swarm_summary.json": "5778806fe029eef23d34acfa3a39eb39a97a83f33076f6b40ee144e8f90e543e",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/wm_cycle/swarm_trajectory.csv": "28f3ab6c6421e1a96aa9443a354c60f8b5b7d6ae8306cede6e0bced5d76ed5d4",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/wm_cycle/swarm_trip_summary.csv": "cee203cd29715f353249e80af95ed062a0f9c837ac61ecba2efc86f9a056dded",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/wm_cycle/working_memory_events.csv": "b4e5538404a626477fa1fb665c66510b48b32b528cde389b5f2b32d35b08d990",
+    "results/gate2_reset_handoff_repair_v1/stage1_artifacts/wm_cycle/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/stage2.json": "4907f84209546ced49fc2b01889efd8e199e50f4e9a09071f195623900383919",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/all_depleted/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/all_depleted/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/all_depleted/robot_energy_timeline.csv": "f6419fceaaecf8ff0ee510b8a0971b3b1e13af7722a9f21908dbed1ee53209f8",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/all_depleted/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/all_depleted/swarm_events.csv": "56a61396173490d9135cfe3fc1cfd33a866b3104abc28744fd8c70074f2ab470",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/all_depleted/swarm_summary.json": "acdd7fc664e3419740612105e3cd8df8a8873613721b6c46e1e1ef268c65980b",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/all_depleted/swarm_trajectory.csv": "3db815d2d155aab6dece249b2fb4733eba048c48c8fe109ce67076f4b43e3c8c",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/all_depleted/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/all_depleted/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/all_depleted/world.yaml": "c6e04da5d5b82137181ded0c82d2f66aa3a5f83e8313aef942423a534f8979db",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/em_cycle/experience_memory_events.csv": "198bf4998533a11173a801b735521ff00ae71852d4880ac3fc4a50a819c59953",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/em_cycle/nest_energy_timeline.csv": "61f2a33e57ca6f5f389ff19b2cc14773cfc43a58a3d1eeb653e08e4497072a58",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/em_cycle/robot_energy_timeline.csv": "58591134454d3a3d5f57c35a7c3eeb3a540e9571a6fe261e29490eedabc83253",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/em_cycle/state_transitions.csv": "f9a1feda280c0e0f374a1c0dbf224dca19381ac5eee9b7d08206f44a7c5ae028",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/em_cycle/swarm_events.csv": "fa85f27663f9be705a6118efda4bdbb6a77923fed5208ab995cc1eb82b17cb6e",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/em_cycle/swarm_summary.json": "128de9a33409f6fb82d14b6bcfa984e9ac0420478f184b5de0db8a08880a9249",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/em_cycle/swarm_trajectory.csv": "28f3ab6c6421e1a96aa9443a354c60f8b5b7d6ae8306cede6e0bced5d76ed5d4",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/em_cycle/swarm_trip_summary.csv": "cee203cd29715f353249e80af95ed062a0f9c837ac61ecba2efc86f9a056dded",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/em_cycle/working_memory_events.csv": "b4e5538404a626477fa1fb665c66510b48b32b528cde389b5f2b32d35b08d990",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/em_cycle/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/harvest_delivery/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/harvest_delivery/nest_energy_timeline.csv": "6aee8a3a924e69e7ac089942d797fd688dae440377922ed4e11cfef8ced53adf",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/harvest_delivery/robot_energy_timeline.csv": "58591134454d3a3d5f57c35a7c3eeb3a540e9571a6fe261e29490eedabc83253",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/harvest_delivery/state_transitions.csv": "f9a1feda280c0e0f374a1c0dbf224dca19381ac5eee9b7d08206f44a7c5ae028",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/harvest_delivery/swarm_events.csv": "5ba0822cb00e15475b6641261032a22b7439ed4201d4719dd2ef4d473eea7eab",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/harvest_delivery/swarm_summary.json": "b080472688eb8bc442beff223959fd586ab937da052399afce7554cfd72cb93d",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/harvest_delivery/swarm_trajectory.csv": "28f3ab6c6421e1a96aa9443a354c60f8b5b7d6ae8306cede6e0bced5d76ed5d4",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/harvest_delivery/swarm_trip_summary.csv": "cee203cd29715f353249e80af95ed062a0f9c837ac61ecba2efc86f9a056dded",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/harvest_delivery/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/harvest_delivery/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/local_explore/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/local_explore/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/local_explore/robot_energy_timeline.csv": "b9a942f545318dbae544f1a24ed6491b862ff1bdb2b8e0b37a8a550772e95e96",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/local_explore/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/local_explore/swarm_events.csv": "2f92ebe2bab6079ec213bc675e4453d9e11b8353dd3293c3b0f99ae9274e9b35",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/local_explore/swarm_summary.json": "363461234d18e4e7584c2c20bc13a59bf2422c0757a9f9b9dac2f49b2641f2b7",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/local_explore/swarm_trajectory.csv": "308785b54a4ef1292feccfdc49027d7a78aab6ac996483480371fa27204ee1c1",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/local_explore/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/local_explore/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/local_explore/world.yaml": "c6e04da5d5b82137181ded0c82d2f66aa3a5f83e8313aef942423a534f8979db",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/source_tie/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/source_tie/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/source_tie/robot_energy_timeline.csv": "a31e42711447371240d5f0f2cfa2f167c1254dab6012c8ad14efc4a9759b5554",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/source_tie/state_transitions.csv": "3cc53e1e35ec8a69d6178577e661dfec7085f1518c0d74ebe84e74be675b2998",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/source_tie/swarm_events.csv": "db19ce541ef0582446b30f25104a915f89fc81584031f51609a5ba7dcef3404b",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/source_tie/swarm_summary.json": "418cc40afd596a65692987961cfe10e4b1149618edce3e593ac1357a9c750d47",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/source_tie/swarm_trajectory.csv": "e5cecdf017abcc48c4202e48a53f1cec3b811fa7b0a34916084070827dadc9e1",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/source_tie/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/source_tie/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/source_tie/world.yaml": "915c1e17b6058454ea63e55f0114a7e1c080835bc6ffa9f662c1b237dec3680e",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/target_priority/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/target_priority/nest_energy_timeline.csv": "24fff31f1b6dc0c1d9cd33aef69200947fcb48351903d11eedc68ff461fe9fa7",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/target_priority/robot_energy_timeline.csv": "14fc47112e0718cb1be21b5a94c417faa113f93e6565aeeff1e1ceb60dd35876",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/target_priority/state_transitions.csv": "9e39b92f50a65f0cc70631b87c6b014f3973f95b384dc200ed733cb1fb4b7854",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/target_priority/swarm_events.csv": "fb789543f480e65ae3088e8a4493d93805048e092c38924a298961534ba9123b",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/target_priority/swarm_summary.json": "63e3407ed5ce12f5b8c160c3a376e6d8bdd4dd4e65a76b3d6e5ec5a952143c9a",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/target_priority/swarm_trajectory.csv": "2d97f396c214472c027a3e3a582af0bb576b8db4eb1bbff6ef2a903fa1370e93",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/target_priority/swarm_trip_summary.csv": "fc411c98214d1ae791221b88f3c313bfc81fbbf273fe191668e5f7912f4bc1ba",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/target_priority/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/target_priority/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/wm_cycle/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/wm_cycle/nest_energy_timeline.csv": "cea88b75ee4b5aa656bb66db598a324e296e4888d36131ba43a018a30c14a358",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/wm_cycle/robot_energy_timeline.csv": "58591134454d3a3d5f57c35a7c3eeb3a540e9571a6fe261e29490eedabc83253",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/wm_cycle/state_transitions.csv": "f9a1feda280c0e0f374a1c0dbf224dca19381ac5eee9b7d08206f44a7c5ae028",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/wm_cycle/swarm_events.csv": "fa85f27663f9be705a6118efda4bdbb6a77923fed5208ab995cc1eb82b17cb6e",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/wm_cycle/swarm_summary.json": "5778806fe029eef23d34acfa3a39eb39a97a83f33076f6b40ee144e8f90e543e",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/wm_cycle/swarm_trajectory.csv": "28f3ab6c6421e1a96aa9443a354c60f8b5b7d6ae8306cede6e0bced5d76ed5d4",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/wm_cycle/swarm_trip_summary.csv": "cee203cd29715f353249e80af95ed062a0f9c837ac61ecba2efc86f9a056dded",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/wm_cycle/working_memory_events.csv": "b4e5538404a626477fa1fb665c66510b48b32b528cde389b5f2b32d35b08d990",
+    "results/gate2_reset_handoff_repair_v1/stage2_artifacts/wm_cycle/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/stage3.json": "4907f84209546ced49fc2b01889efd8e199e50f4e9a09071f195623900383919",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/all_depleted/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/all_depleted/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/all_depleted/robot_energy_timeline.csv": "f6419fceaaecf8ff0ee510b8a0971b3b1e13af7722a9f21908dbed1ee53209f8",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/all_depleted/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/all_depleted/swarm_events.csv": "56a61396173490d9135cfe3fc1cfd33a866b3104abc28744fd8c70074f2ab470",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/all_depleted/swarm_summary.json": "acdd7fc664e3419740612105e3cd8df8a8873613721b6c46e1e1ef268c65980b",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/all_depleted/swarm_trajectory.csv": "3db815d2d155aab6dece249b2fb4733eba048c48c8fe109ce67076f4b43e3c8c",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/all_depleted/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/all_depleted/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/all_depleted/world.yaml": "c6e04da5d5b82137181ded0c82d2f66aa3a5f83e8313aef942423a534f8979db",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/em_cycle/experience_memory_events.csv": "198bf4998533a11173a801b735521ff00ae71852d4880ac3fc4a50a819c59953",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/em_cycle/nest_energy_timeline.csv": "61f2a33e57ca6f5f389ff19b2cc14773cfc43a58a3d1eeb653e08e4497072a58",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/em_cycle/robot_energy_timeline.csv": "58591134454d3a3d5f57c35a7c3eeb3a540e9571a6fe261e29490eedabc83253",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/em_cycle/state_transitions.csv": "f9a1feda280c0e0f374a1c0dbf224dca19381ac5eee9b7d08206f44a7c5ae028",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/em_cycle/swarm_events.csv": "fa85f27663f9be705a6118efda4bdbb6a77923fed5208ab995cc1eb82b17cb6e",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/em_cycle/swarm_summary.json": "128de9a33409f6fb82d14b6bcfa984e9ac0420478f184b5de0db8a08880a9249",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/em_cycle/swarm_trajectory.csv": "28f3ab6c6421e1a96aa9443a354c60f8b5b7d6ae8306cede6e0bced5d76ed5d4",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/em_cycle/swarm_trip_summary.csv": "cee203cd29715f353249e80af95ed062a0f9c837ac61ecba2efc86f9a056dded",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/em_cycle/working_memory_events.csv": "b4e5538404a626477fa1fb665c66510b48b32b528cde389b5f2b32d35b08d990",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/em_cycle/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/harvest_delivery/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/harvest_delivery/nest_energy_timeline.csv": "6aee8a3a924e69e7ac089942d797fd688dae440377922ed4e11cfef8ced53adf",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/harvest_delivery/robot_energy_timeline.csv": "58591134454d3a3d5f57c35a7c3eeb3a540e9571a6fe261e29490eedabc83253",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/harvest_delivery/state_transitions.csv": "f9a1feda280c0e0f374a1c0dbf224dca19381ac5eee9b7d08206f44a7c5ae028",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/harvest_delivery/swarm_events.csv": "5ba0822cb00e15475b6641261032a22b7439ed4201d4719dd2ef4d473eea7eab",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/harvest_delivery/swarm_summary.json": "b080472688eb8bc442beff223959fd586ab937da052399afce7554cfd72cb93d",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/harvest_delivery/swarm_trajectory.csv": "28f3ab6c6421e1a96aa9443a354c60f8b5b7d6ae8306cede6e0bced5d76ed5d4",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/harvest_delivery/swarm_trip_summary.csv": "cee203cd29715f353249e80af95ed062a0f9c837ac61ecba2efc86f9a056dded",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/harvest_delivery/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/harvest_delivery/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/local_explore/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/local_explore/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/local_explore/robot_energy_timeline.csv": "b9a942f545318dbae544f1a24ed6491b862ff1bdb2b8e0b37a8a550772e95e96",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/local_explore/state_transitions.csv": "f67c59f015eba14126c884233197f25070598462feee9808d0bd5f9555b7d714",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/local_explore/swarm_events.csv": "2f92ebe2bab6079ec213bc675e4453d9e11b8353dd3293c3b0f99ae9274e9b35",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/local_explore/swarm_summary.json": "363461234d18e4e7584c2c20bc13a59bf2422c0757a9f9b9dac2f49b2641f2b7",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/local_explore/swarm_trajectory.csv": "308785b54a4ef1292feccfdc49027d7a78aab6ac996483480371fa27204ee1c1",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/local_explore/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/local_explore/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/local_explore/world.yaml": "c6e04da5d5b82137181ded0c82d2f66aa3a5f83e8313aef942423a534f8979db",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/source_tie/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/source_tie/nest_energy_timeline.csv": "697ca28279519e0e673da9c89e7137140b29e276095c25b1dbcbdbdadcf8b38a",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/source_tie/robot_energy_timeline.csv": "a31e42711447371240d5f0f2cfa2f167c1254dab6012c8ad14efc4a9759b5554",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/source_tie/state_transitions.csv": "3cc53e1e35ec8a69d6178577e661dfec7085f1518c0d74ebe84e74be675b2998",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/source_tie/swarm_events.csv": "db19ce541ef0582446b30f25104a915f89fc81584031f51609a5ba7dcef3404b",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/source_tie/swarm_summary.json": "418cc40afd596a65692987961cfe10e4b1149618edce3e593ac1357a9c750d47",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/source_tie/swarm_trajectory.csv": "e5cecdf017abcc48c4202e48a53f1cec3b811fa7b0a34916084070827dadc9e1",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/source_tie/swarm_trip_summary.csv": "a27ecd004913197f9668f23800b7c28139acc3a039474631d6ceb2fe26bb08bb",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/source_tie/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/source_tie/world.yaml": "915c1e17b6058454ea63e55f0114a7e1c080835bc6ffa9f662c1b237dec3680e",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/target_priority/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/target_priority/nest_energy_timeline.csv": "24fff31f1b6dc0c1d9cd33aef69200947fcb48351903d11eedc68ff461fe9fa7",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/target_priority/robot_energy_timeline.csv": "14fc47112e0718cb1be21b5a94c417faa113f93e6565aeeff1e1ceb60dd35876",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/target_priority/state_transitions.csv": "9e39b92f50a65f0cc70631b87c6b014f3973f95b384dc200ed733cb1fb4b7854",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/target_priority/swarm_events.csv": "fb789543f480e65ae3088e8a4493d93805048e092c38924a298961534ba9123b",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/target_priority/swarm_summary.json": "63e3407ed5ce12f5b8c160c3a376e6d8bdd4dd4e65a76b3d6e5ec5a952143c9a",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/target_priority/swarm_trajectory.csv": "2d97f396c214472c027a3e3a582af0bb576b8db4eb1bbff6ef2a903fa1370e93",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/target_priority/swarm_trip_summary.csv": "fc411c98214d1ae791221b88f3c313bfc81fbbf273fe191668e5f7912f4bc1ba",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/target_priority/working_memory_events.csv": "1a1dda8972f3044baecb9409dd6baf2518fc5a93037c90fb3c4105fd20fef210",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/target_priority/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/wm_cycle/experience_memory_events.csv": "a215b1693148e605da09ae9ebc7b58f63c319d209069423a936725ee833ef9ba",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/wm_cycle/nest_energy_timeline.csv": "cea88b75ee4b5aa656bb66db598a324e296e4888d36131ba43a018a30c14a358",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/wm_cycle/robot_energy_timeline.csv": "58591134454d3a3d5f57c35a7c3eeb3a540e9571a6fe261e29490eedabc83253",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/wm_cycle/state_transitions.csv": "f9a1feda280c0e0f374a1c0dbf224dca19381ac5eee9b7d08206f44a7c5ae028",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/wm_cycle/swarm_events.csv": "fa85f27663f9be705a6118efda4bdbb6a77923fed5208ab995cc1eb82b17cb6e",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/wm_cycle/swarm_summary.json": "5778806fe029eef23d34acfa3a39eb39a97a83f33076f6b40ee144e8f90e543e",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/wm_cycle/swarm_trajectory.csv": "28f3ab6c6421e1a96aa9443a354c60f8b5b7d6ae8306cede6e0bced5d76ed5d4",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/wm_cycle/swarm_trip_summary.csv": "cee203cd29715f353249e80af95ed062a0f9c837ac61ecba2efc86f9a056dded",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/wm_cycle/working_memory_events.csv": "b4e5538404a626477fa1fb665c66510b48b32b528cde389b5f2b32d35b08d990",
+    "results/gate2_reset_handoff_repair_v1/stage3_artifacts/wm_cycle/world.yaml": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+    "results/gate2_reset_handoff_repair_v1/verification_commands.json": "b95603343c11016ac0e82c6d1d02474ca37fb68bc45aea3ac61dacd6592423f5"
+  },
+  "final_worktree": {
+    "head": "c6f80ba6578722d0a673161acd93d142cd987805",
+    "git_status_short": " M config/robot_world_runtime.yaml\n M src/swarm_simulate/swarm_baseline.py\n?? CLEANUP_REPORT.md\n?? archive/\n?? docs/C1_BASELINE_RECOVERY_MANIFEST.md\n?? docs/C1_HIDDEN_HOMING_AUDIT.md\n?? docs/C1_TO_C6_MODULE_BOUNDARY_AUDIT.md\n?? docs/C2_WM_FINAL_BREADCRUMB_FIX_FREEZE_MANIFEST.md\n?? docs/C3_FINAL_EXECUTION_PROTOCOL_V2.md\n?? docs/C3_V2_FAMILIAR_ROUTE_EFFICIENCY_DESIGN_REVIEW.md\n?? docs/C3_V2_FINAL_FAMILIAR_ROUTE_ARCHITECTURE_SPEC.md\n?? docs/COLLISION_OBSERVABILITY_AUDIT.md\n?? docs/COMMON_FREEZE_BOUNDARY_C1_C6.md\n?? docs/COMMON_LOCAL_HOME_REACQUISITION_DESIGN.md\n?? docs/COMMON_STATE_MACHINE_INVARIANTS.md\n?? docs/CONTROLLER_OBSERVABILITY_CONTRACT.md\n?? docs/CURRENT_REPO_AUDIT.md\n?? docs/ENERGY_ACCOUNTING_INVARIANTS.md\n?? docs/FEATURE_ISOLATION_CONTRACT.md\n?? docs/FRESH_C2_ARCHITECTURE_PLAN.md\n?? docs/GATE1_HISTORICAL_GT_MIGRATION_AUDIT_V1.md\n?? docs/GATE1_MIGRATION_STAGE0_STAGE1_V1.md\n?? docs/GATE1_MIGRATION_STAGE2_V1.md\n?? docs/GATE1_MIGRATION_STAGE3_V1.md\n?? docs/GATE1_MIGRATION_STAGE4_V1.md\n?? docs/GATE2_RESET_HANDOFF_DEFECT_REPAIR_V1.md\n?? docs/HOME_CONFIRMATION_ONLY_CONTRACT.md\n?? docs/LOCAL_CLEARANCE_PROVIDER_CONTRACT_V1.md\n?? docs/LOCAL_ENCOUNTER_NAVIGATION_PROTOTYPE.md\n?? docs/PERMANENT_REGRESSION_REGISTRY.md\n?? docs/PHYSICAL_SCALE_AUDIT.md\n?? docs/PHYSICS_CONTROLLER_BOUNDARY.md\n?? docs/PRE_FREEZE_ARCHITECTURE_CHECKLIST.md\n?? docs/R07_SE_CORNER_FIX_DECISION.md\n?? docs/R07_SE_CORNER_MACRO_LIVELOCK_ROOT_CAUSE.md\n?? docs/R11_RECURRENT_WALL_ESCAPE_ROOT_CAUSE.md\n?? docs/RECOVERY_EPISODE_LIFECYCLE_V1.md\n?? docs/RECOVERY_TEMPORAL_CONTACT_CONTRACT_V1.md\n?? docs/REGRESSION_INHERITANCE_PLAN_C1_C6.md\n?? docs/RESEARCH_CONDITION_MATRIX.md\n?? docs/RESEARCH_LOGGING_SCHEMA_C1_C6.md\n?? docs/RESEARCH_VALIDITY_VERDICT_PROTOCOL.md\n?? docs/RESOURCE_AND_HOME_SEMANTICS_AUDIT.md\n?? docs/RNG_AND_REPRODUCIBILITY_CONTRACT.md\n?? docs/RSSI_ROLE_PERMANENT_CONTRACT.md\n?? docs/S03_CLASSIFICATION_AND_ROOT_CAUSE.md\n?? docs/S03_MACRO_LIVELOCK_FIX_DECISION.md\n?? docs/SCOUT_UPDATE_ORDER_AUDIT.md\n?? docs/SENSOR_MODEL_CONTRACT.md\n?? docs/SENSOR_RECOVERY_ARCHITECTURE_GATES_V1.md\n?? docs/SIMULATION_PHYSICS_AND_COLLISION_ARCHITECTURE.md\n?? docs/SIMULATION_SENSOR_RECOVERY_CONTRACT_V1.md\n?? docs/STATE_OWNERSHIP_AND_LIFETIME.md\n?? docs/STRESS_VALIDITY_SEED_SUITE.md\n?? docs/SWARM_OBSERVATION_BOUNDARY_V1.md\n?? docs/TERMINATION_CERTIFICATION.md\n?? docs/UNMERGED_HISTORICAL_COMMIT_CLASSIFICATION.md\n?? docs/UPDATE_ORDER_FUTURE_ROBUSTNESS_CLASSIFICATION.md\n?? docs/WORKTREE_HYGIENE_POLICY.md\n?? docs/WORST_CASE_VIDEO_SELECTION_METHODOLOGY.md\n?? docs/cleanup_audit_20261005/\n?? docs/gate1_migration_stage0_stage1_v1_evidence.json\n?? docs/gate1_migration_stage2_v1_evidence.json\n?? docs/gate1_migration_stage3_v1_evidence.json\n?? docs/gate1_migration_stage4_v1_evidence.json\n?? docs/gate2_reset_handoff_defect_repair_v1_evidence.json\n?? docs/local_clearance_provider_v1_evidence.json\n?? docs/recovery_episode_lifecycle_v1_evidence.json\n?? docs/recovery_temporal_contact_v1_evidence.json\n?? docs/sensor_recovery_architecture_v1_evidence.json\n?? docs/sensor_recovery_reproducibility_v1_evidence.json\n?? docs/sim_to_real_parameter_registry.json\n?? docs/swarm_observation_boundary_v1_evidence.json\n?? scripts/audit_controller_observability.py\n?? scripts/build_final_c1_v6_advisor_package.py\n?? scripts/generate_stress_seed_suite.py\n?? scripts/mc_tests.py\n?? scripts/oa_tests.py\n?? scripts/render_canonical_c2_research_visualization.py\n?? scripts/render_final_c1_representative_video.py\n?? scripts/render_oa_diagnostic_video.py\n?? scripts/rr_synthetic_headon.py\n?? scripts/synthetic_update_order_contention_test.py\n?? scripts/validate_energy_invariants.py\n?? scripts/validate_false_home_deliver.py\n?? scripts/validate_macro_livelock.py\n?? scripts/validate_physical_bounds.py\n?? scripts/validate_state_transitions.py\n?? scripts/validate_termination.py\n?? src/swarm_simulate/accounting_types.py\n?? src/swarm_simulate/environment_accounting.py\n?? src/swarm_simulate/local_clearance_provider.py\n?? src/swarm_simulate/local_clearance_sim.py\n?? src/swarm_simulate/sensor_recovery_core.py\n?? src/swarm_simulate/sensor_recovery_guard.py\n?? src/swarm_simulate/sensor_recovery_sim.py\n?? src/swarm_simulate/sensor_recovery_temporal.py\n?? src/swarm_simulate/sensor_recovery_types.py\n?? src/swarm_simulate/task_observation_boundary.py\n?? src/swarm_simulate/task_observation_sim.py\n?? src/swarm_simulate/task_observation_types.py\n?? src/swarm_simulate/task_transaction.py\n?? tests/audit_gate1_stage3_precommit.py\n?? tests/diagnose_swarm_observation_boundary.py\n?? tests/run_gate1_stage2_regression.py\n?? tests/run_gate1_stage3_regression.py\n?? tests/run_gate1_stage4_checkpoint_regression.py\n?? tests/validate_environment_accounting.py\n?? tests/validate_gate1_stage0_stage1.py\n?? tests/validate_gate1_stage2_parity.py\n?? tests/validate_gate1_stage3_parity.py\n?? tests/validate_gate1_stage4_handoff_contract.py\n?? tests/validate_gate2_reset_handoff_repair.py\n?? tests/validate_local_clearance_provider.py\n?? tests/validate_recovery_episode_lifecycle.py\n?? tests/validate_recovery_temporal_contact.py\n?? tests/validate_sensor_recovery_architecture.py\n?? tests/validate_sensor_recovery_dev.py\n?? tests/validate_task_observation_boundary.py\n?? tests/validate_task_transactions.py\n?? tests/validate_task_veto_runtime.py\n",
+    "diff_against_HEAD_inherited": " config/robot_world_runtime.yaml      | 168 +++-----------\n src/swarm_simulate/swarm_baseline.py | 419 +++++++++++++++++++++++------------\n 2 files changed, 311 insertions(+), 276 deletions(-)\n",
+    "git_diff_check_exit_code": 0,
+    "existing_files_changed": [
+      "docs/SENSOR_RECOVERY_ARCHITECTURE_GATES_V1.md",
+      "src/swarm_simulate/sensor_recovery_guard.py",
+      "tests/validate_gate1_stage4_handoff_contract.py",
+      "tests/validate_recovery_episode_lifecycle.py"
+    ],
+    "files_changed": [
+      "docs/GATE2_RESET_HANDOFF_DEFECT_REPAIR_V1.md",
+      "docs/SENSOR_RECOVERY_ARCHITECTURE_GATES_V1.md",
+      "docs/gate2_reset_handoff_defect_repair_v1_evidence.json",
+      "src/swarm_simulate/sensor_recovery_guard.py",
+      "tests/validate_gate1_stage4_handoff_contract.py",
+      "tests/validate_gate2_reset_handoff_repair.py",
+      "tests/validate_recovery_episode_lifecycle.py"
+    ]
+  },
+  "concise_diff": "Guard handoff before contact/core generation; strengthen two reset tests; add 98-check matrix and superseding docs/status/evidence; no Baseline/task/accounting/WM/EM/config changes",
+  "resumption": "Stage 4 remains pending separate authorization; no Stage 4/5/6 or Gate 3 work performed"
+}

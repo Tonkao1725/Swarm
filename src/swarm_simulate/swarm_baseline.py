@@ -288,6 +288,11 @@ class BaselineSwarmRunner:
         energy_cost_per_encoder_distance: float = 0.01,
         working_memory_enabled: bool = False,
         experience_memory_enabled: bool = False,
+        development_task_observation: bool = False,
+        development_environment_accounting: bool = False,
+        development_task_transactions: bool = False,
+        development_recovery_guard: bool = False,
+        development_recovery_static_fixture: bool = False,
     ) -> None:
         if scout_count < 2:
             raise ValueError("Baseline swarm requires at least two Scouts")
@@ -296,6 +301,19 @@ class BaselineSwarmRunner:
         self.env = env
         self.run_dir = run_dir
         self.energy_sensor = energy_sensor
+        self.development_task_observation = bool(development_task_observation)
+        self.development_environment_accounting = bool(development_environment_accounting)
+        if self.development_environment_accounting and not self.development_task_observation:
+            raise ValueError("Stage 2 accounting requires the Stage 1 observation opt-in")
+        self.development_task_transactions = bool(development_task_transactions)
+        if self.development_task_transactions and not (self.development_task_observation and self.development_environment_accounting):
+            raise ValueError("Stage 3 requires Stage 1 observation and Stage 2 accounting")
+        self.development_recovery_guard = bool(development_recovery_guard)
+        self.development_recovery_static_fixture = bool(development_recovery_static_fixture)
+        if self.development_recovery_guard and not self.development_task_transactions:
+            raise ValueError("Stage 4 requires the Stage 1-3 opt-ins")
+        if self.development_recovery_static_fixture and not self.development_recovery_guard:
+            raise ValueError("Static recovery fixture requires Stage 4")
         self.seed = int(seed)
         self.scout_count = int(scout_count)
         self.duration_s = float(duration_s)
@@ -672,7 +690,8 @@ class BaselineSwarmRunner:
         if scout.escape_direction == 0.0:
             scout.escape_direction = 1.0 if snapshot.left_m >= snapshot.right_m else -1.0
         scout.escape_turn_count += 1
-        if scout.escape_turn_count > self.escape_turn_limit:
+        if (not getattr(self, 'development_recovery_guard', False)
+                and scout.escape_turn_count > self.escape_turn_limit):
             # A full local scan did not expose a traversable segment. Yield
             # with a bounded reverse maneuver, then take a fresh local scan.
             # This retains only the current safety episode; no peer, location,
@@ -705,6 +724,8 @@ class BaselineSwarmRunner:
         turn from the newly sampled local clearances.  It contains no record
         of the obstacle, previous route, or previous decision once complete.
         """
+        if getattr(self, 'development_recovery_guard', False):
+            raise RuntimeError('Historical recovery is forbidden in Stage 4')
         # IR-SIM's ``collision_mode: stop`` retains the contact report and
         # stop latch from the preceding overlap.  Clear both only while this
         # bounded safety maneuver is being evaluated.  The next physics step
@@ -964,9 +985,9 @@ class BaselineSwarmRunner:
         return self._begin_clear_side_turn(scout, snapshot, "EM_OBSTACLE_ESCAPE_TURN_45")
 
     def _explore_command(self, scout: ScoutState, snapshot, reading, sensor) -> tuple[float, float, str]:
-        if scout.recovery_stage:
+        if not getattr(self, 'development_recovery_guard', False) and scout.recovery_stage:
             return self._contact_recovery_command(scout, snapshot)
-        if scout.recovery_departure_steps:
+        if not getattr(self, 'development_recovery_guard', False) and scout.recovery_departure_steps:
             if snapshot.front_m > self.safe_front_m:
                 scout.recovery_departure_steps -= 1
                 return self.linear_speed_mps, 0.0, "CONTACT_RECOVERY_DEPART_FORWARD"
@@ -1066,7 +1087,7 @@ class BaselineSwarmRunner:
         # waypoint.  Otherwise a new 45-degree request every tick overwrites
         # the remaining angle and creates a stationary rotation pathology.
         # These C1 safety branches retain their original priority.
-        if scout.recovery_stage:
+        if not getattr(self, 'development_recovery_guard', False) and scout.recovery_stage:
             return self._contact_recovery_command(scout, snapshot)
         if scout.escape_direction != 0.0:
             return self._obstacle_escape_command(scout, snapshot)
@@ -1241,37 +1262,123 @@ class BaselineSwarmRunner:
         home_confirmed, _rssi, _physical_region_ok = self._environment_home_confirmed(pose)
         return home_confirmed
 
+    def _home_confirmed_for_scout(self, scout_id: int) -> bool:
+        """Environment composition; portable Home policy receives only evidence."""
+        if getattr(self, "development_task_observation", False):
+            from task_observation_sim import synthesize_scout_home
+            return self._home_policy.evaluate(synthesize_scout_home(
+                self.env, scout_id, self._nest_beacon, self.home_region_radius_m))
+        return self._environment_nest_reached(self._pose(self.env, scout_id))
+
+    def _environment_accounting(self):
+        """Private environment owner; never returned in a controller packet."""
+        if not hasattr(self, "_environment_accounting_owner"):
+            from environment_accounting import EnvironmentAccounting
+            self._environment_accounting_owner = EnvironmentAccounting(self)
+        return self._environment_accounting_owner
+
+    def _task_accounting_request(self, request):
+        """Narrow transaction boundary, returning immutable acknowledgments."""
+        return self._environment_accounting().task_request(request)
+
+    def _synthesize_task_observation(self, sensor):
+        """Private environment composition, never passed to navigation."""
+        if getattr(self, "development_environment_accounting", False):
+            return self._environment_accounting().observe(sensor.robot_id, sensor)
+        from task_observation_sim import synthesize_task_observation
+        return synthesize_task_observation(sensor, self.energy_sensor,
+                                           self._nest_beacon, self.home_region_radius_m)
+
+    def _transaction_command_for(
+        self, scout: ScoutState, sensor: IRSimDirectionalRangeSensor,
+    ) -> tuple[float, float, str, Any, Any]:
+        from task_transaction import TaskTransactions, TaskAuthorizationRequest
+        if not hasattr(self, '_task_transactions'):
+            self._task_transactions = TaskTransactions(self)
+        observation = self._synthesize_task_observation(sensor)
+        proposal = self._task_transactions.propose(scout, observation)
+        try:
+            seam = getattr(self, '_development_task_authorization', None)
+            authorization_request = TaskAuthorizationRequest(proposal.token, proposal.scout_id,
+                proposal.generation, proposal.observation_sequence, proposal.command)
+            allow = True if seam is None else seam(authorization_request)
+            return self._task_transactions.resolve(proposal, scout, proposal.observation_sequence, allow=allow)
+        except Exception:
+            self._task_transactions.discard(proposal)
+            raise
+
+    def _recovery_runtime(self):
+        if not hasattr(self, '_development_recovery_runtime'):
+            from recovery_runtime_sim import DevelopmentRecoveryRuntime
+            self._development_recovery_runtime = DevelopmentRecoveryRuntime(self)
+        return self._development_recovery_runtime
+
     def _command_for(
         self, scout: ScoutState, sensor: IRSimDirectionalRangeSensor,
     ) -> tuple[float, float, str, Any, Any]:
-        snapshot = sensor.read()
-        reading = self.energy_sensor.read(snapshot.pose, sensor)
+        if (getattr(self, 'development_recovery_guard', False)
+                and getattr(self, 'development_task_transactions', False)):
+            runtime = self._recovery_runtime()
+            return runtime.resolve_batch([runtime.prepare(scout, sensor)])[0]
+        if getattr(self, "development_task_transactions", False):
+            return self._transaction_command_for(scout, sensor)
+        development = getattr(self, "development_task_observation", False)
+        if development:
+            from task_observation_boundary import accept_task_observation
+            from task_observation_types import LocalTaskRanges, LocalTaskLight
+            observation = self._synthesize_task_observation(sensor)
+            accepted = accept_task_observation(observation, now_s=float(self.env.time),
+                                                threshold_dbm=self.home_signal_threshold)
+            if not accepted.usable:
+                # No task mutation and no fallback to pose/backend observations.
+                empty = LocalTaskRanges(0., 0., 0., False, False, False, ())
+                light = LocalTaskLight(False, None, False, "NONE", 0.)
+                return 0., 0., "TASK_OBSERVATION_UNAVAILABLE", light, empty
+            snapshot, reading, sensor = observation.ranges, observation.light, observation.ranges
+        else:
+            snapshot = sensor.read()
+            reading = self.energy_sensor.read(snapshot.pose, sensor)
         if scout.phase == "EXPLORE":
             linear, angular, action = self._explore_command(scout, snapshot, reading, sensor)
         elif scout.phase == "HARVEST":
             # The endpoint identity is environment/logger data only. The
             # controller neither ranks nor navigates by rate or position.
-            endpoint = next((item for item in self.energy_sensor.endpoints
-                             if item.endpoint_id == scout.harvest_resource_id), None)
-            if endpoint is None or not reading.detected or reading.endpoint_id != endpoint.endpoint_id:
-                linear, angular, action = 0.0, 0.0, "HARVEST_PAUSED"
-            else:
-                increment = endpoint.relative_harvest_rate * self.env.step_time
-                scout.carried_harvest_energy = min(
-                    self.harvest_payload_target, scout.carried_harvest_energy + increment
-                )
-                scout.total_harvested_energy += increment
-                scout.harvest_elapsed_s += self.env.step_time
-                if scout.carried_harvest_energy >= self.harvest_payload_target - 1e-12:
+            if getattr(self, "development_environment_accounting", False):
+                from accounting_types import AccountingRequest
+                ack = self._task_accounting_request(AccountingRequest(
+                    scout.scout_id, "HARVEST", scout.harvest_resource_id))
+                if not ack.applied:
+                    linear, angular, action = 0.0, 0.0, "HARVEST_PAUSED"
+                elif ack.complete:
                     scout.collection_count += 1
                     scout.return_attempt_count += 1
-                    scout.collected_at_s = float(self.env.time)
+                    scout.collected_at_s = ack.time_s
                     scout.phase = "RETURN_HOME"
                     linear, angular, action = 0.0, 0.0, "HARVEST_COMPLETE"
                 else:
                     linear, angular, action = 0.0, 0.0, "HARVEST_ACTIVE"
+            else:
+                endpoint = next((item for item in self.energy_sensor.endpoints
+                                 if item.endpoint_id == scout.harvest_resource_id), None)
+                if endpoint is None or not reading.detected or reading.endpoint_id != endpoint.endpoint_id:
+                    linear, angular, action = 0.0, 0.0, "HARVEST_PAUSED"
+                else:
+                    increment = endpoint.relative_harvest_rate * self.env.step_time
+                    scout.carried_harvest_energy = min(
+                        self.harvest_payload_target, scout.carried_harvest_energy + increment
+                    )
+                    scout.total_harvested_energy += increment
+                    scout.harvest_elapsed_s += self.env.step_time
+                    if scout.carried_harvest_energy >= self.harvest_payload_target - 1e-12:
+                        scout.collection_count += 1
+                        scout.return_attempt_count += 1
+                        scout.collected_at_s = float(self.env.time)
+                        scout.phase = "RETURN_HOME"
+                        linear, angular, action = 0.0, 0.0, "HARVEST_COMPLETE"
+                    else:
+                        linear, angular, action = 0.0, 0.0, "HARVEST_ACTIVE"
         elif scout.phase == "RETURN_HOME":
-            if self._environment_nest_reached(snapshot.pose):
+            if (accepted.home_confirmed if development else self._environment_nest_reached(snapshot.pose)):
                 scout.phase = "DELIVER"
                 linear, angular, action = 0.0, 0.0, "NEST_REACHED"
             else:
@@ -1285,14 +1392,19 @@ class BaselineSwarmRunner:
             })
             scout.trip_distance_m = 0.0
             scout.collected_at_s = None
-            scout.last_delivered_energy = scout.carried_harvest_energy
-            scout.delivered_harvest_energy += scout.last_delivered_energy
-            scout.carried_harvest_energy = 0.0
+            if getattr(self, "development_environment_accounting", False):
+                from accounting_types import AccountingRequest
+                delivery_ack = self._task_accounting_request(AccountingRequest(scout.scout_id, "RELEASE_PAYLOAD"))
+            else:
+                scout.last_delivered_energy = scout.carried_harvest_energy
+                scout.delivered_harvest_energy += scout.last_delivered_energy
+                scout.carried_harvest_energy = 0.0
             scout.harvest_resource_id = None
             scout.harvest_start_s = None
             scout.phase = (
                 "COMPLETE"
-                if self.mission_mode == "trip_limited" and scout.trip_id >= self.trip_count
+                if (delivery_ack.trip_complete if getattr(self, "development_environment_accounting", False)
+                    else self.mission_mode == "trip_limited" and scout.trip_id >= self.trip_count)
                 else "EXPLORE"
             )
             scout.trip_id += 1
@@ -1327,18 +1439,24 @@ class BaselineSwarmRunner:
         A zero-energy body at the Nest is not stranded while common Nest
         Energy can still perform the fixed maintenance recharge.
         """
+        if getattr(self, "development_environment_accounting", False):
+            return self._environment_accounting().can_restore(scout.scout_id)
         return (
             scout.phase == "DEPLETED"
             and self.nest_energy > 1e-12
-            and self._environment_nest_reached(self._pose(self.env, scout.scout_id))
+            and self._home_confirmed_for_scout(scout.scout_id)
         )
 
     def _nest_target_reached(self) -> bool:
         """Numerically stable research-target comparison."""
+        if getattr(self, "development_environment_accounting", False):
+            return self._environment_accounting().target_reached()
         return self.nest_energy + 1e-12 >= float(self.nest_energy_target)
 
     def _colony_failure_all_depleted(self) -> bool:
         """True only when no Scout has any valid future energy-changing action."""
+        if getattr(self, "development_environment_accounting", False):
+            return self._environment_accounting().all_depleted()
         for scout in self.scouts:
             if scout.phase not in {"DEPLETED", "COMPLETE"}:
                 # An active Scout can still explore, return with payload, or
@@ -1429,7 +1547,14 @@ class BaselineSwarmRunner:
             # docs/COMMON_NEST_INITIALIZATION_DESIGN.md.
             event_writer.writerow({"sim_time_s": 0.0, "scout_id": scout.scout_id, "trip_id": 1,
                                    "event": "SCOUT_BOOT", "detail": "boot_home_confirmation_pending"})
-            home_confirmed, rssi_scalar, physical_region_ok = self._environment_home_confirmed(scout.previous_pose)
+            if getattr(self, "development_task_observation", False):
+                from task_observation_sim import synthesize_scout_home
+                home = synthesize_scout_home(self.env, scout.scout_id, self._nest_beacon,
+                                            self.home_region_radius_m)
+                home_confirmed = self._home_policy.evaluate(home)
+                rssi_scalar, physical_region_ok = home.rssi_dbm, home.nest_presence
+            else:
+                home_confirmed, rssi_scalar, physical_region_ok = self._environment_home_confirmed(scout.previous_pose)
             event_writer.writerow({"sim_time_s": 0.0, "scout_id": scout.scout_id, "trip_id": 1,
                                    "event": "HOME_RSSI_SAMPLE",
                                    "detail": f"rssi={rssi_scalar:.6f}; threshold={self.home_signal_threshold:.6f}"})
@@ -1481,7 +1606,9 @@ class BaselineSwarmRunner:
             robot_energy_writer.writerow({"sim_time_s": 0.0, "scout_id": scout.scout_id,
                                          "trip_id": scout.trip_id, "cycle_id": scout.cycle_id, "internal_energy": scout.internal_energy, "energy_before": scout.internal_energy, "energy_after": scout.internal_energy, "energy_consumed": 0.0, "event": "INITIAL", "phase": scout.phase})
 
-        maximum_steps = int(math.ceil(self.duration_s / self.env.step_time))
+        maximum_steps = (self._environment_accounting().maximum_steps()
+                         if getattr(self, "development_environment_accounting", False)
+                         else int(math.ceil(self.duration_s / self.env.step_time)))
         mission_complete = False
         target_reached_time_s: float | None = None
         termination_time_s: float | None = None
@@ -1501,13 +1628,16 @@ class BaselineSwarmRunner:
                                        "detail": f"nest_energy={self.nest_energy:.6f}; target={self.nest_energy_target}; termination_reason=NEST_ENERGY_TARGET_REACHED"})
                 break
             for scout in self.scouts:
+                if getattr(self, "development_environment_accounting", False):
+                    self._environment_accounting().mandatory_depletion(scout.scout_id)
+                    continue
                 if (
                     scout.internal_energy <= 1e-12
                     and scout.phase not in {"COMPLETE", "CONTACT_STALLED", "DEPLETED", "DELIVER"}
                     and not (
                         scout.phase == "RETURN_HOME"
                         and scout.carried_harvest_energy > 0.0
-                        and self._environment_nest_reached(self._pose(self.env, scout.scout_id))
+                        and self._home_confirmed_for_scout(scout.scout_id)
                     )
                 ):
                     scout.depleted = True
@@ -1518,19 +1648,25 @@ class BaselineSwarmRunner:
             for scout in self.scouts:
                 if not self._depleted_scout_can_be_restored(scout):
                     continue
-                withdrawal = min(
-                    self.internal_energy_capacity - scout.internal_energy,
-                    self.nest_energy,
-                )
-                if withdrawal <= 0.0:
-                    continue
-                before = self.nest_energy
-                self.nest_energy -= withdrawal
-                self.total_nest_withdrawal += withdrawal
-                scout.internal_energy += withdrawal
-                scout.nest_withdrawn_energy += withdrawal
-                scout.depleted = False
-                scout.phase = "EXPLORE"
+                if getattr(self, "development_environment_accounting", False):
+                    ack = self._environment_accounting().withdraw(scout.scout_id, restoration=True)
+                    before, withdrawal = ack.before, ack.amount
+                    if withdrawal <= 0.0:
+                        continue
+                else:
+                    withdrawal = min(
+                        self.internal_energy_capacity - scout.internal_energy,
+                        self.nest_energy,
+                    )
+                    if withdrawal <= 0.0:
+                        continue
+                    before = self.nest_energy
+                    self.nest_energy -= withdrawal
+                    self.total_nest_withdrawal += withdrawal
+                    scout.internal_energy += withdrawal
+                    scout.nest_withdrawn_energy += withdrawal
+                    scout.depleted = False
+                    scout.phase = "EXPLORE"
                 now = round(float(self.env.time), 6)
                 event_writer.writerow({"sim_time_s": now, "scout_id": scout.scout_id,
                                        "trip_id": scout.trip_id, "event": "NEST_ENERGY_WITHDRAWAL",
@@ -1545,9 +1681,15 @@ class BaselineSwarmRunner:
                 })
                 last_meaningful_event_time_s = now
             commands, rows = [], []
+            previous_phases = {s.scout_id: s.phase for s in self.scouts}
+            recovery_results = (self._recovery_runtime().command_batch()
+                                if getattr(self, 'development_recovery_guard', False) else None)
             for scout, sensor in zip(self.scouts, self.sensors, strict=True):
-                previous_phase = scout.phase
-                linear, angular, action, reading, snapshot = self._command_for(scout, sensor)
+                previous_phase = previous_phases[scout.scout_id]
+                if recovery_results is None:
+                    linear, angular, action, reading, snapshot = self._command_for(scout, sensor)
+                else:
+                    linear, angular, action, reading, snapshot = recovery_results[scout.scout_id]
                 commands.append([linear, angular])
                 rows.append((
                     scout, snapshot, reading, action, linear, angular, previous_phase,
@@ -1556,6 +1698,8 @@ class BaselineSwarmRunner:
                 if scout.phase not in {"DEPLETED", "COMPLETE"}:
                     last_active_scout_id = scout.scout_id
             action_ids = [self.env.objects.index(self.env.robot_list[i]) for i in range(self.scout_count)]
+            if recovery_results is not None:
+                self._recovery_runtime().before_physics()
             self.env.step(commands, action_id=action_ids)
             for scout, snapshot, reading, action, linear, angular, previous_phase, recovery_stage in rows:
                 contact_stall_started = False
@@ -1571,112 +1715,121 @@ class BaselineSwarmRunner:
                 # commands zero motion, so nothing is missed or double-
                 # counted -- see docs/C3_EXPERIENCE_MEMORY_MECHANISM_AUDIT.md
                 # Section D).
-                if self.experience_memory_enabled and scout.em_shortcut_target_index is not None:
+                if action != 'TASK_VETO' and self.experience_memory_enabled and scout.em_shortcut_target_index is not None:
                     scout.em_shortcut_travelled_m += moved
                 # Wheel-path proxy from the executed differential command:
                 # linear path plus in-place wheel travel. This is common
                 # energy physics and never feeds a strategic C1 decision.
-                wheel_path_delta = moved + 0.07 * abs(_wrap(pose.theta_rad - scout.previous_pose.theta_rad))
-                energy_before = scout.internal_energy
-                energy_consumed = self.energy_cost_per_encoder_distance * wheel_path_delta
-                scout.internal_energy = max(0.0, energy_before - energy_consumed)
-                scout.minimum_internal_energy = min(scout.minimum_internal_energy, scout.internal_energy)
-                robot_depleted_started = False
-                if scout.internal_energy <= 1e-12 and scout.phase not in {"COMPLETE", "CONTACT_STALLED", "DEPLETED", "DELIVER"}:
-                    scout.depleted = True
-                    scout.phase = "DEPLETED"
-                    robot_depleted_started = True
+                if getattr(self, "development_environment_accounting", False):
+                    energy_ack = self._environment_accounting().charge(scout.scout_id, moved,
+                        _wrap(pose.theta_rad - scout.previous_pose.theta_rad))
+                    energy_before, energy_consumed = energy_ack.before, energy_ack.consumed
+                    robot_depleted_started = energy_ack.depleted_started
+                else:
+                    wheel_path_delta = moved + 0.07 * abs(_wrap(pose.theta_rad - scout.previous_pose.theta_rad))
+                    energy_before = scout.internal_energy
+                    energy_consumed = self.energy_cost_per_encoder_distance * wheel_path_delta
+                    scout.internal_energy = max(0.0, energy_before - energy_consumed)
+                    scout.minimum_internal_energy = min(scout.minimum_internal_energy, scout.internal_energy)
+                    robot_depleted_started = False
+                    if scout.internal_energy <= 1e-12 and scout.phase not in {"COMPLETE", "CONTACT_STALLED", "DEPLETED", "DELIVER"}:
+                        scout.depleted = True
+                        scout.phase = "DEPLETED"
+                        robot_depleted_started = True
                 commanded_motion = abs(linear) > 1e-9 or abs(angular) > 1e-9
-                if recovery_stage:
-                    scout.recovery_translation_m += moved
-                    scout.recovery_rotation_rad += abs(
-                        _wrap(pose.theta_rad - scout.previous_pose.theta_rad)
-                    )
-                if action == "CONTACT_RECOVERY_VERIFY":
-                    if self._recovery_physically_succeeded(scout):
-                        scout.recovery_stage = ""
-                        scout.contact_stall_steps = 0
-                        scout.recovery_departure_steps = self.bypass_departure_step_count
-                        # The recovery back-off itself has travelled the
-                        # body-safe clearance.  It has therefore left the
-                        # original contact geometry; a later physical contact
-                        # is a genuinely new bounded safety episode.
-                        if scout.recovery_translation_m >= self.safe_front_m:
-                            scout.contact_recovery_episode_count = 0
-                        action = "CONTACT_RECOVERY_COMPLETE"
-                    elif scout.contact_recovery_episode_count < 2:
-                        # The first bounded maneuver made real motion but a
-                        # current collision remains (for example at a wall
-                        # corner while another physical Scout is nearby).
-                        # This is not yet a stalled actuator.  Take exactly
-                        # one further fresh-sensor recovery maneuver before
-                        # classifying the run as an engineering failure.
-                        # The counter is current contact-actuator state only;
-                        # it is cleared after a proven departure and never
-                        # records a place, peer identity, or route.
-                        scout.contact_recovery_episode_count += 1
-                        scout.contact_recovery_count += 1
-                        scout.recovery_stage = "BACK_OFF"
-                        scout.recovery_steps_remaining = self.bypass_departure_step_count
-                        scout.recovery_translation_m = 0.0
-                        scout.recovery_rotation_rad = 0.0
-                        action = "CONTACT_RECOVERY_RETRY"
-                    else:
-                        # This recovery episode itself failed to move the body
-                        # or rotate it out of contact.  That is a genuine
-                        # controller/physics failure, unlike a later and
-                        # separate contact after a proven departure.
-                        scout.recovery_stage = ""
-                        robot = self.env.robot_list[scout.scout_id]
-                        scout.recovery_failure_detail = (
-                            "translation_m="
-                            f"{scout.recovery_translation_m:.6f}; "
-                            "rotation_rad="
-                            f"{scout.recovery_rotation_rad:.6f}; "
-                            f"collision={bool(robot.collision)}; "
-                            f"stop_flag={bool(robot.stop_flag)}"
+                if action != 'TASK_VETO' and not getattr(self, 'development_recovery_guard', False):
+                    if recovery_stage:
+                        scout.recovery_translation_m += moved
+                        scout.recovery_rotation_rad += abs(
+                            _wrap(pose.theta_rad - scout.previous_pose.theta_rad)
                         )
-                        scout.contact_stalled = True
-                        scout.phase = "CONTACT_STALLED"
-                        contact_stall_started = True
+                    if action == "CONTACT_RECOVERY_VERIFY":
+                        if self._recovery_physically_succeeded(scout):
+                            scout.recovery_stage = ""
+                            scout.contact_stall_steps = 0
+                            scout.recovery_departure_steps = self.bypass_departure_step_count
+                            # The recovery back-off itself has travelled the
+                            # body-safe clearance.  It has therefore left the
+                            # original contact geometry; a later physical contact
+                            # is a genuinely new bounded safety episode.
+                            if scout.recovery_translation_m >= self.safe_front_m:
+                                scout.contact_recovery_episode_count = 0
+                            action = "CONTACT_RECOVERY_COMPLETE"
+                        elif scout.contact_recovery_episode_count < 2:
+                            # The first bounded maneuver made real motion but a
+                            # current collision remains (for example at a wall
+                            # corner while another physical Scout is nearby).
+                            # This is not yet a stalled actuator.  Take exactly
+                            # one further fresh-sensor recovery maneuver before
+                            # classifying the run as an engineering failure.
+                            # The counter is current contact-actuator state only;
+                            # it is cleared after a proven departure and never
+                            # records a place, peer identity, or route.
+                            scout.contact_recovery_episode_count += 1
+                            scout.contact_recovery_count += 1
+                            scout.recovery_stage = "BACK_OFF"
+                            scout.recovery_steps_remaining = self.bypass_departure_step_count
+                            scout.recovery_translation_m = 0.0
+                            scout.recovery_rotation_rad = 0.0
+                            action = "CONTACT_RECOVERY_RETRY"
+                        else:
+                            # This recovery episode itself failed to move the body
+                            # or rotate it out of contact.  That is a genuine
+                            # controller/physics failure, unlike a later and
+                            # separate contact after a proven departure.
+                            scout.recovery_stage = ""
+                            robot = self.env.robot_list[scout.scout_id]
+                            scout.recovery_failure_detail = (
+                                "translation_m="
+                                f"{scout.recovery_translation_m:.6f}; "
+                                "rotation_rad="
+                                f"{scout.recovery_rotation_rad:.6f}; "
+                                f"collision={bool(robot.collision)}; "
+                                f"stop_flag={bool(robot.stop_flag)}"
+                            )
+                            scout.contact_stalled = True
+                            scout.phase = "CONTACT_STALLED"
+                            contact_stall_started = True
                 self._record_physical_stationary_rotation(
                     scout, moved_m=moved, turned=turned,
                     angular_velocity_radps=angular,
                 )
-                if (
-                    commanded_motion and moved < 1e-7 and not turned
-                    and not scout.recovery_stage
-                ):
-                    scout.contact_stall_steps += 1
-                else:
-                    scout.contact_stall_steps = 0
-                if (
-                    scout.contact_stall_steps >= 3
-                    and scout.phase not in {"COMPLETE", "CONTACT_STALLED"}
-                ):
-                    if scout.contact_recovery_episode_count < 2:
-                        scout.contact_recovery_episode_count += 1
-                        scout.contact_recovery_count += 1
-                        scout.contact_stall_steps = 0
-                        scout.recovery_stage = "BACK_OFF"
-                        # Retreat by the already defined body-safe clearance
-                        # before reorienting.  Eight 0.1 s ticks (0.176 m)
-                        # could leave the circular body inside the same corner
-                        # even when all three directional beams looked clear.
-                        scout.recovery_steps_remaining = self.bypass_departure_step_count
-                        scout.recovery_translation_m = 0.0
-                        scout.recovery_rotation_rad = 0.0
-                        action = "CONTACT_RECOVERY_START"
+                if action != 'TASK_VETO' and not getattr(self, 'development_recovery_guard', False):
+                    if (
+                        commanded_motion and moved < 1e-7 and not turned
+                        and not scout.recovery_stage
+                    ):
+                        scout.contact_stall_steps += 1
                     else:
-                        scout.contact_stalled = True
-                        scout.phase = "CONTACT_STALLED"
-                        contact_stall_started = True
+                        scout.contact_stall_steps = 0
+                    if (
+                        scout.contact_stall_steps >= 3
+                        and scout.phase not in {"COMPLETE", "CONTACT_STALLED"}
+                    ):
+                        if scout.contact_recovery_episode_count < 2:
+                            scout.contact_recovery_episode_count += 1
+                            scout.contact_recovery_count += 1
+                            scout.contact_stall_steps = 0
+                            scout.recovery_stage = "BACK_OFF"
+                            # Retreat by the already defined body-safe clearance
+                            # before reorienting.  Eight 0.1 s ticks (0.176 m)
+                            # could leave the circular body inside the same corner
+                            # even when all three directional beams looked clear.
+                            scout.recovery_steps_remaining = self.bypass_departure_step_count
+                            scout.recovery_translation_m = 0.0
+                            scout.recovery_rotation_rad = 0.0
+                            action = "CONTACT_RECOVERY_START"
+                        else:
+                            scout.contact_stalled = True
+                            scout.phase = "CONTACT_STALLED"
+                            contact_stall_started = True
                 scout.distance_m += moved
-                scout.trip_distance_m += moved
+                if action != 'TASK_VETO':
+                    scout.trip_distance_m += moved
                 heading_delta = _wrap(pose.theta_rad - scout.previous_pose.theta_rad)
                 wm_operation = None
                 if (
-                    self.working_memory_enabled and scout.working_memory is not None
+                    action != 'TASK_VETO' and self.working_memory_enabled and scout.working_memory is not None
                     and scout.phase in {"EXPLORE", "HARVEST", "RETURN_HOME"}
                 ):
                     wm_operation = scout.working_memory.update_executed_motion(
@@ -1689,7 +1842,7 @@ class BaselineSwarmRunner:
                 # computed above for WM -- no new sensor read, no simulator
                 # ground-truth pose access from this point on. See
                 # PERSISTENT_SE2_ODOMETRY_DESIGN.md Sections A-C.
-                if self.experience_memory_enabled:
+                if action != 'TASK_VETO' and self.experience_memory_enabled:
                     scout.em_odom_heading_rad = _wm_wrap(scout.em_odom_heading_rad + heading_delta)
                     scout.em_odom_x_m += moved * math.cos(scout.em_odom_heading_rad)
                     scout.em_odom_y_m += moved * math.sin(scout.em_odom_heading_rad)
@@ -1788,11 +1941,15 @@ class BaselineSwarmRunner:
                     if self.experience_memory_enabled and scout.experience_memory is not None:
                         em_energy_cost = max(0.0, scout.em_cycle_start_internal_energy - scout.internal_energy)
                     delivered_trip_id = scout.trip_id - 1
-                    nest_energy_before = self.nest_energy
-                    delivered_energy = scout.last_delivered_energy
-                    self.gross_delivered_energy += delivered_energy
-                    self.nest_energy += delivered_energy
-                    nest_energy_after = self.nest_energy
+                    if getattr(self, "development_environment_accounting", False):
+                        ack = self._environment_accounting().credit_delivery(scout.scout_id)
+                        nest_energy_before, delivered_energy, nest_energy_after = ack.before, ack.amount, ack.after
+                    else:
+                        nest_energy_before = self.nest_energy
+                        delivered_energy = scout.last_delivered_energy
+                        self.gross_delivered_energy += delivered_energy
+                        self.nest_energy += delivered_energy
+                        nest_energy_after = self.nest_energy
                     event_writer.writerow({"sim_time_s": round(float(self.env.time), 6), "scout_id": scout.scout_id,
                                            "trip_id": delivered_trip_id, "event": "DELIVER",
                                            "detail": (
@@ -1816,13 +1973,17 @@ class BaselineSwarmRunner:
                     # unreached may this no-AIH Scout refill from the common
                     # Nest for its next exploratory cycle.
                     if not self._nest_target_reached():
-                        required = max(0.0, self.internal_energy_capacity - scout.internal_energy)
-                        withdrawal = min(required, self.nest_energy)
+                        if getattr(self, "development_environment_accounting", False):
+                            withdrawal = self._environment_accounting().withdraw(scout.scout_id).amount
+                        else:
+                            required = max(0.0, self.internal_energy_capacity - scout.internal_energy)
+                            withdrawal = min(required, self.nest_energy)
                         if withdrawal > 0.0:
-                            self.nest_energy -= withdrawal
-                            self.total_nest_withdrawal += withdrawal
-                            scout.internal_energy += withdrawal
-                            scout.nest_withdrawn_energy += withdrawal
+                            if not getattr(self, "development_environment_accounting", False):
+                                self.nest_energy -= withdrawal
+                                self.total_nest_withdrawal += withdrawal
+                                scout.internal_energy += withdrawal
+                                scout.nest_withdrawn_energy += withdrawal
                             event_writer.writerow({"sim_time_s": round(float(self.env.time), 6), "scout_id": scout.scout_id,
                                                    "trip_id": scout.trip_id, "event": "NEST_ENERGY_WITHDRAWAL",
                                                    "detail": f"withdrawal={withdrawal:.6f}; net_nest_energy={self.nest_energy:.6f}; robot_energy={scout.internal_energy:.6f}"})
@@ -1890,7 +2051,7 @@ class BaselineSwarmRunner:
                 # by _em_guided_explore_command this tick (event-level only,
                 # never per-tick-unconditional -- the buffer is empty on
                 # almost every tick).
-                if scout.em_log_events:
+                if action != 'TASK_VETO' and scout.em_log_events:
                     _log_em_events(scout.scout_id, scout.cycle_id, scout.em_log_events)
                     scout.em_log_events = []
                 if robot_depleted_started:
@@ -1901,7 +2062,8 @@ class BaselineSwarmRunner:
                     # and never reached DELIVER (depleted mid-cycle) is a
                     # failed reuse -- apply the bounded confidence penalty
                     # (never a deletion). See amendment doc Section I.
-                    if (self.experience_memory_enabled and scout.experience_memory is not None
+                    if ((not getattr(self, 'development_recovery_guard', False) or action != 'TASK_VETO')
+                            and self.experience_memory_enabled and scout.experience_memory is not None
                             and scout.experience_memory.active_experience_id is not None):
                         result = scout.experience_memory.record_failed_reuse(scout.cycle_id)
                         _log_em_events(scout.scout_id, scout.cycle_id, result["events"])
@@ -1922,6 +2084,8 @@ class BaselineSwarmRunner:
                     "CONTACT_RECOVERY_START", "CONTACT_RECOVERY_RETRY", "CONTACT_RECOVERY_COMPLETE",
                 } or robot_depleted_started:
                     last_meaningful_event_time_s = round(float(self.env.time), 6)
+                if recovery_results is not None:
+                    self._recovery_runtime().record_after_physics(scout)
             if self.render_enabled and step % 3 == 0:
                 self.env.render()
                 self._draw_energy_marker()
@@ -1944,7 +2108,10 @@ class BaselineSwarmRunner:
                                        "trip_id": "", "event": "COLONY_FAILURE_ALL_DEPLETED",
                                        "detail": json.dumps(state, sort_keys=True)})
                 break
-            if self.mission_mode == "trip_limited" and all(s.phase == "COMPLETE" for s in self.scouts):
+            if self.mission_mode == "trip_limited" and (
+                    self._environment_accounting().trip_limit_reached()
+                    if getattr(self, "development_environment_accounting", False)
+                    else all(s.phase == "COMPLETE" for s in self.scouts)) :
                 mission_complete = True
                 termination_reason = "TRIP_LIMIT_REACHED"
                 break

@@ -1,0 +1,215 @@
+{
+  "classification": "NOT_RESEARCH_DATA; GATE_1_2_PROVISIONAL",
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "checks": {
+    "complete_reset_normal_new_episode_no_carryover": true,
+    "task_suspension_and_terminal_latch": true,
+    "stale_active_and_noninteger_acknowledgment_rejected": true,
+    "body_dropout_single_stop_and_fresh_sensor_resolution": true,
+    "body_dropout_repeated_failure_explicit_retry": true,
+    "range_dropout_single_stop_and_fresh_sensor_resolution": true,
+    "range_dropout_repeated_failure_explicit_retry": true,
+    "contact_dropout_single_stop_and_fresh_sensor_resolution": true,
+    "contact_dropout_repeated_failure_explicit_retry": true,
+    "rear_invalid_single_stop_and_fresh_sensor_resolution": true,
+    "rear_invalid_repeated_failure_explicit_retry": true,
+    "uncertified_sparse_coverage_single_stop_and_fresh_sensor_resolution": true,
+    "uncertified_sparse_coverage_repeated_failure_explicit_retry": true,
+    "inconsistent_sequence_single_stop_and_fresh_sensor_resolution": true,
+    "inconsistent_sequence_repeated_failure_explicit_retry": true,
+    "stale_sequence_single_stop_and_fresh_sensor_resolution": true,
+    "stale_sequence_repeated_failure_explicit_retry": true,
+    "no_body_progress_timeout_not_encoder_success": true,
+    "maneuver_dropout_resumes_without_inventing_lost_progress": true,
+    "reset_preserves_replay_protection": true,
+    "uncertified_command_envelope_fails_closed": true,
+    "noninteger_sequence_stops": true,
+    "sparse_ray_blind_obstacle_guard_fails_closed": true,
+    "validator_invariance": true,
+    "explicit_development_opt_in_required": true
+  },
+  "architecture_checks": {
+    "guard_only_common_dependencies": true,
+    "common_modules_no_mechanism_dependencies": true,
+    "core_no_adapter_dependency": true,
+    "sensor_adapter_no_navigation_dependency": true,
+    "contract_no_implementation_dependency": true,
+    "no_condition_selection_in_common_core": true,
+    "guard_no_condition_or_task_selection": true,
+    "all_future_condition_labels_use_identical_common_interface": true,
+    "no_mechanism_instantiation_needed": true,
+    "guard_identical_for_all_reference_labels_without_mechanisms": true,
+    "per_robot_state_isolation": true,
+    "immutable_mechanism_boundary_values": true,
+    "disabled_mechanism_payload_rejected": true,
+    "historical_main_source_config_unchanged": true
+  },
+  "physical_boundary_checks": {
+    "validator_invariance": true,
+    "stale_sample_stops": true,
+    "robot_state_isolation": true,
+    "pose_free_schema": true,
+    "controller_import_boundary": true,
+    "invalid_rear_stops": true,
+    "nan_motion_stops": true,
+    "unbounded_motion_stops": true,
+    "explicit_opt_in_required": true,
+    "full_trace_validator_independence": true
+  },
+  "physical_summaries": [
+    {
+      "scenario": "unobstructed_forward",
+      "pass": true,
+      "final_state": "NORMAL",
+      "truth_travel_m": 0.2200000000000002,
+      "signed_encoder_center_m": 0.2198591258737257,
+      "sensor_estimated_body_travel_m": 0.2200000000000002
+    },
+    {
+      "scenario": "unobstructed_reverse",
+      "pass": true,
+      "final_state": "NORMAL",
+      "truth_travel_m": 0.2200000000000002,
+      "signed_encoder_center_m": -0.2198591258737257,
+      "sensor_estimated_body_travel_m": 0.2200000000000002
+    },
+    {
+      "scenario": "in_place_rotation",
+      "pass": true,
+      "final_state": "NORMAL",
+      "truth_travel_m": 0.0,
+      "signed_encoder_center_m": 0.0,
+      "sensor_estimated_body_travel_m": 0.0
+    },
+    {
+      "scenario": "frontal_wall_contact",
+      "pass": true,
+      "final_state": "COMPLETE",
+      "truth_travel_m": 0.1100000000000001,
+      "signed_encoder_center_m": -0.1100997325389323,
+      "sensor_estimated_body_travel_m": 0.1100000000000001
+    },
+    {
+      "scenario": "angled_wall_contact",
+      "pass": true,
+      "final_state": "COMPLETE",
+      "truth_travel_m": 0.1100000000000001,
+      "signed_encoder_center_m": -0.1100997325389323,
+      "sensor_estimated_body_travel_m": 0.1100000000000001
+    },
+    {
+      "scenario": "temporary_obstruction_release",
+      "pass": true,
+      "final_state": "COMPLETE",
+      "truth_travel_m": 0.1100000000000001,
+      "signed_encoder_center_m": -0.1100997325389323,
+      "sensor_estimated_body_travel_m": 0.1100000000000001
+    },
+    {
+      "scenario": "commanded_without_body_progress",
+      "pass": true,
+      "final_state": "FAILED",
+      "truth_travel_m": 0.0,
+      "signed_encoder_center_m": -1.0560725504429889,
+      "sensor_estimated_body_travel_m": 0.0
+    },
+    {
+      "scenario": "commanded_little_body_progress",
+      "pass": true,
+      "final_state": "FAILED",
+      "truth_travel_m": 0.0011879999999981905,
+      "signed_encoder_center_m": -1.0560725504429889,
+      "sensor_estimated_body_travel_m": 0.0011879999999981905
+    },
+    {
+      "scenario": "invalid_observation",
+      "pass": true,
+      "final_state": "FAILED",
+      "truth_travel_m": 0.0,
+      "signed_encoder_center_m": 0.0,
+      "sensor_estimated_body_travel_m": 0.0
+    },
+    {
+      "scenario": "missing_observation",
+      "pass": true,
+      "final_state": "FAILED",
+      "truth_travel_m": 0.0,
+      "signed_encoder_center_m": 0.0,
+      "sensor_estimated_body_travel_m": 0.0
+    },
+    {
+      "scenario": "recovery_completion",
+      "pass": true,
+      "final_state": "COMPLETE",
+      "truth_travel_m": 0.1100000000000001,
+      "signed_encoder_center_m": -0.1100997325389323,
+      "sensor_estimated_body_travel_m": 0.1100000000000001
+    },
+    {
+      "scenario": "recovery_timeout_failure",
+      "pass": true,
+      "final_state": "FAILED",
+      "truth_travel_m": 0.0,
+      "signed_encoder_center_m": 0.0,
+      "sensor_estimated_body_travel_m": 0.0
+    }
+  ],
+  "regressions": [
+    {
+      "test": "tests/validate_runtime_interfaces.py",
+      "exit_code": 0,
+      "stdout": "PASS: main.py and RandomEndpointEnergySensor interfaces are synchronized\n",
+      "stderr": ""
+    },
+    {
+      "test": "tests/validate_condition_isolation.py",
+      "exit_code": 0,
+      "stdout": "PASS: Conditions 1\u20133 are isolated; no motor-command replay remains\n",
+      "stderr": ""
+    }
+  ],
+  "reproducibility": [
+    {
+      "paths": [
+        "results/recovery_episode_lifecycle_v1/run01.json",
+        "results/recovery_episode_lifecycle_v1/run02.json"
+      ],
+      "byte_identical": true,
+      "sha256": [
+        "37ac3a0eb16d4b8f58abd7d576cc4cf39cb45fdcbd5e029f4a43576af3b9c333",
+        "37ac3a0eb16d4b8f58abd7d576cc4cf39cb45fdcbd5e029f4a43576af3b9c333"
+      ]
+    },
+    {
+      "paths": [
+        "results/sensor_recovery_contract_v1/lifecycle_review_run01/results.json",
+        "results/sensor_recovery_contract_v1/lifecycle_review_run02/results.json"
+      ],
+      "byte_identical": true,
+      "sha256": [
+        "8eb79ba94294656a2798f51f63414fc80fe8d84d38a07f03986ff253d833c594",
+        "8eb79ba94294656a2798f51f63414fc80fe8d84d38a07f03986ff253d833c594"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "src/swarm_simulate/sensor_recovery_types.py": "6234e5ddb357a0fd52e5755355d457920b528a7b6ec1346a9d5a2f05f08ad60d",
+    "src/swarm_simulate/sensor_recovery_guard.py": "a599c9c257286a29582f25537bf66b40b8e9aac9d69178116b931ed1a3a0e80a",
+    "src/swarm_simulate/sensor_recovery_core.py": "92296f315360bf2defad208bcaa5c34825295b2a053e045f810836883cc1ffb4",
+    "src/swarm_simulate/sensor_recovery_sim.py": "3d8f375366e4ac92f270f10bf2d648cae804944fe215c15945a7c8f1973b91a8",
+    "tests/validate_recovery_episode_lifecycle.py": "ee5ee6156971fec0f27e4c136a25dd51197f58cd254cf13096d90a4017d7e23f",
+    "tests/validate_sensor_recovery_architecture.py": "e5c29ee714165720c83d141d11a980984cb078582b0cdfa15e4a146b18ddeafa",
+    "tests/validate_sensor_recovery_dev.py": "98060e3c804366299a4d217c5d7f3c39ef0b307e52e700afc047759ac9ddd2db"
+  },
+  "blind_region_witness": {
+    "center_distance_m": 0.27,
+    "angle_rad": 0.39269908169872414,
+    "obstacle_radius_m": 0.004,
+    "ray_hits": 0,
+    "swept_collision": true
+  },
+  "historical_files_checked": 37,
+  "historical_files_changed": [],
+  "gate_1": "PROVISIONAL",
+  "gate_2": "PROVISIONAL"
+}

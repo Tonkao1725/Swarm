@@ -1,0 +1,772 @@
+{
+  "date": "2026-10-06",
+  "classification": "NOT_RESEARCH_DATA; PARTIAL_GATE1_DEVELOPMENT_BOUNDARY",
+  "gates": {
+    "1": "PROVISIONAL",
+    "2": "FROZEN_SIMULATION_ARCHITECTURE_ONLY",
+    "3": "NOT_STARTED"
+  },
+  "historical_head": "c6f80ba6578722d0a673161acd93d142cd987805",
+  "stage0_checkpoint": "results/gate1_stage0_stage1_v1/stage0_checkpoint.json",
+  "stage0_checkpoint_sha256": "22d6ba0d1742c23356da1d82f8fe3c9c2c1a9301b51f1c988b59fb2eabc75e21",
+  "source_hashes_before_runtime_edit": {
+    "config/c1_c2_research_freeze_manifest.json": "1dace0bf6b66142b5d8c5f8a6562432a266229b56e272ff008fb2e3cb5e999d7",
+    "config/c3_research_freeze_candidate_manifest.json": "0493e0568cde0eb10f1b107ea6bbb029b0556acc65d7af25fff31b2fb9f466a6",
+    "config/c3_research_freeze_manifest.json": "c6acb731609ed9090025bf89e0bb4d44d7f72b63e8cd98538dc2d486ab87b122",
+    "config/maze_design.json": "9e58cc92f279a1d9c32bdda41a7d53cbbda7edfa3cda4f6a7b1b184cc9fc4fc4",
+    "config/nest_beacon_hardware_profile.json": "ee325474cabfb4cd5f5fe4822603723123e16074ba4d5eb58a15c77cfd9746a6",
+    "config/resource_harvesting_config.json": "096cc6f002cd699ec030de23ad5228d6fd0ae5c2daf1eaac52c8df366764200c",
+    "config/robot_world.yaml": "8488b4425e939f9d1bc88716358265fc1e507d238789c078fa3c33ad5836ca0d",
+    "config/robot_world_runtime.yaml": "d0b33343c10307072282d1d4a7b320dedf82e0d76a3ec827df2b68bc360828b9",
+    "config/robot_world_runtime_controlled_target1.yaml": "0b2cbad962fead6b2e8483ed4cda666ef68c8d01995aa167a29e6102a60eccc2",
+    "config/robot_world_runtime_R15_seed1672527435_3600s.yaml": "6ef334746b0dff229d56f948d147c8bc115abeb8ee9ee45a99fc06a04eabbc6a",
+    "config/robot_world_runtime_v1_pristine_c1.yaml": "d0b33343c10307072282d1d4a7b320dedf82e0d76a3ec827df2b68bc360828b9",
+    "main.py": "422cf0c24c30fa1746d86c612f9b054c829f8547dffa63c5d0186dccc1c65731",
+    "src/swarm_simulate/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/swarm_simulate/autonomous_foraging_controller.py": "482426f1f82a931eae4f573341be980acda5e877b8498e84c9d59ef6125c531e",
+    "src/swarm_simulate/c2_working_memory.py": "b9a25db85f387f005be2bdee81edf0eb7982c62ebb20be224fc5f47af478b48d",
+    "src/swarm_simulate/c3_experience_memory.py": "cf7c9d69a308cc1ea4565fc9a95bdaa16f2a0a698377b991af88d7a8325391c5",
+    "src/swarm_simulate/decision_trace_logger.py": "c2dff23684ff5cf4c7cee3dda3fabdd7168e78e5fbc8c2729f0212616589970e",
+    "src/swarm_simulate/encoder_model.py": "918d21c3a9709e289df4dfa2fb5ed9aee6820de1fe96091fcab3b683ec2840c4",
+    "src/swarm_simulate/energy_sensor.py": "608befe45fe77c7a3b9a9c23c6d9b373bf642158a8e458e032d072a43ea3d3e1",
+    "src/swarm_simulate/experience_memory.py": "9181cc832477a2be80b114356b7cd029221649c162b82a3853f52fcd75fe6aad",
+    "src/swarm_simulate/experiment_modes.py": "eb0f9bdd873d2b154c1a2f9dab99ee50cf3731f84973ecfb4da34f567e115dc7",
+    "src/swarm_simulate/home_observation.py": "1aa9093df63183afc18a9050c7b89b622c0c7eff39e9c9bfac3cc2f4e1cd20e4",
+    "src/swarm_simulate/imperfection_model.py": "ecfca31f5b4b00de5b8934468882eb1176efd90898f5df2f3e6cd6222d996562",
+    "src/swarm_simulate/irsim_backend.py": "0cea95b124f5b9a3bcaee18fd21dc4e41a2dbf6768bf5e1bcb9e18a36315a7f5",
+    "src/swarm_simulate/irsim_range_sensor.py": "a8678a639dddbad2e0b3567e96406ac93228cbf4f0d7838014dcd8d7e6f8efc0",
+    "src/swarm_simulate/local_clearance_provider.py": "67d107a397a6b3143d395d1d1c69096e54f36b81d0b314b7a24451ebba91e4f6",
+    "src/swarm_simulate/local_clearance_sim.py": "df85181c0f67284db3e24b7a89eb3bc8dde0aefa5486e373a92ba90877ca1b62",
+    "src/swarm_simulate/motion_controller.py": "2dff55d736636150a21f3756c2a565720e40a33e9f0b6bc9c194ce7cb1752396",
+    "src/swarm_simulate/motion_profile.py": "17cf5513ea9a01eb0e7d4766a6cc8290a3ecec074073e256db75b9ca5754322f",
+    "src/swarm_simulate/motion_types.py": "d2b6ad2441504bd53b277e8c651dc7e7fe736b59c36cbe58a685e11f89af1a8d",
+    "src/swarm_simulate/nest_beacon_hardware.py": "e40d9d65bdfb80d8e4ff4239d3c941aef5c4af50e0a3b4e662da775628f4d920",
+    "src/swarm_simulate/odometry.py": "8b849523de81ad7ace8bd9fdd0a0baaa704d4bedcee31825f9a53b63682dcc0f",
+    "src/swarm_simulate/result_logger.py": "56e5256a45af26176f54109f907078e92ea21adf585ad91ce17b84bd5123998e",
+    "src/swarm_simulate/sensor_recovery_core.py": "db76ec4728493dedc4b9f8fa314642137d8ef5367150aa416009b064cbe51d22",
+    "src/swarm_simulate/sensor_recovery_guard.py": "bc09bbc36e7061a9211b85c337ee0eeab996157c52a8a81922a68ef9e6e46090",
+    "src/swarm_simulate/sensor_recovery_sim.py": "3d8f375366e4ac92f270f10bf2d648cae804944fe215c15945a7c8f1973b91a8",
+    "src/swarm_simulate/sensor_recovery_temporal.py": "7e849649250cdfb2a27958c8ba7b83bd1d68bd8621df8f6a4a63fd59285c1e35",
+    "src/swarm_simulate/sensor_recovery_types.py": "d735a6a859de8cab91f511c8ee7e3afc4faa977da2c8460aec847242c721c85f",
+    "src/swarm_simulate/sensor_types.py": "5ec97d5d6eaf6114106371396fcf4cc524d0305cb3ba2f88795010acdcc07af5",
+    "src/swarm_simulate/sim_hud.py": "f89f65d62c8e6b15fd8c23d61d5d30842bb2b1f2e2295eb6aedfc76b7ef7e43c",
+    "src/swarm_simulate/swarm_baseline.py": "de728f3541cd79422c8350c8268eb979f0c3ed55e62b8f776b5c9ea17c7e9f17",
+    "src/swarm_simulate/wheel_model.py": "460c98b04a73f6a66121dc253aab196ea007a7bf3246a006460f567d9d1e3a62",
+    "src/swarm_simulate/working_memory.py": "b1ae9cf0e3dbdd08ce41a3c2e1512ee0f0e23df51ee1a0e071cddc294e5dd32f",
+    "src/swarm_simulate/world_builder.py": "abfbdb4868ddf041a9413f996bad809db8fc041aa3277e89f105283566e40d1f"
+  },
+  "trace_sha256": {
+    "reference03.json": "4907f84209546ced49fc2b01889efd8e199e50f4e9a09071f195623900383919",
+    "reference04.json": "4907f84209546ced49fc2b01889efd8e199e50f4e9a09071f195623900383919",
+    "default01.json": "4907f84209546ced49fc2b01889efd8e199e50f4e9a09071f195623900383919",
+    "stage101.json": "4907f84209546ced49fc2b01889efd8e199e50f4e9a09071f195623900383919",
+    "stage102.json": "4907f84209546ced49fc2b01889efd8e199e50f4e9a09071f195623900383919"
+  },
+  "reference_pair_byte_identical": true,
+  "default_byte_identical_to_reference": true,
+  "stage1_byte_identical_to_reference": true,
+  "unexplained_parity_differences": [],
+  "case_summaries": [
+    {
+      "case": {
+        "duration_s": 4.0,
+        "em": false,
+        "endpoints": [
+          [
+            "FAR",
+            11.875,
+            11.875,
+            0.1
+          ]
+        ],
+        "energy": 3.0,
+        "name": "local_explore",
+        "seed": 7,
+        "target": 6,
+        "wm": false
+      },
+      "control_interval_s": 0.1,
+      "world_path": "results/gate1_stage0_stage1_v1/reference03_artifacts/local_explore/world.yaml",
+      "world_sha256": "c6e04da5d5b82137181ded0c82d2f66aa3a5f83e8313aef942423a534f8979db",
+      "sensor_config": {
+        "ambient_light": 0.0,
+        "angular_exponent": 2.0,
+        "blocked_light_factor": 0.0,
+        "collect_threshold": 0.9,
+        "detection_radius_m": 0.2,
+        "diffuse_guidance_threshold": 0.003,
+        "guidance_threshold": 0.001,
+        "light_range_scale_m": 4.5,
+        "line_of_sight_margin_m": 0.03,
+        "maximum_diffuse_guidance_distance_m": 7.0,
+        "random_seed": 1,
+        "visible_marker_radius_m": 0.12
+      },
+      "runner_config": {
+        "duration_s": 4.0,
+        "energy_cost_per_encoder_distance": 0.01,
+        "experience_memory_enabled": false,
+        "harvest_payload_target": 1.0,
+        "initial_internal_energy": 3.0,
+        "internal_energy_capacity": 3.0,
+        "mission_mode": "research",
+        "nest_energy_target": 6,
+        "render_enabled": false,
+        "scout_count": 3,
+        "seed": 7,
+        "trip_count": 3,
+        "working_memory_enabled": false
+      },
+      "decisions": 120,
+      "actions": {
+        "EXPLORE_FORWARD": 101,
+        "EXPLORE_TURN_45": 9,
+        "OBSTACLE_ESCAPE_TURN_45": 9,
+        "OBSTACLE_ESCAPE_FORWARD": 1
+      },
+      "termination": "TIME_LIMIT_REACHED",
+      "final_scout_state_sha256": "efa6f2a0fe0ac3293c5dcde0271260472d75347a189966f7a826ad9d2198dfc4"
+    },
+    {
+      "case": {
+        "duration_s": 3.0,
+        "em": false,
+        "endpoints": [
+          [
+            "HOME",
+            1.0,
+            1.0,
+            0.5
+          ]
+        ],
+        "energy": 2.0,
+        "name": "harvest_delivery",
+        "seed": 2,
+        "target": 6,
+        "wm": false
+      },
+      "control_interval_s": 0.1,
+      "world_path": "results/gate1_stage0_stage1_v1/reference03_artifacts/harvest_delivery/world.yaml",
+      "world_sha256": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+      "sensor_config": {
+        "ambient_light": 0.0,
+        "angular_exponent": 2.0,
+        "blocked_light_factor": 0.0,
+        "collect_threshold": 0.9,
+        "detection_radius_m": 0.2,
+        "diffuse_guidance_threshold": 0.003,
+        "guidance_threshold": 0.001,
+        "light_range_scale_m": 4.5,
+        "line_of_sight_margin_m": 0.03,
+        "maximum_diffuse_guidance_distance_m": 7.0,
+        "random_seed": 1,
+        "visible_marker_radius_m": 0.12
+      },
+      "runner_config": {
+        "duration_s": 3.0,
+        "energy_cost_per_encoder_distance": 0.01,
+        "experience_memory_enabled": false,
+        "harvest_payload_target": 1.0,
+        "initial_internal_energy": 2.0,
+        "internal_energy_capacity": 3.0,
+        "mission_mode": "research",
+        "nest_energy_target": 6,
+        "render_enabled": false,
+        "scout_count": 3,
+        "seed": 2,
+        "trip_count": 3,
+        "working_memory_enabled": false
+      },
+      "decisions": 90,
+      "actions": {
+        "RESOURCE_LIGHT_DETECTED": 2,
+        "EXPLORE_FORWARD": 51,
+        "HARVEST_ACTIVE": 25,
+        "EXPLORE_TURN_45": 9,
+        "HARVEST_COMPLETE": 1,
+        "NEST_REACHED": 1,
+        "DELIVER": 1
+      },
+      "termination": "TIME_LIMIT_REACHED",
+      "final_scout_state_sha256": "000f9446f1825d921137825bd026aa0b525c7d3fb9fd81922b62a0cb2c550ec7"
+    },
+    {
+      "case": {
+        "duration_s": 3.0,
+        "em": false,
+        "endpoints": [
+          [
+            "HOME",
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "energy": 3.0,
+        "name": "target_priority",
+        "seed": 2,
+        "target": 1,
+        "wm": false
+      },
+      "control_interval_s": 0.1,
+      "world_path": "results/gate1_stage0_stage1_v1/reference03_artifacts/target_priority/world.yaml",
+      "world_sha256": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+      "sensor_config": {
+        "ambient_light": 0.0,
+        "angular_exponent": 2.0,
+        "blocked_light_factor": 0.0,
+        "collect_threshold": 0.9,
+        "detection_radius_m": 0.2,
+        "diffuse_guidance_threshold": 0.003,
+        "guidance_threshold": 0.001,
+        "light_range_scale_m": 4.5,
+        "line_of_sight_margin_m": 0.03,
+        "maximum_diffuse_guidance_distance_m": 7.0,
+        "random_seed": 1,
+        "visible_marker_radius_m": 0.12
+      },
+      "runner_config": {
+        "duration_s": 3.0,
+        "energy_cost_per_encoder_distance": 0.01,
+        "experience_memory_enabled": false,
+        "harvest_payload_target": 1.0,
+        "initial_internal_energy": 3.0,
+        "internal_energy_capacity": 3.0,
+        "mission_mode": "research",
+        "nest_energy_target": 1,
+        "render_enabled": false,
+        "scout_count": 3,
+        "seed": 2,
+        "trip_count": 3,
+        "working_memory_enabled": false
+      },
+      "decisions": 39,
+      "actions": {
+        "RESOURCE_LIGHT_DETECTED": 1,
+        "EXPLORE_FORWARD": 17,
+        "HARVEST_ACTIVE": 9,
+        "EXPLORE_TURN_45": 9,
+        "HARVEST_COMPLETE": 1,
+        "NEST_REACHED": 1,
+        "DELIVER": 1
+      },
+      "termination": "NEST_ENERGY_TARGET_REACHED",
+      "final_scout_state_sha256": "bb3e228f352e1c317473b8536f9b80a6fd8b6bb5001c3ee38d2457753a4ef484"
+    },
+    {
+      "case": {
+        "duration_s": 2.0,
+        "em": false,
+        "endpoints": [
+          [
+            "FAR",
+            11.875,
+            11.875,
+            0.1
+          ]
+        ],
+        "energy": 0.0,
+        "name": "all_depleted",
+        "seed": 7,
+        "target": 6,
+        "wm": false
+      },
+      "control_interval_s": 0.1,
+      "world_path": "results/gate1_stage0_stage1_v1/reference03_artifacts/all_depleted/world.yaml",
+      "world_sha256": "c6e04da5d5b82137181ded0c82d2f66aa3a5f83e8313aef942423a534f8979db",
+      "sensor_config": {
+        "ambient_light": 0.0,
+        "angular_exponent": 2.0,
+        "blocked_light_factor": 0.0,
+        "collect_threshold": 0.9,
+        "detection_radius_m": 0.2,
+        "diffuse_guidance_threshold": 0.003,
+        "guidance_threshold": 0.001,
+        "light_range_scale_m": 4.5,
+        "line_of_sight_margin_m": 0.03,
+        "maximum_diffuse_guidance_distance_m": 7.0,
+        "random_seed": 1,
+        "visible_marker_radius_m": 0.12
+      },
+      "runner_config": {
+        "duration_s": 2.0,
+        "energy_cost_per_encoder_distance": 0.01,
+        "experience_memory_enabled": false,
+        "harvest_payload_target": 1.0,
+        "initial_internal_energy": 0.0,
+        "internal_energy_capacity": 3.0,
+        "mission_mode": "research",
+        "nest_energy_target": 6,
+        "render_enabled": false,
+        "scout_count": 3,
+        "seed": 7,
+        "trip_count": 3,
+        "working_memory_enabled": false
+      },
+      "decisions": 3,
+      "actions": {
+        "MISSION_COMPLETE": 3
+      },
+      "termination": "COLONY_FAILURE_ALL_DEPLETED",
+      "final_scout_state_sha256": "1ef92aab977acdc1c8fb5d74017a6e27b67b9952bb3d25ff51713c65576d15bf"
+    },
+    {
+      "case": {
+        "duration_s": 3.0,
+        "em": false,
+        "endpoints": [
+          [
+            "HOME",
+            1.0,
+            1.0,
+            0.5
+          ]
+        ],
+        "energy": 2.0,
+        "name": "wm_cycle",
+        "seed": 2,
+        "target": 6,
+        "wm": true
+      },
+      "control_interval_s": 0.1,
+      "world_path": "results/gate1_stage0_stage1_v1/reference03_artifacts/wm_cycle/world.yaml",
+      "world_sha256": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+      "sensor_config": {
+        "ambient_light": 0.0,
+        "angular_exponent": 2.0,
+        "blocked_light_factor": 0.0,
+        "collect_threshold": 0.9,
+        "detection_radius_m": 0.2,
+        "diffuse_guidance_threshold": 0.003,
+        "guidance_threshold": 0.001,
+        "light_range_scale_m": 4.5,
+        "line_of_sight_margin_m": 0.03,
+        "maximum_diffuse_guidance_distance_m": 7.0,
+        "random_seed": 1,
+        "visible_marker_radius_m": 0.12
+      },
+      "runner_config": {
+        "duration_s": 3.0,
+        "energy_cost_per_encoder_distance": 0.01,
+        "experience_memory_enabled": false,
+        "harvest_payload_target": 1.0,
+        "initial_internal_energy": 2.0,
+        "internal_energy_capacity": 3.0,
+        "mission_mode": "research",
+        "nest_energy_target": 6,
+        "render_enabled": false,
+        "scout_count": 3,
+        "seed": 2,
+        "trip_count": 3,
+        "working_memory_enabled": true
+      },
+      "decisions": 90,
+      "actions": {
+        "RESOURCE_LIGHT_DETECTED": 2,
+        "EXPLORE_FORWARD": 51,
+        "HARVEST_ACTIVE": 25,
+        "EXPLORE_TURN_45": 9,
+        "HARVEST_COMPLETE": 1,
+        "NEST_REACHED": 1,
+        "DELIVER": 1
+      },
+      "termination": "TIME_LIMIT_REACHED",
+      "final_scout_state_sha256": "1e75b75e8368b40741f9d1054a3baa0e96b4b566a92f4a0f7fe4facdcb1ab6d6"
+    },
+    {
+      "case": {
+        "duration_s": 3.0,
+        "em": true,
+        "endpoints": [
+          [
+            "HOME",
+            1.0,
+            1.0,
+            0.5
+          ]
+        ],
+        "energy": 2.0,
+        "name": "em_cycle",
+        "seed": 2,
+        "target": 6,
+        "wm": true
+      },
+      "control_interval_s": 0.1,
+      "world_path": "results/gate1_stage0_stage1_v1/reference03_artifacts/em_cycle/world.yaml",
+      "world_sha256": "e29e86460b782d9139eeb546261ce3a24db3c0534813c3880b0e0f3f6b057e7d",
+      "sensor_config": {
+        "ambient_light": 0.0,
+        "angular_exponent": 2.0,
+        "blocked_light_factor": 0.0,
+        "collect_threshold": 0.9,
+        "detection_radius_m": 0.2,
+        "diffuse_guidance_threshold": 0.003,
+        "guidance_threshold": 0.001,
+        "light_range_scale_m": 4.5,
+        "line_of_sight_margin_m": 0.03,
+        "maximum_diffuse_guidance_distance_m": 7.0,
+        "random_seed": 1,
+        "visible_marker_radius_m": 0.12
+      },
+      "runner_config": {
+        "duration_s": 3.0,
+        "energy_cost_per_encoder_distance": 0.01,
+        "experience_memory_enabled": true,
+        "harvest_payload_target": 1.0,
+        "initial_internal_energy": 2.0,
+        "internal_energy_capacity": 3.0,
+        "mission_mode": "research",
+        "nest_energy_target": 6,
+        "render_enabled": false,
+        "scout_count": 3,
+        "seed": 2,
+        "trip_count": 3,
+        "working_memory_enabled": true
+      },
+      "decisions": 90,
+      "actions": {
+        "RESOURCE_LIGHT_DETECTED": 2,
+        "EXPLORE_FORWARD": 51,
+        "HARVEST_ACTIVE": 25,
+        "EXPLORE_TURN_45": 9,
+        "HARVEST_COMPLETE": 1,
+        "NEST_REACHED": 1,
+        "DELIVER": 1
+      },
+      "termination": "TIME_LIMIT_REACHED",
+      "final_scout_state_sha256": "f96ba24f6ea6fff423d5d35119d8e7c6f8395a660a779991ab9f0eb37c2bf5d1"
+    },
+    {
+      "case": {
+        "duration_s": 1.0,
+        "em": false,
+        "endpoints": [
+          [
+            "FIRST",
+            1.0,
+            1.0,
+            0.5
+          ],
+          [
+            "SECOND",
+            1.0,
+            1.0,
+            0.7
+          ]
+        ],
+        "energy": 3.0,
+        "name": "source_tie",
+        "seed": 2,
+        "target": 6,
+        "wm": false
+      },
+      "control_interval_s": 0.1,
+      "world_path": "results/gate1_stage0_stage1_v1/reference03_artifacts/source_tie/world.yaml",
+      "world_sha256": "915c1e17b6058454ea63e55f0114a7e1c080835bc6ffa9f662c1b237dec3680e",
+      "sensor_config": {
+        "ambient_light": 0.0,
+        "angular_exponent": 2.0,
+        "blocked_light_factor": 0.0,
+        "collect_threshold": 0.9,
+        "detection_radius_m": 0.2,
+        "diffuse_guidance_threshold": 0.003,
+        "guidance_threshold": 0.001,
+        "light_range_scale_m": 4.5,
+        "line_of_sight_margin_m": 0.03,
+        "maximum_diffuse_guidance_distance_m": 7.0,
+        "random_seed": 1,
+        "visible_marker_radius_m": 0.12
+      },
+      "runner_config": {
+        "duration_s": 1.0,
+        "energy_cost_per_encoder_distance": 0.01,
+        "experience_memory_enabled": false,
+        "harvest_payload_target": 1.0,
+        "initial_internal_energy": 3.0,
+        "internal_energy_capacity": 3.0,
+        "mission_mode": "research",
+        "nest_energy_target": 6,
+        "render_enabled": false,
+        "scout_count": 3,
+        "seed": 2,
+        "trip_count": 3,
+        "working_memory_enabled": false
+      },
+      "decisions": 30,
+      "actions": {
+        "RESOURCE_LIGHT_DETECTED": 1,
+        "EXPLORE_FORWARD": 14,
+        "HARVEST_ACTIVE": 9,
+        "EXPLORE_TURN_45": 6
+      },
+      "termination": "TIME_LIMIT_REACHED",
+      "final_scout_state_sha256": "d9c41d0f823f17cf353afe28fea35b74f7502bb007ccf65bde5c8cf4dadcc1c6"
+    }
+  ],
+  "poison_tests": {
+    "classification": "NOT_RESEARCH_DATA; STAGE1_BOUNDARY_ONLY",
+    "checks": {
+      "current_valid_frame_accepted": true,
+      "contradictory_pose_collision_validator_invariant": true,
+      "recursive_immutable_scalar_only_no_truth_capability": true,
+      "all_nested_values_frozen": true,
+      "invalid_missing_stale_or_rich_values_fail_closed": true,
+      "home_policy_preserves_presence_and_rssi": true,
+      "controller_import_closure_no_simulator_or_mechanisms": true,
+      "real_stage1_explore_and_home_no_backend_or_pose_fallback": true,
+      "real_missing_packet_preserves_task_and_rng": true,
+      "missing_raw_range_or_light_has_no_synthesis_fallback": true
+    },
+    "controller_visible_packet": {
+      "sequence": 1,
+      "captured_at_s": 0.0,
+      "ranges": {
+        "front_m": 1.0,
+        "left_m": 1.0,
+        "right_m": 1.0,
+        "front_valid": true,
+        "left_valid": true,
+        "right_valid": true,
+        "corner_rays": [
+          [
+            1.0,
+            0.0,
+            true,
+            true
+          ],
+          [
+            1.0,
+            0.0,
+            true,
+            true
+          ]
+        ]
+      },
+      "light": {
+        "detected": true,
+        "endpoint_id": "LOCAL_ACQUISITION",
+        "guidance_active": true,
+        "strongest_direction": "LEFT",
+        "solar_max": 0.5
+      },
+      "home": {
+        "nest_presence": true,
+        "rssi_dbm": -40.0
+      },
+      "valid": true
+    },
+    "poison_trials": [
+      {
+        "validation_only": {
+          "x": 0.0,
+          "y": 0.0,
+          "theta": 0.0,
+          "collision": false
+        },
+        "result": {
+          "usable": true,
+          "home_confirmed": true,
+          "reason": "CURRENT_LOCAL_TASK_FRAME"
+        }
+      },
+      {
+        "validation_only": {
+          "x": 1000.0,
+          "y": -2000.0,
+          "theta": 3.141592653589793,
+          "collision": true
+        },
+        "result": {
+          "usable": true,
+          "home_confirmed": true,
+          "reason": "CURRENT_LOCAL_TASK_FRAME"
+        }
+      }
+    ],
+    "dispatcher_trials": [
+      {
+        "command": [
+          0.22,
+          0.0,
+          "EXPLORE_FORWARD"
+        ],
+        "task_state_sha256": "0e3340d5ebc8e06e731bfd464f766347368d4c7e47e796ab7355668a05e0d856"
+      },
+      {
+        "command": [
+          0.22,
+          0.0,
+          "EXPLORE_FORWARD"
+        ],
+        "task_state_sha256": "0e3340d5ebc8e06e731bfd464f766347368d4c7e47e796ab7355668a05e0d856"
+      }
+    ]
+  },
+  "existing_regressions": [
+    {
+      "test": "tests/validate_runtime_interfaces.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "test": "tests/validate_condition_isolation.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "test": "tests/validate_c2_boot_home_confirmation.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "test": "tests/validate_c1_energy_accounting.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "test": "tests/validate_c1_all_depleted_termination.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "test": "tests/validate_baseline_termination_architecture.py",
+      "exit_code": 0,
+      "result": "PASS"
+    }
+  ],
+  "frozen_source_hash_verification": {
+    "src/swarm_simulate/local_clearance_provider.py": true,
+    "src/swarm_simulate/local_clearance_sim.py": true,
+    "src/swarm_simulate/sensor_recovery_core.py": true,
+    "src/swarm_simulate/sensor_recovery_guard.py": true,
+    "src/swarm_simulate/sensor_recovery_sim.py": true,
+    "src/swarm_simulate/sensor_recovery_temporal.py": true,
+    "src/swarm_simulate/sensor_recovery_types.py": true,
+    "tests/validate_local_clearance_provider.py": true,
+    "tests/validate_recovery_episode_lifecycle.py": true,
+    "tests/validate_recovery_temporal_contact.py": true,
+    "tests/validate_sensor_recovery_architecture.py": true,
+    "tests/validate_sensor_recovery_dev.py": true
+  },
+  "frozen_source_sha256": {
+    "src/swarm_simulate/local_clearance_provider.py": "67d107a397a6b3143d395d1d1c69096e54f36b81d0b314b7a24451ebba91e4f6",
+    "src/swarm_simulate/local_clearance_sim.py": "df85181c0f67284db3e24b7a89eb3bc8dde0aefa5486e373a92ba90877ca1b62",
+    "src/swarm_simulate/sensor_recovery_core.py": "db76ec4728493dedc4b9f8fa314642137d8ef5367150aa416009b064cbe51d22",
+    "src/swarm_simulate/sensor_recovery_guard.py": "bc09bbc36e7061a9211b85c337ee0eeab996157c52a8a81922a68ef9e6e46090",
+    "src/swarm_simulate/sensor_recovery_sim.py": "3d8f375366e4ac92f270f10bf2d648cae804944fe215c15945a7c8f1973b91a8",
+    "src/swarm_simulate/sensor_recovery_temporal.py": "7e849649250cdfb2a27958c8ba7b83bd1d68bd8621df8f6a4a63fd59285c1e35",
+    "src/swarm_simulate/sensor_recovery_types.py": "d735a6a859de8cab91f511c8ee7e3afc4faa977da2c8460aec847242c721c85f",
+    "tests/validate_local_clearance_provider.py": "6e689eca18672f44727821507f39447eb1058d696d96df04d7477c5c881931f4",
+    "tests/validate_recovery_episode_lifecycle.py": "cdd1d7e729cc9793e7ff36f0beb5ff3dbf36a652c040f23e2ed37124cb2e2e3f",
+    "tests/validate_recovery_temporal_contact.py": "98a8e2775b2c6ddaa8d9a7c3f99eb98a0707f55fb92ee233e8b7236fc020b3f6",
+    "tests/validate_sensor_recovery_architecture.py": "63f23c823bf941a9596473c418a97b5a0316206cf2dfc79459070049d40a991e",
+    "tests/validate_sensor_recovery_dev.py": "98060e3c804366299a4d217c5d7f3c39ef0b307e52e700afc047759ac9ddd2db"
+  },
+  "frozen_behavior_evidence": {
+    "temporal_contact": {
+      "path": "results/gate1_stage0_stage1_v1/gate2_temporal.json",
+      "sha256": "b55781519a684938aa189e19761a299e660a70e605c785071ad9ece126fa587a",
+      "matches_frozen_pair": true,
+      "result": "PASS"
+    },
+    "lifecycle": {
+      "path": "results/gate1_stage0_stage1_v1/gate2_lifecycle.json",
+      "sha256": "655f883c28b16c9d0155b0969a7746dcac63c37ae2824d0b1f5db4a019fb463a",
+      "matches_frozen_pair": true,
+      "result": "PASS"
+    },
+    "spatial": {
+      "path": "results/gate1_stage0_stage1_v1/gate2_spatial.json",
+      "sha256": "c63c21cc036f6b2968a05f79c97da4aa6da980dd997362b606c17e936a8932f0",
+      "matches_frozen_pair": true,
+      "result": "PASS"
+    },
+    "physical": {
+      "path": "results/gate1_stage0_stage1_v1/gate2_physical/results.json",
+      "sha256": "ef08e67925eeaf0d55012840d9131bd2639c298bf9f2d2c80bd59ed42ab79dac",
+      "matches_frozen_pair": true,
+      "result": "PASS"
+    }
+  },
+  "architecture_regression": {
+    "path": "results/gate1_stage0_stage1_v1/gate2_architecture.json",
+    "exit_code": 1,
+    "checks": {
+      "clearance_provider_only_local_contract": true,
+      "common_temporal_no_provider_dependency": true,
+      "raw_clearance_sensor_no_provider_or_controller_dependency": true,
+      "guard_only_common_dependencies": true,
+      "common_modules_no_mechanism_dependencies": true,
+      "core_no_adapter_dependency": true,
+      "sensor_adapter_no_navigation_dependency": true,
+      "contract_no_implementation_dependency": true,
+      "no_condition_selection_in_common_core": true,
+      "guard_no_condition_or_task_selection": true,
+      "all_future_condition_labels_use_identical_common_interface": true,
+      "no_mechanism_instantiation_needed": true,
+      "guard_identical_for_all_reference_labels_without_mechanisms": true,
+      "per_robot_state_isolation": true,
+      "immutable_mechanism_boundary_values": true,
+      "disabled_mechanism_payload_rejected": true,
+      "historical_main_source_config_unchanged": false
+    },
+    "classification": "EXPECTED_BOUNDARY_DIFFERENCE: authorized historical runner edit invalidates former no-edit assertion; no frozen contract/source modification",
+    "historical_files_changed": [
+      "src/swarm_simulate/swarm_baseline.py"
+    ]
+  },
+  "files_changed": [
+    "src/swarm_simulate/swarm_baseline.py",
+    "src/swarm_simulate/task_observation_types.py",
+    "src/swarm_simulate/task_observation_boundary.py",
+    "src/swarm_simulate/task_observation_sim.py",
+    "tests/validate_gate1_stage0_stage1.py",
+    "tests/validate_task_observation_boundary.py",
+    "docs/GATE1_MIGRATION_STAGE0_STAGE1_V1.md",
+    "docs/gate1_migration_stage0_stage1_v1_evidence.json"
+  ],
+  "source_hashes_after": {
+    "src/swarm_simulate/swarm_baseline.py": "45b96df6633c01dbc7e7171c5b6fb5f8e5d10c547138b843fc196517d02bc253",
+    "src/swarm_simulate/task_observation_types.py": "35387e08bac738c2e41ad401d90570a58a24dd6e7efcb723a9c3a6fa2b342914",
+    "src/swarm_simulate/task_observation_boundary.py": "db61dae3237cc7653b51f0d53c22fc8a1240f4ec18d8cc8317f466e269568f85",
+    "src/swarm_simulate/task_observation_sim.py": "0a5f7a17fd45d865c90c1da1db539018a03031f5f472422dcc3503659a091c23",
+    "tests/validate_gate1_stage0_stage1.py": "0563d077d2934c327400c53827e4943390d0a4b9d90aa5db88392b4f3ac419c0",
+    "tests/validate_task_observation_boundary.py": "33c9a5cc02bdee7f226c77bd0f419863b8934d131f645f19ed4569ae8277919e"
+  },
+  "scientific_original_files_changed": [
+    "src/swarm_simulate/swarm_baseline.py"
+  ],
+  "remaining_leaks": [
+    "historical recovery true progress/collision/latch access",
+    "no-progress true moved/turned",
+    "WM true heading/unsigned motion",
+    "EM persistent odometry/frame",
+    "HARVEST source registry/rate inside dispatcher",
+    "environment accounting and mission/task ownership still mixed",
+    "runner self retains environment capability; whole portable task controller awaits stages 2/3"
+  ],
+  "reproduce": {
+    "reference": ".venv/Scripts/python.exe -B tests/validate_gate1_stage0_stage1.py --enable-prototype --mode reference --output results/gate1_stage0_stage1_v1/reference03.json",
+    "default": ".venv/Scripts/python.exe -B tests/validate_gate1_stage0_stage1.py --enable-prototype --mode default --output results/gate1_stage0_stage1_v1/default01.json",
+    "stage1": ".venv/Scripts/python.exe -B tests/validate_gate1_stage0_stage1.py --enable-prototype --mode stage1 --output results/gate1_stage0_stage1_v1/stage101.json"
+  },
+  "environment": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "E:\\SwarmSimulate\\.venv\\Scripts\\python.exe",
+    "packages": {
+      "ir-sim": "2.10.1",
+      "shapely": "2.1.2",
+      "numpy": "2.5.1"
+    }
+  },
+  "git_status_short": " M config/robot_world_runtime.yaml\n M src/swarm_simulate/swarm_baseline.py\n?? CLEANUP_REPORT.md\n?? archive/\n?? docs/C1_BASELINE_RECOVERY_MANIFEST.md\n?? docs/C1_HIDDEN_HOMING_AUDIT.md\n?? docs/C1_TO_C6_MODULE_BOUNDARY_AUDIT.md\n?? docs/C2_WM_FINAL_BREADCRUMB_FIX_FREEZE_MANIFEST.md\n?? docs/C3_FINAL_EXECUTION_PROTOCOL_V2.md\n?? docs/C3_V2_FAMILIAR_ROUTE_EFFICIENCY_DESIGN_REVIEW.md\n?? docs/C3_V2_FINAL_FAMILIAR_ROUTE_ARCHITECTURE_SPEC.md\n?? docs/COLLISION_OBSERVABILITY_AUDIT.md\n?? docs/COMMON_FREEZE_BOUNDARY_C1_C6.md\n?? docs/COMMON_LOCAL_HOME_REACQUISITION_DESIGN.md\n?? docs/COMMON_STATE_MACHINE_INVARIANTS.md\n?? docs/CONTROLLER_OBSERVABILITY_CONTRACT.md\n?? docs/CURRENT_REPO_AUDIT.md\n?? docs/ENERGY_ACCOUNTING_INVARIANTS.md\n?? docs/FEATURE_ISOLATION_CONTRACT.md\n?? docs/FRESH_C2_ARCHITECTURE_PLAN.md\n?? docs/GATE1_HISTORICAL_GT_MIGRATION_AUDIT_V1.md\n?? docs/GATE1_MIGRATION_STAGE0_STAGE1_V1.md\n?? docs/HOME_CONFIRMATION_ONLY_CONTRACT.md\n?? docs/LOCAL_CLEARANCE_PROVIDER_CONTRACT_V1.md\n?? docs/LOCAL_ENCOUNTER_NAVIGATION_PROTOTYPE.md\n?? docs/PERMANENT_REGRESSION_REGISTRY.md\n?? docs/PHYSICAL_SCALE_AUDIT.md\n?? docs/PHYSICS_CONTROLLER_BOUNDARY.md\n?? docs/PRE_FREEZE_ARCHITECTURE_CHECKLIST.md\n?? docs/R07_SE_CORNER_FIX_DECISION.md\n?? docs/R07_SE_CORNER_MACRO_LIVELOCK_ROOT_CAUSE.md\n?? docs/R11_RECURRENT_WALL_ESCAPE_ROOT_CAUSE.md\n?? docs/RECOVERY_EPISODE_LIFECYCLE_V1.md\n?? docs/RECOVERY_TEMPORAL_CONTACT_CONTRACT_V1.md\n?? docs/REGRESSION_INHERITANCE_PLAN_C1_C6.md\n?? docs/RESEARCH_CONDITION_MATRIX.md\n?? docs/RESEARCH_LOGGING_SCHEMA_C1_C6.md\n?? docs/RESEARCH_VALIDITY_VERDICT_PROTOCOL.md\n?? docs/RESOURCE_AND_HOME_SEMANTICS_AUDIT.md\n?? docs/RNG_AND_REPRODUCIBILITY_CONTRACT.md\n?? docs/RSSI_ROLE_PERMANENT_CONTRACT.md\n?? docs/S03_CLASSIFICATION_AND_ROOT_CAUSE.md\n?? docs/S03_MACRO_LIVELOCK_FIX_DECISION.md\n?? docs/SCOUT_UPDATE_ORDER_AUDIT.md\n?? docs/SENSOR_MODEL_CONTRACT.md\n?? docs/SENSOR_RECOVERY_ARCHITECTURE_GATES_V1.md\n?? docs/SIMULATION_PHYSICS_AND_COLLISION_ARCHITECTURE.md\n?? docs/SIMULATION_SENSOR_RECOVERY_CONTRACT_V1.md\n?? docs/STATE_OWNERSHIP_AND_LIFETIME.md\n?? docs/STRESS_VALIDITY_SEED_SUITE.md\n?? docs/SWARM_OBSERVATION_BOUNDARY_V1.md\n?? docs/TERMINATION_CERTIFICATION.md\n?? docs/UNMERGED_HISTORICAL_COMMIT_CLASSIFICATION.md\n?? docs/UPDATE_ORDER_FUTURE_ROBUSTNESS_CLASSIFICATION.md\n?? docs/WORKTREE_HYGIENE_POLICY.md\n?? docs/WORST_CASE_VIDEO_SELECTION_METHODOLOGY.md\n?? docs/cleanup_audit_20261005/\n?? docs/gate1_migration_stage0_stage1_v1_evidence.json\n?? docs/local_clearance_provider_v1_evidence.json\n?? docs/recovery_episode_lifecycle_v1_evidence.json\n?? docs/recovery_temporal_contact_v1_evidence.json\n?? docs/sensor_recovery_architecture_v1_evidence.json\n?? docs/sensor_recovery_reproducibility_v1_evidence.json\n?? docs/sim_to_real_parameter_registry.json\n?? docs/swarm_observation_boundary_v1_evidence.json\n?? scripts/audit_controller_observability.py\n?? scripts/build_final_c1_v6_advisor_package.py\n?? scripts/generate_stress_seed_suite.py\n?? scripts/mc_tests.py\n?? scripts/oa_tests.py\n?? scripts/render_canonical_c2_research_visualization.py\n?? scripts/render_final_c1_representative_video.py\n?? scripts/render_oa_diagnostic_video.py\n?? scripts/rr_synthetic_headon.py\n?? scripts/synthetic_update_order_contention_test.py\n?? scripts/validate_energy_invariants.py\n?? scripts/validate_false_home_deliver.py\n?? scripts/validate_macro_livelock.py\n?? scripts/validate_physical_bounds.py\n?? scripts/validate_state_transitions.py\n?? scripts/validate_termination.py\n?? src/swarm_simulate/local_clearance_provider.py\n?? src/swarm_simulate/local_clearance_sim.py\n?? src/swarm_simulate/sensor_recovery_core.py\n?? src/swarm_simulate/sensor_recovery_guard.py\n?? src/swarm_simulate/sensor_recovery_sim.py\n?? src/swarm_simulate/sensor_recovery_temporal.py\n?? src/swarm_simulate/sensor_recovery_types.py\n?? src/swarm_simulate/task_observation_boundary.py\n?? src/swarm_simulate/task_observation_sim.py\n?? src/swarm_simulate/task_observation_types.py\n?? tests/diagnose_swarm_observation_boundary.py\n?? tests/validate_gate1_stage0_stage1.py\n?? tests/validate_local_clearance_provider.py\n?? tests/validate_recovery_episode_lifecycle.py\n?? tests/validate_recovery_temporal_contact.py\n?? tests/validate_sensor_recovery_architecture.py\n?? tests/validate_sensor_recovery_dev.py\n?? tests/validate_task_observation_boundary.py\n",
+  "tracked_diff_stat": " config/robot_world_runtime.yaml      | 168 +++++++----------------------------\n src/swarm_simulate/swarm_baseline.py |  49 ++++++++--\n 2 files changed, 77 insertions(+), 140 deletions(-)\n",
+  "preexisting_runtime_yaml_preserved": true,
+  "protected_historical_hash_audit": {
+    "checked": 206,
+    "changed": [
+      "src/swarm_simulate/swarm_baseline.py"
+    ],
+    "classification": "authorized Stage 1 runner edit only"
+  }
+}
