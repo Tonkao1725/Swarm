@@ -19,7 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SOURCE_ROOT = PROJECT_ROOT / "src" / "swarm_simulate"
 sys.path.insert(0, str(SOURCE_ROOT))
 
-import irsim
+import simulation_execution as irsim
 
 from energy_sensor import EnergyEndpoint, RandomEndpointEnergySensor
 from swarm_baseline import BaselineSwarmRunner

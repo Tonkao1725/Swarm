@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 SOURCE_ROOT = PROJECT_ROOT / "src" / "swarm_simulate"
 sys.path.insert(0, str(SOURCE_ROOT))
 
-import irsim
+import simulation_execution as irsim
 
 from autonomous_foraging_controller import (
     AutonomousForagingConfig,
@@ -92,7 +92,7 @@ def main() -> int:
     # Fast headless mode changes wall-clock overhead only.  It never changes
     # dt, command cadence, physics, sensor reads, RNG, or simulated horizon.
     render_enabled = (
-        False if fast_headless_research_mode else _env_bool("IRSIM_RENDER", True)
+        False if fast_headless_research_mode else _env_bool("IRSIM_RENDER", False)
     )
     experiment_mode = resolve_experiment_mode()
     trip_count = int(

@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src" / "swarm_simulate"))
 
-import irsim
+import simulation_execution as irsim
 from energy_sensor import EnergyEndpoint, RandomEndpointEnergySensor
 from swarm_baseline import BaselineSwarmRunner
 from world_builder import build_runtime_world

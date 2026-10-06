@@ -27,7 +27,7 @@ def plain(value):
 
 
 def run_case(case, folder, enabled):
-    import irsim
+    import simulation_execution as irsim
     from energy_sensor import EnergyEndpoint, RandomEndpointEnergySensor
     from swarm_baseline import BaselineSwarmRunner
     from world_builder import build_runtime_world

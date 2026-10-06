@@ -4,7 +4,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import irsim
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src/swarm_simulate"))
+import simulation_execution as irsim
 import numpy as np
 
 

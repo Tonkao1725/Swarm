@@ -33,7 +33,12 @@ class CycleWorkingMemory:
     """
 
     def __init__(self, *, enabled: bool, maximum_entries: int = 300,
-                 spacing_m: float = 0.25) -> None:
+                 spacing_m: float = 0.25, local_motion: bool = False) -> None:
+        if local_motion:
+            self.local_motion = True
+            self.validity = "WM_VALID"
+            self.uncertainty_reason = ""
+            self.last_started_cycle_id = None
         self.enabled = bool(enabled)
         self.maximum_entries = int(maximum_entries)
         self.spacing_m = float(spacing_m)
@@ -53,10 +58,29 @@ class CycleWorkingMemory:
     def size(self) -> int:
         return len(self.entries) if self.enabled else 0
 
-    def start_cycle(self, cycle_id: int) -> bool:
+    @property
+    def is_valid(self) -> bool:
+        return getattr(self, "validity", "WM_VALID") == "WM_VALID"
+
+    def mark_uncertain(self, reason: str) -> str:
+        self.validity = "WM_UNCERTAIN"
+        self.uncertainty_reason = reason
+        return "WM_UNCERTAIN"
+
+    def snapshot_route(self):
+        return [(e.x_m, e.y_m) for e in self.entries] if self.is_valid else None
+
+    def start_cycle(self, cycle_id: int, *, home_qualified: bool = False) -> bool:
         """Start with exactly one local origin breadcrumb."""
         if not self.enabled:
             return False
+        if getattr(self, "local_motion", False):
+            if (not home_qualified or (self.last_started_cycle_id is not None and
+                                       int(cycle_id) <= self.last_started_cycle_id)):
+                return False
+            self.validity = "WM_VALID"
+            self.uncertainty_reason = ""
+            self.last_started_cycle_id = int(cycle_id)
         self.entries = [WMEntry(int(cycle_id), 0.0, 0.0)]
         self.x_m = self.y_m = self.heading_rad = 0.0
         self.cycle_id = int(cycle_id)
@@ -71,6 +95,8 @@ class CycleWorkingMemory:
         error toward the next stored waypoint is meaningful, but it must never
         append new breadcrumbs.
         """
+        if getattr(self, "local_motion", False):
+            raise ValueError("Local WM requires certified BodyMotion, not scalar odometry")
         if not self.enabled or self.cycle_id != int(cycle_id):
             return None
         self.heading_rad = wrap(self.heading_rad + float(heading_delta_rad))
@@ -93,15 +119,43 @@ class CycleWorkingMemory:
         self.max_size = max(self.max_size, len(self.entries))
         return operation
 
+    def update_local_motion(self, body, *, cycle_id: int,
+                            record_breadcrumb: bool = True) -> str | None:
+        """Certified task interval only; translation uses the preceding body frame."""
+        if not self.enabled or self.cycle_id != int(cycle_id) or not self.is_valid:
+            return None
+        if not body.valid or not all(math.isfinite(v) for v in
+                                     (body.forward_m, body.lateral_m, body.yaw_rad)):
+            return self.mark_uncertain("INVALID_BODY_MOTION")
+        before = self.heading_rad
+        self.x_m += math.cos(before) * body.forward_m - math.sin(before) * body.lateral_m
+        self.y_m += math.sin(before) * body.forward_m + math.cos(before) * body.lateral_m
+        self.heading_rad = wrap(before + body.yaw_rad)
+        if not record_breadcrumb:
+            return None
+        last = self.entries[-1]
+        if math.hypot(self.x_m - last.x_m, self.y_m - last.y_m) < self.spacing_m:
+            return None
+        self.entries.append(WMEntry(int(cycle_id), self.x_m, self.y_m))
+        operation = "WM_ADD"
+        if len(self.entries) > self.maximum_entries:
+            # Keep the current-cycle origin plus the newest route portion.
+            del self.entries[1]
+            self.prune_count += 1
+            operation = "WM_PRUNE"
+        self.max_size = max(self.max_size, len(self.entries))
+        return operation
+
+
     def return_target(self, cycle_id: int) -> tuple[float, float] | None:
-        if not self.enabled or self.cycle_id != int(cycle_id) or not self.entries:
+        if not self.enabled or not self.is_valid or self.cycle_id != int(cycle_id) or not self.entries:
             return None
         self.read_count += 1
         target = self.entries[-1]
         return target.x_m, target.y_m
 
     def pop_if_reached(self, cycle_id: int, *, tolerance_m: float = 0.28) -> bool:
-        if not self.enabled or self.cycle_id != int(cycle_id) or not self.entries:
+        if not self.enabled or not self.is_valid or self.cycle_id != int(cycle_id) or not self.entries:
             return False
         target = self.entries[-1]
         if math.hypot(self.x_m - target.x_m, self.y_m - target.y_m) > tolerance_m:
@@ -124,7 +178,7 @@ class CycleWorkingMemory:
         new breadcrumb, coordinate, or path -- only an alternate reason to
         advance to the next-older breadcrumb already recorded this cycle.
         """
-        if not self.enabled or self.cycle_id != int(cycle_id) or not self.entries:
+        if not self.enabled or not self.is_valid or self.cycle_id != int(cycle_id) or not self.entries:
             return False
         if len(self.entries) > 1:
             self.entries.pop()

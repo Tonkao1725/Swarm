@@ -293,6 +293,7 @@ class BaselineSwarmRunner:
         development_task_transactions: bool = False,
         development_recovery_guard: bool = False,
         development_recovery_static_fixture: bool = False,
+        development_wm_local_motion: bool = False,
     ) -> None:
         if scout_count < 2:
             raise ValueError("Baseline swarm requires at least two Scouts")
@@ -314,6 +315,9 @@ class BaselineSwarmRunner:
             raise ValueError("Stage 4 requires the Stage 1-3 opt-ins")
         if self.development_recovery_static_fixture and not self.development_recovery_guard:
             raise ValueError("Static recovery fixture requires Stage 4")
+        self.development_wm_local_motion = bool(development_wm_local_motion)
+        if self.development_wm_local_motion and not self.development_recovery_guard:
+            raise ValueError("Stage 5 requires Stage 1-4 opt-ins")
         self.seed = int(seed)
         self.scout_count = int(scout_count)
         self.duration_s = float(duration_s)
@@ -459,7 +463,8 @@ class BaselineSwarmRunner:
                 rng=random.Random(self.seed + 104729 * i),
                 internal_energy=self.initial_internal_energy,
                 minimum_internal_energy=self.initial_internal_energy,
-                working_memory=CycleWorkingMemory(enabled=self.working_memory_enabled),
+                working_memory=CycleWorkingMemory(enabled=self.working_memory_enabled,
+                    local_motion=self.development_wm_local_motion),
                 experience_memory=(
                     ScoutExperienceMemory(enabled=self.experience_memory_enabled, scout_id=i)
                     if self.experience_memory_enabled else None
@@ -801,7 +806,7 @@ class BaselineSwarmRunner:
         """
         em = scout.experience_memory
         memory = scout.working_memory
-        if em is None or memory is None or not em.active_route:
+        if em is None or memory is None or not memory.is_valid or not em.active_route:
             return None
         cur_x, cur_y = memory.x_m, memory.y_m
 
@@ -1098,7 +1103,7 @@ class BaselineSwarmRunner:
         # object has no Nest/Resource/environment coordinates and no RNG.  If
         # it is empty or disabled, the C1 branch below is unchanged.
         memory = scout.working_memory
-        if self.working_memory_enabled and memory is not None:
+        if self.working_memory_enabled and memory is not None and memory.is_valid:
             if memory.pop_if_reached(scout.cycle_id):
                 scout.wm_target_lock = None
                 scout.wm_stuck_ticks = 0
@@ -1585,7 +1590,10 @@ class BaselineSwarmRunner:
                                              f"physical_region_ok={physical_region_ok}; "
                                              f"cycle_id={scout.cycle_id}"})
             if self.working_memory_enabled and scout.working_memory is not None:
-                scout.working_memory.start_cycle(scout.cycle_id)
+                if getattr(self, "development_wm_local_motion", False):
+                    scout.working_memory.start_cycle(scout.cycle_id, home_qualified=True)
+                else:
+                    scout.working_memory.start_cycle(scout.cycle_id)
                 scout.wm_last_logged_target_size = None
                 wm_writer.writerow({"sim_time_s": 0.0, "seed": self.seed, "scout_id": scout.scout_id, "cycle_id": scout.cycle_id, "operation": "WM_RESET", "wm_size": scout.working_memory.size, "detail": "cycle_start_local_origin"})
             if self.experience_memory_enabled and scout.experience_memory is not None:
@@ -1697,10 +1705,17 @@ class BaselineSwarmRunner:
                 ))
                 if scout.phase not in {"DEPLETED", "COMPLETE"}:
                     last_active_scout_id = scout.scout_id
+            if getattr(self, 'development_wm_local_motion', False):
+                if not hasattr(self, '_wm_motion_runtime'):
+                    from wm_motion_sim import WorkingMemoryMotionComposer
+                    self._wm_motion_runtime = WorkingMemoryMotionComposer(self)
+                self._wm_motion_runtime.bind_batch()
             action_ids = [self.env.objects.index(self.env.robot_list[i]) for i in range(self.scout_count)]
             if recovery_results is not None:
                 self._recovery_runtime().before_physics()
             self.env.step(commands, action_id=action_ids)
+            if getattr(self, "development_wm_local_motion", False):
+                self._wm_motion_runtime.close_batch()
             for scout, snapshot, reading, action, linear, angular, previous_phase, recovery_stage in rows:
                 contact_stall_started = False
                 pose = self._pose(self.env, scout.scout_id)
@@ -1828,7 +1843,9 @@ class BaselineSwarmRunner:
                     scout.trip_distance_m += moved
                 heading_delta = _wrap(pose.theta_rad - scout.previous_pose.theta_rad)
                 wm_operation = None
-                if (
+                if getattr(self, 'development_wm_local_motion', False):
+                    wm_operation = self._wm_motion_runtime.consume(scout)
+                elif (
                     action != 'TASK_VETO' and self.working_memory_enabled and scout.working_memory is not None
                     and scout.phase in {"EXPLORE", "HARVEST", "RETURN_HOME"}
                 ):
@@ -1907,7 +1924,7 @@ class BaselineSwarmRunner:
                         # full, untouched outbound breadcrumb stack. Copied
                         # as plain (x_m, y_m) tuples -- the live WMEntry
                         # objects/list are never referenced afterward.
-                        if scout.working_memory is not None:
+                        if scout.working_memory is not None and scout.working_memory.is_valid:
                             scout.em_frozen_outbound_route = [
                                 (e.x_m, e.y_m) for e in scout.working_memory.entries
                             ]
@@ -2004,7 +2021,10 @@ class BaselineSwarmRunner:
                             scout.wm_target_lock = None
                             scout.wm_stuck_ticks = 0
                             wm_writer.writerow({"sim_time_s": round(float(self.env.time), 6), "seed": self.seed, "scout_id": scout.scout_id, "cycle_id": delivered_trip_id, "operation": "WM_RESET", "wm_size": 0, "detail": "cycle_completed"})
-                            memory.start_cycle(scout.cycle_id)
+                            if getattr(self, "development_wm_local_motion", False):
+                                memory.start_cycle(scout.cycle_id, home_qualified=True)
+                            else:
+                                memory.start_cycle(scout.cycle_id)
                             wm_writer.writerow({"sim_time_s": round(float(self.env.time), 6), "seed": self.seed, "scout_id": scout.scout_id, "cycle_id": scout.cycle_id, "operation": "WM_RESET", "wm_size": memory.size, "detail": "next_cycle_local_origin"})
                         # C3 only: full-cycle validation (this cycle really
                         # DELIVERed) THEN selection for the new cycle. Order

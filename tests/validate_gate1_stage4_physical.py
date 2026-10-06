@@ -20,7 +20,7 @@ def task_state(s): return {k: v for k, v in plain(s).items() if k not in PHYSICA
 
 
 def episode(name, root):
-    import irsim
+    import simulation_execution as irsim
     folder = root / name;folder.mkdir(parents=True, exist_ok=True)
     rear = name.startswith('rear')
     unknown = name == 'unknown_conservative'
