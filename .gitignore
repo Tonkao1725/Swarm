@@ -31,3 +31,4 @@ config/robot_world_runtime_*.yaml
 .idea/
 .DS_Store
 Thumbs.db
+desktop.ini
